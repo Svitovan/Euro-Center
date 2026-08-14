@@ -1,0 +1,47 @@
+---
+import footerLogo from "../assets/EuroCenterLogoWhite.svg";
+import linkedinIcon from "../assets/linkedin.svg";
+---
+
+<footer class="site-footer">
+    <div class="container footer-container">
+        <div class="footer-left">
+            <p class="footer-trademark">
+                The EURO-CENTER logo is a registered trademark by EURO-CENTER
+                Holding SE.
+            </p>
+            <img
+                src={footerLogo.src}
+                class="footer-seal"
+                alt="Euro-Center Seal"
+            />
+        </div>
+        <div class="footer-right">
+            <div class="footer-links">
+                <a href="#">CONTACT US</a>
+                <a href="#">NEWS / MEDIA</a>
+                <a href="#">BROCHURES</a>
+                <a href="#">CAREER</a>
+                <a href="#">PRIVACY POLICY</a>
+                <a
+                    href="https://www.linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="linkedin-icon"
+                    aria-label="LinkedIn"
+                >
+                    <img
+                        src={linkedinIcon.src}
+                        alt="LinkedIn"
+                        class="linkedin-default"
+                    />
+                    <img
+                        src={linkedinIcon.src}
+                        alt="LinkedIn"
+                        class="linkedin-hover"
+                    />
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>

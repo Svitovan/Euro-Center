@@ -1,0 +1,394 @@
+/* Custom map2 styles */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+  --color-primary: #283583;
+  --color-kiwi: #cfce22;
+  --color-kiwi-hover: #babe1a;
+  --color-link: #0084cc;
+  --color-country: #eaecf4;
+  --color-country-active: #7f87b0;
+  --color-text-dark: #333333;
+  --color-text-muted: #777777;
+  --color-bg-light: #f4f4f4;
+  --color-border: #e2e8f0;
+  --font-family-base: 'Montserrat', sans-serif;
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+}
+
+/* State-based Visibility Utility Classes */
+.is-hidden {
+  display: none !important;
+}
+
+.is-visible {
+  display: block !important;
+}
+
+.homepage-map {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+  box-sizing: border-box;
+  color: var(--color-text-dark);
+  font-family: var(--font-family-base);
+}
+
+.homepage-map *,
+.homepage-map *::before,
+.homepage-map *::after {
+  box-sizing: border-box;
+}
+
+.homepage-map p {
+  margin: 0;
+}
+
+.homepage-map--embedded {
+  padding: 0 24px;
+}
+
+/* Map Header (switches and buttons) */
+.interactive-map__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.homepage-map__headline {
+  font-family: var(--font-family-base);
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 2rem;
+  margin: 0;
+}
+
+.homepage-map__switch_buttons {
+  background: var(--color-bg-light);
+  padding: 6px;
+  border-radius: 30px;
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+}
+
+.homepage-map__switch_buttons button {
+  background: transparent;
+  border: 0;
+  border-radius: 25px;
+  color: #555555;
+  line-height: 18px;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 10px 25px;
+  font-family: var(--font-family-base);
+  font-weight: 700;
+  font-size: 11px;
+  transition: var(--transition-smooth);
+  outline: none;
+  text-align: center;
+}
+
+.homepage-map__switch_buttons button:hover:not(.active) {
+  background-color: #e0e0e0;
+}
+
+/* WCAG AA Compliant: Dark blue text (#283583) on Kiwi background (#cfce22) */
+.homepage-map__switch_buttons button.active {
+  background: var(--color-kiwi);
+  color: var(--color-primary);
+  box-shadow: 0 2px 8px rgba(207, 206, 34, 0.35);
+}
+
+/* Focus Visible Keyboard Navigation */
+.homepage-map__switch_buttons button:focus-visible,
+#worldMap path.country:focus-visible,
+#worldMap image.pin:focus-visible,
+.btn-reset-selection:focus-visible,
+.interactive-map__zoom-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Main side-by-side layout */
+.interactive-map__layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* Sidebar Details Panel */
+.interactive-map__details {
+  flex: 0 0 320px;
+  max-width: 320px;
+  box-sizing: border-box;
+}
+
+/* Clear Selection Button */
+.btn-reset-selection {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-family-base);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-reset-selection:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+/* Map Container */
+.interactive-map__canvas {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-x pan-y;
+}
+
+/* Map Zoom Controls */
+.interactive-map__zoom-controls {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 90;
+}
+
+.interactive-map__zoom-btn {
+  width: 32px;
+  height: 32px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.interactive-map__zoom-btn:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+#worldMap {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center center;
+  user-select: none;
+}
+
+#worldMap.is-zoomed {
+  cursor: grab;
+}
+
+#worldMap.is-dragging {
+  cursor: grabbing !important;
+  transition: none !important;
+}
+
+#worldMap path.country {
+  fill: var(--color-country);
+  stroke: #ffffff;
+  stroke-width: 0.4;
+  transition: fill var(--transition-fast);
+  outline: none;
+  cursor: default;
+}
+
+#worldMap path.country.active {
+  fill: var(--color-country-active);
+}
+
+#worldMap image.pin {
+  cursor: pointer;
+  outline: none;
+  transition: transform var(--transition-fast), filter var(--transition-fast);
+  transform-origin: center bottom;
+}
+
+#worldMap image.pin:hover {
+  filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.3));
+}
+
+/* Interactive hover on country in Medical Network (simple) tab */
+.medical-network-active #worldMap path.country {
+  cursor: pointer;
+}
+
+.medical-network-active #worldMap path.country:hover {
+  fill: var(--color-country-active);
+}
+
+/* Floating Tooltip Element */
+.interactive-map__tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(40, 53, 131, 0.92);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  z-index: 100;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -120%) scale(0.95);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  backdrop-filter: blur(4px);
+}
+
+.interactive-map__tooltip.visible {
+  opacity: 1;
+  transform: translate(-50%, -120%) scale(1);
+}
+
+/* Details Panel Typography */
+.homepage-map__country-detail__name {
+  font-family: var(--font-family-base);
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  display: block;
+  min-height: 2.2rem;
+  line-height: 1.2;
+}
+
+.homepage-map__country-detail__name:after {
+  width: 40px;
+  height: 3px;
+  background-color: var(--color-kiwi);
+  display: block;
+  content: "";
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+.homepage-map__country-detail__grouped__address {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.homepage-map__country-detail__grouped__address .col-12 {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.homepage-map__country-detail__grouped__address strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.homepage-map__country-detail__grouped__address a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.homepage-map__country-detail__grouped__address a:hover {
+  text-decoration: underline;
+}
+
+.groupDefault {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Simple Mode (Medical Network stats layout) */
+.homepage-map__country-detail__count {
+  color: var(--color-primary);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.homepage-map__country-detail__prov {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: block;
+  line-height: 1.4;
+}
+
+.homepage-map__country-detail__explore {
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.homepage-map__country-detail__explore span {
+  background: url(../assets/long-arrow.c69f282a.svg) no-repeat center center;
+  background-size: contain;
+  display: inline-block;
+  width: 45px;
+  height: 20px;
+  margin-left: 15px;
+}
+
+/* Responsive styles */
+@media (max-width: 991px) {
+  .interactive-map__layout {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .interactive-map__canvas {
+    order: 1;
+    width: 100%;
+  }
+  
+  .interactive-map__details {
+    order: 2;
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+    min-height: auto;
+    border-top: 1px solid #eeeeee;
+    padding-top: 25px;
+  }
+}
