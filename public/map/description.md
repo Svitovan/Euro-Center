@@ -18,10 +18,8 @@ map2/
 │   ├── lens.f57b3f24.svg
 │   ├── logo.7bc95fb9.svg
 │   ├── long-arrow.c69f282a.svg
-│   ├── pin-1.0d9c11f5.svg                   # Dark Blue Pin: Regional Branch Office
-│   ├── pin-2.cbd1c845.svg                   # Light Blue Pin: Medical Assistance Center
-│   ├── pin-3.963824f9.svg                   # Combined Pin: Holding / Primary Hub
-│   └── pin-green.svg                        # Green Pin: Active Selected Office
+│   ├── dark-blue.svg                         # Shared dark-blue pin for all offices
+│   └── pin-green.svg                         # Green Pin: Active Selected Office
 ├── css/
 │   └── styles.css                           # Design system, CSS variables, map styling & animations
 ├── js/
@@ -43,10 +41,8 @@ map2/
 The interface provides two primary display modes with real-time tab switching:
 
 ### 1. "Euro-Center Network" Mode (Office Branch View)
-- **Pin Visualization**: Interactive map pins represent corporate office locations, color-coded by facility category:
-  - **Holding / Primary Hub** (`pin-3`): Prague, Bangkok.
-  - **Medical Assistance Center** (`pin-2`): Helsinki.
-  - **Regional Branch Offices** (`pin-1`): Florida, São Paulo, Cape Town, Mallorca, Larnaca, Istanbul, Moscow, Beijing, Sydney.
+- **Pin Visualization**: All corporate office locations use the shared dark-blue pin (`dark-blue.svg`).
+- **Selected Office**: Clicking an office pin changes only the selected pin to the green highlight icon.
 - **Network Coverage**: Clicking an office pin highlights it in green and colors all countries under its regional coverage network.
 - **Detailed Sidebar Panel**: Displays legal company name, physical address, emergency phone lines, executive e-mails, fax numbers, and operating hours for the selected office.
 - **Clear Selection**: Features a **"✕ Clear Selection"** button to instantly deselect an office and reset country highlights.

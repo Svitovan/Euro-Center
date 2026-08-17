@@ -15,9 +15,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // SVG icon URLs
     var icons = {
-        darkBlue: getMapUrl("assets/pin-1.0d9c11f5.svg"),
-        lightBlue: getMapUrl("assets/pin-2.cbd1c845.svg"),
-        combined: getMapUrl("assets/pin-3.963824f9.svg"),
+        darkBlue: getMapUrl("assets/dark-blue.svg"),
         green: getMapUrl("assets/pin-green.svg")
     };
 
@@ -48,17 +46,6 @@ document.addEventListener("DOMContentLoaded", function() {
         };
     }
 
-    // Helper: determine pin icon based on office category/type
-    function getOfficeIcon(type) {
-        if (!type) return icons.darkBlue;
-        if (type.indexOf("Holding") !== -1) {
-            return icons.combined;
-        } else if (type.indexOf("Medical Assistance Center") !== -1) {
-            return icons.lightBlue;
-        } else {
-            return icons.darkBlue;
-        }
-    }
 
     // Floating Tooltip Positioning Helpers
     function showTooltip(text, evt) {
@@ -139,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         offices.forEach(function(office) {
             var coords = getCoords(office.coordinates.latitude, office.coordinates.longitude);
-            var iconUrl = getOfficeIcon(office.type);
+            var iconUrl = icons.darkBlue;
 
             var img = document.createElementNS("http://www.w3.org/2000/svg", "image");
             img.setAttribute("href", iconUrl);
@@ -247,16 +234,11 @@ document.addEventListener("DOMContentLoaded", function() {
     function handlePinClick(officeId, clickedImg) {
         activeOfficeId = officeId;
 
-        // Reset pin colors to default
+        // Reset pins to the shared dark-blue icon
         var allPins = document.querySelectorAll("#map-pins image.pin");
         allPins.forEach(function(pinEl) {
-            var id = pinEl.getAttribute("data-id");
-            var office = offices.find(function(o) { return o.id === id; });
-            if (office) {
-                var defaultIcon = getOfficeIcon(office.type);
-                pinEl.setAttribute("href", defaultIcon);
-                pinEl.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", defaultIcon);
-            }
+            pinEl.setAttribute("href", icons.darkBlue);
+            pinEl.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", icons.darkBlue);
         });
 
         // Highlight active clicked pin green
@@ -484,13 +466,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
         var allPins = document.querySelectorAll("#map-pins image.pin");
         allPins.forEach(function(pinEl) {
-            var id = pinEl.getAttribute("data-id");
-            var office = offices.find(function(o) { return o.id === id; });
-            if (office) {
-                var defaultIcon = getOfficeIcon(office.type);
-                pinEl.setAttribute("href", defaultIcon);
-                pinEl.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", defaultIcon);
-            }
+            pinEl.setAttribute("href", icons.darkBlue);
+            pinEl.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", icons.darkBlue);
         });
 
         if (groupDetailEl) {
@@ -515,18 +492,27 @@ document.addEventListener("DOMContentLoaded", function() {
         var col1 = "";
         if (office.id === "prague") {
             col1 += "<strong>Medical assistance center</strong><br>";
-            if (office.contact.phone && office.contact.phone !== "000") col1 += "<strong>phone:</strong> " + office.contact.phone + "<br>";
-            if (office.contact.email && office.contact.email !== "000") col1 += "<strong>email:</strong> " + office.contact.email + "<br>";
+            if (office.contact.medical_phone && office.contact.medical_phone !== "000") col1 += "<strong>phone:</strong> " + office.contact.medical_phone + "<br>";
+            if (office.contact.medical_email && office.contact.medical_email !== "000") col1 += "<strong>email:</strong> " + office.contact.medical_email + "<br>";
             if (office.contact.fax && office.contact.fax !== "000") col1 += "<strong>fax:</strong> " + office.contact.fax + "<br>";
-            var mgr1 = office.management ? office.management.find(function(m) { return m.role === "General Manager"; }) : null;
-            if (mgr1 && mgr1.name) col1 += "<strong>General manager:</strong> " + mgr1.name + "<br>";
+            var generalManager = office.management && office.management.find(function(manager) { return manager.role === "General manager"; });
+            if (generalManager && generalManager.name) {
+                col1 += "<strong>General manager:</strong> " + generalManager.name + "<br>";
+            }
             
-            col1 += "<br><strong>Network and claims department </strong><br>";
+            col1 += "<br><strong>Network and claims department</strong><br>";
             if (office.contact.phone && office.contact.phone !== "000") col1 += "<strong>phone:</strong> " + office.contact.phone + "<br>";
             if (office.contact.email && office.contact.email !== "000") col1 += "<strong>email:</strong> " + office.contact.email + "<br>";
-            var mgr2 = office.management ? office.management.find(function(m) { return m.role === "Head of Claims and Network"; }) : null;
-            if (mgr2 && mgr2.name) col1 += "<strong>Head of claims and network:</strong><br>" + mgr2.name;
+            var regionalManager = office.management && office.management.find(function(manager) { return manager.role === "Regional General Manager"; });
+            if (regionalManager && regionalManager.name) {
+                col1 += "<strong>Regional General Manager:</strong> " + regionalManager.name + "<br>";
+            }
         } else {
+            if (office.id === "bangkok") {
+                col1 += "<strong>24/7 Assistance</strong><br>";
+            } else if (office.id === "c_town") {
+                col1 += "<strong>Medical assistance center</strong><br>";
+            }
             if (office.contact && office.contact.phone && office.contact.phone !== "000") {
                 col1 += "<strong>phone:</strong> " + office.contact.phone + "<br>";
             }
@@ -550,13 +536,63 @@ document.addEventListener("DOMContentLoaded", function() {
         var col2 = "";
         if (office.address) {
             if (office.address.legal_name) col2 += "<strong>" + office.address.legal_name + "</strong><br>";
-            if (office.address.street) col2 += office.address.street + "<br>";
-            if (office.address.floor_suite) col2 += office.address.floor_suite + "<br>";
-            col2 += (office.address.postal_code ? office.address.postal_code + ", " : "") + (office.address.city || "") + "<br>";
-            if (office.address.country) col2 += office.address.country + "<br>";
+            if (office.id === "florida") {
+                if (office.address.street) col2 += office.address.street + ",<br>";
+                var floridaCityParts = (office.address.city || "").split(",");
+                col2 += (office.address.floor_suite || "") + " " + (floridaCityParts[0] || "") + ",<br>";
+                col2 += (floridaCityParts[1] || "").trim() + " " + (office.address.postal_code || "") + "<br>";
+                col2 += (office.address.country || "") + "<br>";
+            } else if (office.id === "bangkok") {
+                if (office.address.street) col2 += office.address.street + "<br>";
+                if (office.address.floor_suite) col2 += office.address.floor_suite + "<br>";
+                var bangkokCityParts = (office.address.city || "").split(",");
+                col2 += (bangkokCityParts[0] || "") + "<br>";
+                col2 += (bangkokCityParts[1] || "").trim() + " " + (office.address.postal_code || "") + "<br>";
+                if (office.address.country) col2 += office.address.country + "<br>";
+            } else if (office.id === "spaolo") {
+                if (office.address.street) col2 += office.address.street + ",<br>";
+                if (office.address.floor_suite) col2 += office.address.floor_suite + "<br>";
+                if (office.address.city) col2 += office.address.city + "<br>";
+                col2 += "São Paulo, CEP: " + (office.address.postal_code || "") + ",<br>";
+                if (office.address.country) col2 += office.address.country + "<br>";
+            } else if (office.id === "mallorca") {
+                if (office.address.street) col2 += office.address.street + "<br>";
+                col2 += (office.address.city || "") + ", " + (office.address.postal_code || "") + "<br>";
+                if (office.address.country) col2 += office.address.country + "<br>";
+            } else if (office.id === "istanbul") {
+                if (office.address.street) col2 += office.address.street + "<br>";
+                if (office.address.floor_suite) col2 += office.address.floor_suite + "<br>";
+                var istanbulCityParts = (office.address.city || "").split(",");
+                col2 += (office.address.postal_code || "") + ", " + (istanbulCityParts[0] || "") + ",<br>";
+                col2 += (istanbulCityParts[1] || "").trim() + ", " + (office.address.country || "") + "<br>";
+            } else if (office.id === "larnaca") {
+                if (office.address.street) col2 += office.address.street + "<br>";
+                col2 += (office.address.floor_suite || "") + ", " + (office.address.postal_code || "") + ",<br>";
+                if (office.address.city) col2 += office.address.city + ",<br>";
+                if (office.address.country) col2 += office.address.country + "<br>";
+            } else if (office.id === "sydney") {
+                if (office.address.street) col2 += office.address.street + "<br>";
+                if (office.address.floor_suite) col2 += office.address.floor_suite + "<br>";
+                var sydneyCityParts = (office.address.city || "").split(",");
+                if (sydneyCityParts[0]) col2 += sydneyCityParts[0] + "<br>";
+                if (sydneyCityParts[1]) col2 += sydneyCityParts[1].trim() + "<br>";
+                if (sydneyCityParts[2]) col2 += sydneyCityParts[2].trim() + "<br>";
+                if (office.address.country) col2 += office.address.country + "<br>";
+            } else {
+                if (office.address.street) col2 += office.address.street + "<br>";
+                if (office.address.floor_suite) col2 += office.address.floor_suite + "<br>";
+                col2 += (office.address.postal_code ? office.address.postal_code + ", " : "") + (office.address.city || "") + "<br>";
+                if (office.address.country) col2 += office.address.country + "<br>";
+            }
         }
         if (office.office_hours && office.office_hours !== "000") {
-            col2 += "<br><strong>Office hours:</strong> " + office.office_hours + "<br>";
+            if (office.id === "florida" || office.id === "spaolo" || office.id === "mallorca" || office.id === "c_town" || office.id === "istanbul" || office.id === "larnaca" || office.id === "bejing" || office.id === "sydney") {
+                col2 += "<br>" + office.office_hours + "<br>";
+            } else if (office.id === "bangkok") {
+                col2 += "<br><strong>Office hours</strong> " + office.office_hours + "<br>";
+            } else {
+                col2 += "<br><strong>Office hours:</strong> " + office.office_hours + "<br>";
+            }
         }
         
         var col3 = "";

@@ -1,5 +1,4 @@
 ---
-import Welcome from "../components/Welcome.astro";
 import Layout from "../layouts/Layout.astro";
 import slide1 from "../assets/slide1.jpg";
 import slide2 from "../assets/slide2.jpg";
@@ -8,7 +7,7 @@ import travelImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_HP_Tra
 import assistanceImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_HP_Call.bcc34fdf.jpg";
 import corporateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_HP_Group.b56c2dca.jpg";
 import arrowBottom from "../assets/arrow-bottom.f94146d5.svg";
-import bannerImage from "../assets/shutterstock_1878018133.03a430db.jpg";
+import worldwideNetworkImage from "../assets/shutterstock_1878018133.03a430db.jpg";
 import playButton from "../assets/play-button.02529c12.svg";
 ---
 
@@ -49,7 +48,7 @@ import playButton from "../assets/play-button.02529c12.svg";
         >
             <div class="hero-slider" id="hero-slider">
                 <div class="hero-slides-wrapper">
-                    <!-- Slide 1 -->
+                    <!-- Slider 1 -->
                     <div
                         class="hero-slide active"
                         id="hero-slide-1"
@@ -592,6 +591,139 @@ import playButton from "../assets/play-button.02529c12.svg";
                                 aria-hidden="false"
                             >
                                 <h3 class="slide-subtitle mb-30">
+                                    Choosing the right provider in Singapore
+                                </h3>
+                                <div class="slide-grid">
+                                    <div class="slide-col">
+                                        <p>
+                                            An expatriate in Singapore with
+                                            European expatriate insurance
+                                            informed Euro-Center Bangkok that
+                                            his doctor had recommended he
+                                            undergo lumbar spine surgery, a very
+                                            delicate procedure. The Bangkok
+                                            assistance team recommended a second
+                                            medical opinion due to the
+                                            complexity of the surgery. It was
+                                            advised that the cost could be
+                                            extremely high in certain
+                                            Singaporean medical center’s,
+                                            without necessarily receiving
+                                            superior treatment.
+                                        </p>
+                                    </div>
+                                    <div class="slide-col">
+                                        <p>
+                                            The expatriate needed the surgery,
+                                            and so, was admitted to a
+                                            Euro-Center preferred medical
+                                            provider. Asides from smooth case
+                                            handling, this resulted in a medical
+                                            cost savings of EUR 20,000 compared
+                                            to the initial quote obtained by the
+                                            expat from a provider outside of
+                                            Euro-Center’s network.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div
+                                class="carousel-slide"
+                                id="case-study-slide-2"
+                                role="tabpanel"
+                                aria-labelledby="case-study-dot-2"
+                                aria-hidden="true"
+                                inert
+                            >
+                                <h3 class="slide-subtitle mb-30">
+                                    Transportation of vaccine to Ethiopia
+                                </h3>
+                                <div class="slide-grid">
+                                    <div class="slide-col">
+                                        <p>
+                                            A particular vaccine, unavailable in
+                                            Ethiopia, was urgently needed for an
+                                            expatriate family. The family
+                                            requested commercial flights to
+                                            Kenya to obtain the vaccinations.
+                                            Euro-Center Cape Town arranged for
+                                            the vaccine to be imported to
+                                            Ethiopia via one of its medical
+                                            network providers in Addis Ababa.
+                                        </p>
+                                    </div>
+                                    <div class="slide-col">
+                                        <p>
+                                            The vaccine was legally registered
+                                            and stored at one of Euro-Center’s
+                                            preferred medical providers.
+                                            Euro-Center Cape Town arranged for
+                                            the vaccination of the family via a
+                                            local registered nurse. The family
+                                            avoided an inconvenient flight to
+                                            Nairobi, and the insurance company
+                                            saved EUR 5,200.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div
+                                class="carousel-slide"
+                                id="case-study-slide-3"
+                                role="tabpanel"
+                                aria-labelledby="case-study-dot-3"
+                                aria-hidden="true"
+                                inert
+                            >
+                                <h3 class="slide-subtitle mb-30">
+                                    Second medical opinion for child on holiday
+                                    in Turkey
+                                </h3>
+                                <div class="slide-grid">
+                                    <div class="slide-col">
+                                        <p>
+                                            A 9-year-old boy on holiday with his
+                                            family in Turkey was admitted to a
+                                            local hospital in Izmir with
+                                            abdominal pain. The medical report
+                                            obtained from Euro-Center Istanbul
+                                            showed diagnosis as acute
+                                            appendicitis. The Euro-Center
+                                            medical team reviewed the report and
+                                            found no evidence of this.
+                                            Euro-Center Istanbul immediately
+                                            transferred the child to another
+                                            hospital in Izmir, one within
+                                            Euro-Center’s network of providers.
+                                        </p>
+                                    </div>
+                                    <div class="slide-col">
+                                        <p>
+                                            This hospital diagnosed the boy with
+                                            abdominal lymphangitis, which was
+                                            successfully treated. The child was
+                                            discharged the day after treatment.
+                                            Total savings: EUR 10,000 and as
+                                            important, a 9-year-old boy avoided
+                                            unnecessary surgery.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 4 -->
+                            <div
+                                class="carousel-slide"
+                                id="case-study-slide-4"
+                                role="tabpanel"
+                                aria-labelledby="case-study-dot-4"
+                                aria-hidden="true"
+                                inert
+                            >
+                                <h3 class="slide-subtitle mb-30">
                                     Security support amidst earthquake in
                                     Indonesia
                                 </h3>
@@ -616,7 +748,7 @@ import playButton from "../assets/play-button.02529c12.svg";
                                     </div>
                                     <div class="slide-col">
                                         <p>
-                                            Euro-Center's security partner was
+                                            Euro-Center’s security partner was
                                             activated by the emergency team in
                                             Prague, though it was apparent local
                                             support was needed. As Asia falls
@@ -634,90 +766,319 @@ import playButton from "../assets/play-button.02529c12.svg";
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Slide 2 -->
+                            <!-- Slide 5 -->
                             <div
                                 class="carousel-slide"
-                                id="case-study-slide-2"
+                                id="case-study-slide-5"
                                 role="tabpanel"
-                                aria-labelledby="case-study-dot-2"
+                                aria-labelledby="case-study-dot-5"
                                 aria-hidden="true"
                                 inert
                             >
                                 <h3 class="slide-subtitle mb-30">
-                                    Medical evacuation during flight
-                                    restrictions
+                                    Luggage delays and flight cancellations in
+                                    Europe
                                 </h3>
                                 <div class="slide-grid">
                                     <div class="slide-col">
                                         <p>
-                                            During the height of travel
-                                            restrictions in 2020, an expat
-                                            worker in South America suffered a
-                                            severe cardiac arrest requiring
-                                            immediate surgical intervention.
-                                            With local clinics operating at
-                                            capacity, Euro-Center São Paulo
-                                            collaborated with local civil
-                                            aviation authorities to secure an
-                                            emergency medical flight permit
-                                            within 6 hours of the initial alert.
+                                            Due to the unexpected spike in
+                                            travel following the Covid pandemic,
+                                            there have been many flight delays
+                                            and cancellations. This led to an
+                                            unprecedented high number of
+                                            assistance cases for emergency
+                                            accommodation. Euro-Center Mallorca,
+                                            Euro-Center Cyprus and Euro-Center
+                                            Prague, are responsible for the
+                                            high-volume touristic destinations
+                                            in Europe.
                                         </p>
                                     </div>
                                     <div class="slide-col">
                                         <p>
-                                            The patient was successfully
-                                            airlifted to a specialized
-                                            cardiology center in Miami.
-                                            Euro-Center coordinates direct
-                                            billing with the provider,
-                                            eliminating any out-of-pocket costs
-                                            for the patient's family, and
-                                            ensuring continuous updates to their
-                                            employer throughout the procedure.
+                                            Each office worked relentlessly to
+                                            keep up with the calls for
+                                            assistance following delayed or
+                                            cancelled flights. By expanding the
+                                            radius of the local hotel and guest
+                                            house network, areas away from
+                                            overbooked touristic areas, cities
+                                            and airports were found to ensure
+                                            accommodation for the many stranded
+                                            tourists.
                                         </p>
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Slide 3 -->
+                            <!-- Slide 6 -->
                             <div
                                 class="carousel-slide"
-                                id="case-study-slide-3"
+                                id="case-study-slide-6"
                                 role="tabpanel"
-                                aria-labelledby="case-study-dot-3"
+                                aria-labelledby="case-study-dot-6"
                                 aria-hidden="true"
                                 inert
                             >
                                 <h3 class="slide-subtitle mb-30">
-                                    Lost luggage and emergency document
-                                    replacement
+                                    Medical specialist consultation via
+                                    telemedicine for remote policyholder
                                 </h3>
                                 <div class="slide-grid">
                                     <div class="slide-col">
                                         <p>
-                                            A corporate traveler lost all
-                                            documentation, passports, and
-                                            essential medications in transit
-                                            through a major European hub.
-                                            Finding themselves stranded at
-                                            midnight, they reached out to our
-                                            Prague support center. Our agent
-                                            dispatched a courier with emergency
-                                            medication and arranged hotel
-                                            lodging.
+                                            A policyholder in Tonga suffered a
+                                            laceration of the left wrist, due to
+                                            a machete knife accident. The
+                                            suspected diagnosis was a severed
+                                            tendon. Due to a lack of specialist
+                                            medical treatment in Tonga,
+                                            Euro-Center Sydney arranged a
+                                            telemedicine specialist consultation
+                                            with an upper limb Specialist in
+                                            Brisbane, Australia.
                                         </p>
                                     </div>
                                     <div class="slide-col">
                                         <p>
-                                            By the following morning,
-                                            Euro-Center had coordinated with the
-                                            national consulate to secure
-                                            temporary travel documents. The
-                                            traveler was able to proceed with
-                                            their business trip without missing
-                                            their scheduled high-priority
-                                            meetings.
+                                            Euro-Center Sydney further supported
+                                            the policyholder by obtaining a
+                                            medical visa and navigation to
+                                            Brisbane, as opposed to New Zealand,
+                                            which was more convenient for the
+                                            policyholder and saved the insurance
+                                            EUR 3,900.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 7 -->
+                            <div
+                                class="carousel-slide"
+                                id="case-study-slide-7"
+                                role="tabpanel"
+                                aria-labelledby="case-study-dot-7"
+                                aria-hidden="true"
+                                inert
+                            >
+                                <h3 class="slide-subtitle mb-30">
+                                    Medical evacuation from Mogadishu to Nairobi
+                                    to Manila utilising three local Euro-Center
+                                    offices
+                                </h3>
+                                <div class="slide-grid">
+                                    <div class="slide-col">
+                                        <p>
+                                            Euro-Center’s emergency team was
+                                            contacted by a UAE corporate client
+                                            after a 38-year-old Filipino
+                                            consultant in Mogadishu, Somalia,
+                                            became critically ill with COVID-19.
+                                            Suffering from fever, headaches,
+                                            nausea, and rapidly declining oxygen
+                                            levels, he required urgent
+                                            specialist care that was unavailable
+                                            locally. Euro-Center Cape Town
+                                            coordinated with the 24/7 medical
+                                            team in Prague, which arranged an
+                                            air ambulance evacuation to Nairobi,
+                                            Kenya. Within 24 hours, the patient
+                                            was transferred safely and admitted
+                                            to an ICU at a private hospital.
+                                        </p>
+                                    </div>
+                                    <div class="slide-col">
+                                        <p>
+                                            After two months of treatment, he
+                                            was discharged and remained in
+                                            Nairobi for follow-up care, with
+                                            accommodation and transport
+                                            organized by Euro-Center. Once fit
+                                            to travel, he flew to the
+                                            Philippines, where Euro-Center
+                                            Bangkok managed his quarantine,
+                                            onward transportation, and
+                                            rehabilitation, including
+                                            physiotherapy and pulmonology
+                                            appointments. Several months later,
+                                            the consultant made a full recovery
+                                            and returned to work in Somalia.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 8 -->
+                            <div
+                                class="carousel-slide"
+                                id="case-study-slide-8"
+                                role="tabpanel"
+                                aria-labelledby="case-study-dot-8"
+                                aria-hidden="true"
+                                inert
+                            >
+                                <h3 class="slide-subtitle mb-30">
+                                    Boat evacuation from Greek island
+                                </h3>
+                                <div class="slide-grid">
+                                    <div class="slide-col">
+                                        <p>
+                                            A policyholder had a serious
+                                            motorbike accident on a small Greek
+                                            island, with just one limited public
+                                            medical center. The policyholder
+                                            needed to be transferred to the
+                                            nearest medically sufficient island
+                                            for an MRI scan and potential
+                                            treatment. The island did not have a
+                                            landing strip, so the policyholder
+                                            could not be transported via air
+                                            ambulance, the distance was too far
+                                            for a helicopter transfer. The only
+                                            official transportation off the
+                                            island was by ferry. Unfortunately,
+                                            it was not guaranteed that the
+                                            policyholder could carry out this
+                                            journey lying flat, this being
+                                            medically essential.
+                                        </p>
+                                    </div>
+                                    <div class="slide-col">
+                                        <p>
+                                            Therefore, Euro-Center Cyprus hired
+                                            a private speedboat which swiftly
+                                            took the policyholder to the nearest
+                                            suitable island. The trip was not
+                                            particularly comfortable, but only
+                                            took 30 minutes. A ground ambulance
+                                            was arranged to collect the
+                                            policyholder from the pier. He was
+                                            then taken to a preferred medical
+                                            center within Euro-Center’s network
+                                            of providers. An MRI was carried
+                                            out, the policyholder was admitted
+                                            for treatment. Euro-Center Cyprus
+                                            arranged a nearby hotel for his
+                                            spouse. After a few days of
+                                            treatment, the policyholder was
+                                            transported to his home country via
+                                            air ambulance.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 9 -->
+                            <div
+                                class="carousel-slide"
+                                id="case-study-slide-9"
+                                role="tabpanel"
+                                aria-labelledby="case-study-dot-9"
+                                aria-hidden="true"
+                                inert
+                            >
+                                <h3 class="slide-subtitle mb-30">
+                                    Blacklisted medical providers
+                                </h3>
+                                <div class="slide-grid">
+                                    <div class="slide-col">
+                                        <p>
+                                            Euro-Center Sydney was requested to
+                                            arrange cashless treatment for a
+                                            policyholder with a doctor at an
+                                            Adelaide medical centre. The
+                                            policyholder had already arranged
+                                            the appointment with the doctor. The
+                                            provider was not one in the
+                                            Euro-Center network. As the
+                                            appointment was already secured,
+                                            Euro-Center Sydney checked the
+                                            provider’s credentials i.e. license,
+                                            insurance and registration. The
+                                            objective being that if the provider
+                                            was of good quality, they could be
+                                            contacted to become a member of the
+                                            Euro-Center network and provide
+                                            cashless services.
+                                        </p>
+                                    </div>
+                                    <div class="slide-col">
+                                        <p>
+                                            In the process of checking the
+                                            provider’s registration, Euro-Center
+                                            Sydney established that the
+                                            particular doctor the policyholder
+                                            was going to see, had nine different
+                                            restrictions in practicing medicine;
+                                            this is a red flag. The provider was
+                                            consequently added to the network
+                                            database as ‘Blacklisted’. When the
+                                            policyholder was informed, he was
+                                            thankful and agreed to move his
+                                            appointment to another medical
+                                            provider within Euro-Center Sydney’s
+                                            preferred provider network in South
+                                            Australia.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 10 -->
+                            <div
+                                class="carousel-slide"
+                                id="case-study-slide-9"
+                                role="tabpanel"
+                                aria-labelledby="case-study-dot-9"
+                                aria-hidden="true"
+                                inert
+                            >
+                                <h3 class="slide-subtitle mb-30">
+                                    Outside EC network discounts
+                                </h3>
+                                <div class="slide-grid">
+                                    <div class="slide-col">
+                                        <p>
+                                            A policyholder hit her head on the
+                                            sea floor as she fell off a boat in
+                                            shallow waters off the coast of
+                                            Cancún, Mexico. The insurance of the
+                                            policyholder had just expired, but,
+                                            the insurer agreed to cover the
+                                            accident under an ex-gratia basis
+                                            due to her critical condition.
+                                            Before Euro-Center was contacted,
+                                            the policyholder was taken to a
+                                            tourist hospital in Cancún, well
+                                            known for its excessively expensive
+                                            medical bills. Euro-Center does not
+                                            normally refer policyholders to this
+                                            facility, there are other excellent
+                                            quality, reasonably priced hospitals
+                                            within the vicinity in the
+                                            Euro-Center network.
+                                        </p>
+                                    </div>
+                                    <div class="slide-col">
+                                        <p>
+                                            The policyholder required highly
+                                            complex surgery and post-operative
+                                            care. The insurer asked Euro-Center
+                                            São Paulo to carefully manage the
+                                            case to minimize the total bill,
+                                            given the lack of actual insurance.
+                                            Euro-Center São Paulo and the
+                                            Euro-Center global medical team kept
+                                            in close contact with the
+                                            policyholder, co-travelers and the
+                                            treating doctors. Medical audits
+                                            were undertaken throughout the case.
+                                            The final invoice was almost USD
+                                            500,000, Euro-Center São Paulo
+                                            negotiated an 18% discount. The
+                                            hospital was outside Euro-Center’s
+                                            network, however, Euro-Center’s
+                                            local reputation and e
+                                            professionalism within the industry
+                                            together with fast payment made this
+                                            discount possible.
                                         </p>
                                     </div>
                                 </div>
@@ -775,6 +1136,76 @@ import playButton from "../assets/play-button.02529c12.svg";
                         aria-controls="case-study-slide-3"
                         aria-label="Case study 3"
                         tabindex="-1"></button>
+                    <button
+                        class="carousel-dot"
+                        id="case-study-dot-4"
+                        type="button"
+                        data-slide="2"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="case-study-slide-4"
+                        aria-label="Case study 4"
+                        tabindex="-1"></button>
+                    <button
+                        class="carousel-dot"
+                        id="case-study-dot-5"
+                        type="button"
+                        data-slide="2"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="case-study-slide-5"
+                        aria-label="Case study 5"
+                        tabindex="-1"></button>
+                    <button
+                        class="carousel-dot"
+                        id="case-study-dot-6"
+                        type="button"
+                        data-slide="2"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="case-study-slide-6"
+                        aria-label="Case study 6"
+                        tabindex="-1"></button>
+                    <button
+                        class="carousel-dot"
+                        id="case-study-dot-7"
+                        type="button"
+                        data-slide="2"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="case-study-slide-7"
+                        aria-label="Case study 7"
+                        tabindex="-1"></button>
+                    <button
+                        class="carousel-dot"
+                        id="case-study-dot-8"
+                        type="button"
+                        data-slide="2"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="case-study-slide-8"
+                        aria-label="Case study 8"
+                        tabindex="-1"></button>
+                    <button
+                        class="carousel-dot"
+                        id="case-study-dot-9"
+                        type="button"
+                        data-slide="2"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="case-study-slide-9"
+                        aria-label="Case study 9"
+                        tabindex="-1"></button>
+                    <button
+                        class="carousel-dot"
+                        id="case-study-dot-10"
+                        type="button"
+                        data-slide="2"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="case-study-slide-10"
+                        aria-label="Case study 10"
+                        tabindex="-1"></button>
                 </div>
             </div>
         </section>
@@ -795,7 +1226,7 @@ import playButton from "../assets/play-button.02529c12.svg";
                 </div>
                 <div class="banner-image">
                     <img
-                        src={bannerImage.src}
+                        src={worldwideNetworkImage.src}
                         alt="Euro-Center Rescue Worker"
                     />
                 </div>

@@ -8,6 +8,8 @@
       "longitude": 14.4210527
     },
     "contact": {
+      "medical_phone": "+420 221 860 619",
+      "medical_email": "help@euro-center.com",
       "phone": "+420 221 860 630",
       "holding_phone": "+420 221 860 330",
       "email": "czechrepublic@euro-center.com",
@@ -20,19 +22,19 @@
     },
     "management": [
       {
-        "name": "Marija Magdicova",
-        "role": "General Manager"
+        "name": "Renish Thomas",
+        "role": "General manager"
       },
       {
-        "name": "Chacik Gevorkjan",
-        "role": "Head of Claims and Network",
+        "name": "Jamil Juma",
+        "role": "Regional General Manager",
         "department": "Network and claims department"
       }
     ],
     "address": {
       "legal_name": "Euro-Center Prague s.r.o.",
       "street": "Křižíkova 36a",
-      "city": "Prague 8 - Karlín",
+      "city": "Prague 8 – Karlín",
       "postal_code": "186 00",
       "country": "Czech Republic"
     },
@@ -95,13 +97,14 @@
     },
     "management": [
       {
-        "name": "Roland Hohmann",
-        "role": "Regional General Manager Asia"
+        "name": "Napassawan Phatthanaharncharas",
+        "role": "General manager"
       }
     ],
     "address": {
       "legal_name": "Euro-Center (Thailand) Co., Ltd.",
-      "street": "188 Spring Tower Building, 22nd Floor, Phayathai Road",
+      "street": "188 Spring Tower Building, 22nd Floor",
+      "floor_suite": "Phayathai Road",
       "city": "Ratchatewi District, Bangkok",
       "postal_code": "10400",
       "country": "Thailand"
@@ -147,7 +150,7 @@
     "management": [
       {
         "name": "Aline Estrella",
-        "role": "Interim Regional General Manager Americas"
+        "role": "Global Head of Local Assistance"
       }
     ],
     "address": {
@@ -158,7 +161,7 @@
       "postal_code": "33324",
       "country": "USA"
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
     "network_coverage": [
       "US",
       "CA"
@@ -179,18 +182,18 @@
     "management": [
       {
         "name": "Aline Estrella",
-        "role": "Interim Regional General Manager Americas"
+        "role": "Global Head of Local Assistance"
       }
     ],
     "address": {
       "legal_name": "Euro-Center Ltda.",
-      "street": "Rua Augusta 1598",
-      "floor_suite": "Conjunto 33",
-      "city": "São Paulo, Cerqueira César",
-      "postal_code": "01304-001",
+      "street": "Alameda Santos 745",
+      "floor_suite": "Conjunto 52",
+      "city": "Cerqueira César",
+      "postal_code": "01419-001",
       "country": "Brazil"
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
     "network_coverage": [
       "AR",
       "BZ",
@@ -235,18 +238,18 @@
     },
     "management": [
       {
-        "name": "Hanne Stender",
-        "role": "General Manager"
+        "name": "Jamil Juma",
+        "role": "Regional General Manager"
       }
     ],
     "address": {
       "legal_name": "Euro-Center, S.A. – Mallorca",
-      "street": "Avda. Antonio Maura, 22",
+      "street": "Calle Andreu Torrents 16",
       "city": "Palma de Mallorca",
-      "postal_code": "07012",
+      "postal_code": "07011",
       "country": "Spain"
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
     "network_coverage": [
       "ES",
       "PT",
@@ -262,7 +265,7 @@
   {
     "id": "c_town",
     "name": "EURO-CENTER CAPE TOWN",
-    "type": "Local Euro-Center",
+    "type": "Medical Assistance Center",
     "coordinates": {
       "latitude": -33.92487,
       "longitude": 18.424055
@@ -274,18 +277,17 @@
     "management": [
       {
         "name": "Hanne Bodil Smit",
-        "role": "General Manager"
+        "role": "General manager"
       }
     ],
     "address": {
       "legal_name": "Euro-Center Cape Town (Pty) Ltd.",
-      "street": "The Terraces, Corner Bree and Waterkant Street",
-      "floor_suite": "Suite O002, 1st floor",
-      "city": "Cape Town",
-      "postal_code": "8001",
+      "street": "Pier Place",
+      "floor_suite": "Heerengracht Street, 11th floor",
+      "city": "Foreshore, 8000 Cape Town",
       "country": "South Africa"
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    "office_hours": "Out of office emergency medical assistance calls are answered by Euro-Center's global 24/7 assistance hubs",
     "network_coverage": [
       "DZ",
       "AO",
@@ -359,19 +361,19 @@
     },
     "management": [
       {
-        "name": "Sibel Özkan",
-        "role": "Regional Operations Manager"
+        "name": "Jamil Juma",
+        "role": "Regional General Manager"
       }
     ],
     "address": {
       "legal_name": "Euro-Center Yerel Yardim Hizmetleri Ltd.",
-      "street": "Fulya Mahallesi Büyükdere Caddesi, Quasar Plaza, No:76",
-      "floor_suite": "Kat:13 Daire No:188",
+      "street": "Fulya Mahallesi Büyükdere Caddesi Quasar Plaza",
+      "floor_suite": "No:76 Kat:13 Daire No:188",
       "city": "Şişli, Istanbul",
       "postal_code": "PK:34394",
       "country": "Turkey"
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs",
     "network_coverage": [
       "TR",
       "BG",
@@ -404,8 +406,8 @@
     },
     "management": [
       {
-        "name": "Maria Coul",
-        "role": "Regional Manager Mediterranean and Middle East"
+        "name": "Jamil Juma",
+        "role": "Regional General Manager"
       }
     ],
     "address": {
@@ -416,7 +418,7 @@
       "postal_code": "6050",
       "country": "Cyprus"
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
     "network_coverage": [
       "CY",
       "GR",
@@ -439,8 +441,8 @@
     },
     "management": [
       {
-        "name": "Roland Hohmann",
-        "role": "General Manager Asia"
+        "name": "Song Lu Yan",
+        "role": "General manager"
       }
     ],
     "address": {
@@ -450,7 +452,7 @@
       "postal_code": "CN-100028",
       "country": "China"
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
     "network_coverage": [
       "CN",
       "HK",
@@ -475,17 +477,18 @@
     "management": [
       {
         "name": "Bodil Fricke",
-        "role": "General Manager"
+        "role": "General manager"
       }
     ],
     "address": {
       "legal_name": "Euro-Center Sydney Pty Ltd",
-      "street": "Suite 2, Level 8, South Tower, Chatswood Central, 1-5 Railway Street",
-      "city": "Chatswood NSW, Sydney",
-      "postal_code": "2067",
+      "street": "Suite 2, Level 8, South Tower",
+      "floor_suite": "Chatswood Central",
+      "city": "1-5 Railway Street, Chatswood NSW 2067, Sydney",
+      "postal_code": "",
       "country": "Australia"
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
     "network_coverage": [
       "AU",
       "JP",
@@ -518,8 +521,8 @@
     },
     "management": [
       {
-        "name": "Dr Jaana Suhonen",
-        "role": "Business Director"
+        "name": "Ville Lehtonen",
+        "role": "Business director"
       }
     ],
     "address": {
@@ -542,24 +545,10 @@
       "latitude": 50.264893,
       "longitude": 19.023782
     },
-    "contact": {
-      "phone": "+48 32 720 0000",
-      "email": "katowice@euro-center.com"
-    },
-    "management": [
-      {
-        "name": "Jan Kowalski",
-        "role": "General Manager"
-      }
-    ],
     "address": {
       "legal_name": "Euro-Center BPO Katowice",
-      "street": "Supersam, 3.pietro, ul. Księdza Piotra Skargi 6a",
-      "city": "Katowice",
-      "postal_code": "",
-      "country": "Poland"
+      "street": "Supersam, 3.pietro, ul. Księdza Piotra Skargi 6a, Katowice, Poland."
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
     "network_coverage": [
       "PL"
     ]
