@@ -3,17 +3,18 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Career">
-    <main id="main-content">
-        <section>
-            <div class="container">
-                <h2 class="section-heading mb-10">Career opportunities</h2>
-                <div class="yellow-separator"></div>
-                <div>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    Eaque quo facere tempore ipsam corporis totam sequi sed,
-                    libero expedita doloremque exercitationem quaerat, quam vel
-                    id debitis beatae ratione quod sapiente.
-                </div>
+    <main id="main-content" class="content-page">
+        <section class="content-page__section">
+            <div class="container content-page__container">
+                <header class="content-page__header">
+                    <h1 class="section-heading mb-10">Career opportunities</h1>
+                    <div class="yellow-separator" aria-hidden="true"></div>
+                </header>
+                <article class="content-page__body">
+                    <p class="content-page__placeholder">
+                        Add career opportunities content here.
+                    </p>
+                </article>
             </div>
         </section>
     </main>

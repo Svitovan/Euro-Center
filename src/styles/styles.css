@@ -614,11 +614,11 @@ section {
 }
 
 .hero-slide.active .hero-content {
-    animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: slideInLeft 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .hero-slide.active .hero-image {
-    animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: slideInRight 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Hero Navigation Dots */
@@ -1325,6 +1325,33 @@ section {
     gap: 80px;
 }
 
+.content-page__section {
+    padding: 80px 0 100px;
+}
+
+.content-page__container {
+    max-width: 960px;
+}
+
+.content-page__header {
+    margin-bottom: 40px;
+}
+
+.content-page__body {
+    min-height: 320px;
+    padding: 32px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    color: var(--text-body);
+    line-height: 1.7;
+}
+
+.content-page__placeholder {
+    margin: 0;
+    color: var(--text-body);
+}
+
 .section-heading {
     font-size: 2.2rem;
     font-weight: 800;
@@ -1679,6 +1706,13 @@ section {
     border-bottom: 1px solid var(--border-light);
 }
 
+.claims-containment-section .split-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 60px;
+    align-items: start;
+}
+
 /* BPO Section */
 .bpo-section {
     padding: 80px 0;
@@ -1720,6 +1754,13 @@ section {
 /* Security and Telemedicine */
 .security-telemedicine-section {
     padding: 80px 0;
+}
+
+.security-telemedicine-section .split-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 60px;
+    align-items: stretch;
 }
 
 .border-box {
