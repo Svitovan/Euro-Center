@@ -1,46 +1,137 @@
-# Astro Starter Kit: Basics
+# Euro-Center Web
+
+Astro-based website for Euro-Center global assistance services. The project contains the public homepage, About Us and Services pages, shared layout components, and an interactive global office map.
+
+## Requirements
+
+- Node.js `>=22.12.0`
+- npm
+
+## Installation
+
+Run commands from the project root:
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Development
 
-## 🚀 Project Structure
+Start the Astro development server in background mode:
 
-Inside of your Astro project, you'll see the following folders and files:
+```sh
+npm run astro -- dev --background
+```
+
+Manage the background server with:
+
+```sh
+npm run astro -- dev status
+npm run astro -- dev logs
+npm run astro -- dev stop
+```
+
+The site is available at `http://localhost:4321`.
+
+## Available Commands
+
+| Command | Description |
+| --- | --- |
+| `npm install` | Install project dependencies |
+| `npm run astro -- dev --background` | Start the development server in background mode |
+| `npm run astro -- dev status` | Show development server status |
+| `npm run astro -- dev logs` | Show development server logs |
+| `npm run astro -- dev stop` | Stop the background development server |
+| `npm run build` | Build the static production site in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run astro -- --help` | Show Astro CLI help |
+
+## Routes
+
+- `/` — homepage with hero slider, services, case studies and interactive map
+- `/about/` — About Us page
+- `/services/` — Services page
+- `/map/index.html` — standalone map document
+
+## Project Structure
 
 ```text
 /
 ├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+│   ├── map/
+│   │   ├── assets/                 # Map SVG assets and office pins
+│   │   ├── css/styles.css          # Map-specific stylesheet
+│   │   ├── js/                     # Map controller and fallback data
+│   │   ├── *.json                  # Map paths, offices and country data
+│   │   └── index.html               # Standalone map document
+│   └── video/                      # Public video assets
+├── src/
+│   ├── assets/                     # Images and SVGs processed by Astro
+│   ├── components/
+│   │   ├── Header.astro
+│   │   └── Footer.astro
+│   ├── layouts/
+│   │   └── Layout.astro
+│   ├── pages/
+│   │   ├── index.astro
+│   │   ├── about.astro
+│   │   └── services.astro
+│   ├── scripts/
+│   │   └── script.js              # Homepage interactions
+│   └── styles/
+│       └── styles.css              # Global site styles
+├── AGENTS.md
+├── package.json
+└── README.md
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Interactive Map
 
-## 🧞 Commands
+The embedded map is rendered on the homepage and uses static resources from `public/map`.
 
-All commands are run from the root of the project, from a terminal:
+### Resource paths
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- Stylesheet: `/map/css/styles.css`
+- Controller: `/map/js/main.js`
+- Fallback scripts: `/map/js/map-paths.js`, `/map/js/countries-data.js`, `/map/js/offices-structured-data.js`
+- JSON data: `/map/map-paths*.json`, `/map/offices-structured.json`, `/map/countries.json`
+- Office pins: `/map/assets/dark-blue.svg` and `/map/assets/pin-green.svg`
 
-## 👀 Want to learn more?
+All offices use `dark-blue.svg` as their default pin. `pin-green.svg` is used only for the currently selected office.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Updating office data
+
+When changing an office, update both data sources:
+
+1. `public/map/offices-structured.json`
+2. `public/map/js/offices-structured-data.js`
+
+Then verify the rendering rules in `public/map/js/main.js`. Some offices have dedicated formatting rules for their address and office-hours text.
+
+Do not restore type-based pin selection or references to the former `pin-1`, `pin-2` or `pin-3` assets.
+
+### Map validation
+
+After changing map JavaScript or data, run:
+
+```sh
+node --check public/map/js/main.js
+node --check public/map/js/offices-structured-data.js
+npm run build
+```
+
+The JSON files should also be valid JSON and the map resources should be reachable under `/map/...`.
+
+## Static Assets and Astro Imports
+
+- Files in `public/` are served from the site root and should use absolute URLs such as `/map/...` or `/video/...`.
+- Files in `src/assets/` should be imported into Astro components and referenced through the imported asset URL.
+- Avoid legacy paths such as `src/assets/...`, Windows-style paths, and relative `assets/...` paths in Astro markup.
+
+## Documentation
+
+- [Astro documentation](https://docs.astro.build)
+- [Astro project structure](https://docs.astro.build/en/basics/project-structure/)
+- [Astro routing](https://docs.astro.build/en/guides/routing/)
+- [Astro components](https://docs.astro.build/en/basics/astro-components/)
+- [Astro styling](https://docs.astro.build/en/guides/styling/)
