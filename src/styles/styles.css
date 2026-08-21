@@ -693,15 +693,7 @@ section {
     }
 
     .hero-image::before {
-        width: 100%;
-        height: 50%;
-        background: linear-gradient(to bottom,
-                #ffffff 0%,
-                rgba(255, 255, 255, 0.98) 15%,
-                rgba(255, 255, 255, 0.85) 30%,
-                rgba(255, 255, 255, 0.5) 60%,
-                rgba(255, 255, 255, 0.15) 85%,
-                rgba(255, 255, 255, 0) 100%);
+        display: none;
     }
 }
 
@@ -1027,10 +1019,12 @@ section {
 .carousel-viewport {
     flex: 1;
     overflow: hidden;
+    touch-action: pan-y;
 }
 
 .carousel-track {
     display: flex;
+    align-items: flex-start;
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -1128,6 +1122,12 @@ section {
     transform: scale(1.2);
 }
 
+@media (max-width: 768px) {
+    .case-studies-section .carousel-btn {
+        display: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .mobile-nav,
     .hamburger .bar,
@@ -1141,7 +1141,15 @@ section {
     }
 
     .hero-slide.active .hero-content,
-    .hero-slide.active .hero-image {
+    .hero-slide.active .hero-image,
+    .about-hero-left,
+    .about-hero-right,
+    .overlap-main-img,
+    .overlap-badge,
+    .services-hero-left,
+    .services-hero-right,
+    .services-hero-img,
+    .services-hero-badge {
         animation: none !important;
     }
 }
@@ -1257,10 +1265,12 @@ section {
 
 .about-hero-left {
     flex: 0.9;
+    animation: slideInLeft 0.8s ease-out both;
 }
 
 .about-hero-right {
     flex: 1.1;
+    animation: slideInRight 0.8s 0.15s ease-out both;
 }
 
 .about-hero-title {
@@ -1290,6 +1300,7 @@ section {
     width: 100%;
     border-radius: 16px;
     box-shadow: 0 20px 40px rgba(12, 30, 67, 0.08);
+    animation: slideInRight 0.9s 0.2s ease-out both;
 }
 
 .overlap-badge {
@@ -1302,6 +1313,7 @@ section {
     border-radius: 18px;
     max-width: 580px;
     box-shadow: 0 15px 30px rgba(12, 30, 67, 0.15);
+    animation: slideInLeft 0.8s 0.55s ease-out both;
 }
 
 .overlap-badge p {
@@ -1524,7 +1536,14 @@ section {
 @media (max-width: 992px) {
     .about-hero-container {
         flex-direction: column;
+        align-items: center;
         gap: 30px;
+        text-align: center;
+    }
+
+    .about-hero-left,
+    .about-hero-right {
+        width: 100%;
     }
 
     .about-hero-title {
@@ -1583,6 +1602,37 @@ section {
 }
 
 /* Our Services Page Styles */
+.services-page {
+    text-align: center;
+}
+
+.services-page .dash-list {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.services-page .services-hero-right,
+.services-page .emergency-right,
+.services-page .provider-col,
+.services-page .split-col,
+.services-page .bpo-content,
+.services-page .transport-content,
+.services-page .vip-content,
+.services-page .expat-content {
+    text-align: center;
+}
+
+.services-page .provider-img-wrapper,
+.services-page .bpo-img,
+.services-page .transport-img,
+.services-page .vip-img,
+.services-page .expat-img {
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .services-hero-section {
     padding: 60px 0;
     background-color: #ffffff;
@@ -1600,6 +1650,7 @@ section {
 
 .services-hero-right {
     flex: 1.1;
+    animation: slideInRight 0.8s 0.15s ease-out both;
 }
 
 .services-hero-img-wrapper {
@@ -1611,6 +1662,7 @@ section {
     width: 100%;
     border-radius: 16px;
     box-shadow: 0 20px 40px rgba(12, 30, 67, 0.08);
+    animation: slideInLeft 0.9s 0.2s ease-out both;
 }
 
 .services-hero-badge {
@@ -1624,6 +1676,7 @@ section {
     border-radius: 18px;
     max-width: 520px;
     box-shadow: 0 15px 30px rgba(12, 30, 67, 0.15);
+    animation: slideInRight 0.8s 0.55s ease-out both;
 }
 
 .services-hero-badge p {
@@ -1821,7 +1874,14 @@ section {
 @media (max-width: 992px) {
     .services-hero-container {
         flex-direction: column;
+        align-items: center;
         gap: 30px;
+        text-align: center;
+    }
+
+    .services-hero-left,
+    .services-hero-right {
+        width: 100%;
     }
 
     .services-hero-title {
@@ -1846,7 +1906,9 @@ section {
     .bpo-grid,
     .transport-grid,
     .premium-vip-grid,
-    .expat-grid {
+    .expat-grid,
+    .claims-containment-section .split-grid-2,
+    .security-telemedicine-section .split-grid-2 {
         grid-template-columns: 1fr;
         gap: 40px;
     }
@@ -1875,5 +1937,41 @@ section {
 
     .border-box {
         padding: 24px;
+    }
+
+    .services-page,
+    .services-page .container,
+    .services-page .emergency-grid,
+    .services-page .provider-cols,
+    .services-page .split-grid-2,
+    .services-page .bpo-grid,
+    .services-page .transport-grid,
+    .services-page .premium-vip-grid,
+    .services-page .expat-grid {
+        text-align: center;
+    }
+
+    .services-page .dash-list {
+        display: inline-block;
+        width: auto;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+    }
+
+    .services-page .split-col,
+    .services-page .border-box,
+    .services-page .bpo-content,
+    .services-page .transport-content,
+    .services-page .vip-content,
+    .services-page .expat-content {
+        width: 100%;
+        text-align: center;
+    }
+
+    .services-page img {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
     }
 }

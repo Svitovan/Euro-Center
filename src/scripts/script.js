@@ -205,7 +205,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (track && prevBtn && nextBtn && dots.length > 0) {
         const slides = Array.from(track.children);
+        const viewport = track.closest('.carousel-viewport');
         let currentIndex = 0;
+        let pointerStartX = 0;
+        let pointerStartY = 0;
+        let isPointerDown = false;
+        let isHorizontalSwipe = false;
+        const mobileCarousel = window.matchMedia('(max-width: 768px)');
+
+        const updateCarouselHeight = () => {
+            if (!viewport) return;
+            viewport.style.height = mobileCarousel.matches
+                ? `${slides[currentIndex].scrollHeight}px`
+                : '';
+        };
 
         const updateCarousel = (index, focusDot = false) => {
             if (index < 0 || index >= slides.length) return;
@@ -225,11 +238,52 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             currentIndex = index;
+            updateCarouselHeight();
             if (focusDot) dots[index].focus();
         };
 
         nextBtn.addEventListener('click', () => updateCarousel((currentIndex + 1) % slides.length));
         prevBtn.addEventListener('click', () => updateCarousel((currentIndex - 1 + slides.length) % slides.length));
+
+        if (viewport) {
+            viewport.addEventListener('pointerdown', (event) => {
+                if (event.pointerType === 'mouse' && event.button !== 0) return;
+                pointerStartX = event.clientX;
+                pointerStartY = event.clientY;
+                isPointerDown = true;
+                isHorizontalSwipe = false;
+                viewport.setPointerCapture?.(event.pointerId);
+            });
+
+            viewport.addEventListener('pointermove', (event) => {
+                if (!isPointerDown) return;
+                const deltaX = event.clientX - pointerStartX;
+                const deltaY = event.clientY - pointerStartY;
+                if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) return;
+                isHorizontalSwipe = Math.abs(deltaX) > Math.abs(deltaY);
+                if (isHorizontalSwipe) event.preventDefault();
+            });
+
+            const endSwipe = (event) => {
+                if (!isPointerDown) return;
+                const deltaX = event.clientX - pointerStartX;
+                if (isHorizontalSwipe && Math.abs(deltaX) >= 50) {
+                    const direction = deltaX < 0 ? 1 : -1;
+                    updateCarousel((currentIndex + direction + slides.length) % slides.length);
+                }
+                isPointerDown = false;
+                isHorizontalSwipe = false;
+                if (viewport.hasPointerCapture?.(event.pointerId)) {
+                    viewport.releasePointerCapture(event.pointerId);
+                }
+            };
+
+            viewport.addEventListener('pointerup', endSwipe);
+            viewport.addEventListener('pointercancel', endSwipe);
+        }
+
+        window.addEventListener('resize', updateCarouselHeight);
+        mobileCarousel.addEventListener?.('change', updateCarouselHeight);
 
         dots.forEach((dot, index) => {
             dot.addEventListener('click', () => updateCarousel(index));
