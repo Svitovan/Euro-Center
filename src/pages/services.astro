@@ -4,15 +4,15 @@ import worldwideImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SER
 import slide2 from "../assets/slide2.jpg";
 import playButton from "../assets/play-button.02529c12.svg";
 import providerImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICES_Call.25c50adc.jpg";
-import bpo from "../assets/bpo.jpg";
-import globalTransport from "../assets/global-transport.jpg";
-import securityService from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICES_Group.e7f738b9.jpg";
-import telemedicine from "../assets/telemedicine.jpeg";
+import bpoImage from "../assets/bpo.jpg";
+import globalTransportImage from "../assets/global-transport.jpg";
+import securityServiceImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICES_Group.e7f738b9.jpg";
+import telemedicineImage from "../assets/telemedicine.jpeg";
 import vipImage from "../assets/vip-services.png";
 import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_ABOUT-US.d416882c.jpg";
 ---
 
-<Layout title="Our Services 2">
+<Layout title="Our Services">
     <main id="main-content" class="services-page">
         <!-- Services Hero Section -->
         <section class="services-hero-section">
@@ -23,6 +23,8 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
                             src={worldwideImage.src}
                             alt="Family traveling - medical assistance"
                             class="services-hero-img"
+                            loading="eager"
+                            fetchpriority="high"
                         />
                         <div class="services-hero-badge">
                             <p>
@@ -33,7 +35,7 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
                     </div>
                 </div>
                 <div class="services-hero-right">
-                    <h1 class="services-hero-title">
+                    <h1 class="services-hero-title mb-30">
                         We make<br />the world safer.<br /><span
                             class="text-blue">Worldwide.</span
                         >
@@ -140,14 +142,7 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
         <section class="video-section">
             <div class="container">
                 <div class="video-wrapper">
-                    <video
-                        controls
-                        autoplay
-                        muted
-                        loop
-                        playsinline
-                        width="100%"
-                    >
+                    <video controls muted loop playsinline width="100%">
                         <source src="/video/Short_2.mp4" type="video/mp4" />
                         Your browser does not support video playback.
                     </video>
@@ -218,6 +213,8 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
                         src={providerImage.src}
                         alt="Smiling Customer Support Representative"
                         class="provider-main-img"
+                        loading="lazy"
+                        decoding="async"
                     />
                 </div>
             </div>
@@ -358,7 +355,12 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
                     </p>
                 </div>
                 <div class="bpo-img">
-                    <img src={bpo.src} alt="BPO Team Representative" />
+                    <img
+                        src={bpoImage.src}
+                        alt="BPO Team Representative"
+                        loading="lazy"
+                        decoding="async"
+                    />
                 </div>
             </div>
         </section>
@@ -368,8 +370,10 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
             <div class="container transport-grid">
                 <div class="transport-img">
                     <img
-                        src={globalTransport.src}
+                        src={globalTransportImage.src}
                         alt="Ambulance plane medical transport"
+                        loading="lazy"
+                        decoding="async"
                     />
                 </div>
                 <div class="transport-content">
@@ -443,7 +447,7 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
                 <div class="split-col border-box">
                     <div class="col-header-img mb-30">
                         <img
-                            src={securityService.src}
+                            src={securityServiceImage.src}
                             alt="Security operations control room"
                         />
                     </div>
@@ -486,7 +490,7 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
                 <div class="split-col border-box">
                     <div class="col-header-img mb-30">
                         <img
-                            src={telemedicine.src}
+                            src={telemedicineImage.src}
                             alt="Telemedicine service representative"
                         />
                     </div>

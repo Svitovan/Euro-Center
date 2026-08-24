@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "@fontsource-variable/outfit";
+
 
 :root {
     --primary-navy: #0c1e43;
@@ -7,7 +8,7 @@
     --bg-light: #f8f9fa;
     --text-body: #4a5568;
     --border-light: #e2e8f0;
-    --font-family: 'Outfit', sans-serif;
+    --font-family: 'Outfit Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -1603,13 +1604,13 @@ section {
 
 /* Our Services Page Styles */
 .services-page {
-    text-align: center;
+    text-align: left;
 }
 
 .services-page .dash-list {
     width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 0;
+    margin-right: 0;
     text-align: left;
 }
 
@@ -1621,7 +1622,7 @@ section {
 .services-page .transport-content,
 .services-page .vip-content,
 .services-page .expat-content {
-    text-align: center;
+    text-align: left;
 }
 
 .services-page .provider-img-wrapper,
@@ -1629,8 +1630,8 @@ section {
 .services-page .transport-img,
 .services-page .vip-img,
 .services-page .expat-img {
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 0;
+    margin-right: 0;
 }
 
 .services-hero-section {
@@ -1694,6 +1695,7 @@ section {
     font-weight: 800;
     line-height: 1.15;
     color: var(--primary-navy);
+
 }
 
 .services-hero-desc {
@@ -1872,11 +1874,11 @@ section {
 
 /* Services Page Responsive */
 @media (max-width: 992px) {
-    .services-hero-container {
+.services-hero-container {
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         gap: 30px;
-        text-align: center;
+        text-align: left;
     }
 
     .services-hero-left,
@@ -1886,6 +1888,7 @@ section {
 
     .services-hero-title {
         font-size: 2.5rem;
+
     }
 
     .services-hero-badge {
@@ -1948,30 +1951,30 @@ section {
     .services-page .transport-grid,
     .services-page .premium-vip-grid,
     .services-page .expat-grid {
-        text-align: center;
-    }
-
-    .services-page .dash-list {
-        display: inline-block;
-        width: auto;
-        margin-left: auto;
-        margin-right: auto;
         text-align: left;
     }
 
-    .services-page .split-col,
+    .services-page .dash-list {
+        display: block;
+        width: fit-content;
+        margin-left: 0;
+        margin-right: 0;
+        text-align: left;
+    }
+
+.services-page .split-col,
     .services-page .border-box,
     .services-page .bpo-content,
     .services-page .transport-content,
     .services-page .vip-content,
     .services-page .expat-content {
         width: 100%;
-        text-align: center;
+        text-align: left;
     }
 
     .services-page img {
         display: block;
-        margin-left: auto;
-        margin-right: auto;
+        margin-left: 0;
+        margin-right: 0;
     }
 }

@@ -56,6 +56,8 @@ import playButton from "../assets/play-button.02529c12.svg";
                                 <img
                                     src={slide1.src}
                                     alt="Proven Partners Worldwide"
+                                    loading="eager"
+                                    fetchpriority="high"
                                 />
                             </div>
                         </div>
@@ -89,6 +91,8 @@ import playButton from "../assets/play-button.02529c12.svg";
                                 <img
                                     src={slide2.src}
                                     alt="Proven Partners Network"
+                                    loading="lazy"
+                                    decoding="async"
                                 />
                             </div>
                         </div>
@@ -124,6 +128,8 @@ import playButton from "../assets/play-button.02529c12.svg";
                                 <img
                                     src={slide3.src}
                                     alt="Over 50 years experience"
+                                    loading="lazy"
+                                    decoding="async"
                                 />
                             </div>
                         </div>
@@ -213,14 +219,7 @@ import playButton from "../assets/play-button.02529c12.svg";
         <section class="video-section">
             <div class="container">
                 <div class="video-wrapper">
-                    <video
-                        controls
-                        autoplay
-                        muted
-                        loop
-                        playsinline
-                        width="100%"
-                    >
+                    <video controls muted loop playsinline width="100%">
                         <source src="/video/long_small.mp4" type="video/mp4" />
                         Your browser does not support video playback.
                     </video>
@@ -237,6 +236,8 @@ import playButton from "../assets/play-button.02529c12.svg";
                         <img
                             src={travelImage.src}
                             alt="Travel and expatriate insurance solutions"
+                            loading="lazy"
+                            decoding="async"
                         />
                     </div>
                     <div class="service-row-content">
@@ -290,6 +291,8 @@ import playButton from "../assets/play-button.02529c12.svg";
                         <img
                             src={assistanceImage.src}
                             alt="Assistance companies networks"
+                            loading="lazy"
+                            decoding="async"
                         />
                     </div>
                     <div class="service-row-content">
@@ -342,6 +345,8 @@ import playButton from "../assets/play-button.02529c12.svg";
                         <img
                             src={corporateImage.src}
                             alt="Corporate assistance and support"
+                            loading="lazy"
+                            decoding="async"
                         />
                     </div>
                     <div class="service-row-content">
@@ -1196,6 +1201,8 @@ import playButton from "../assets/play-button.02529c12.svg";
                     <img
                         src={worldwideNetworkImage.src}
                         alt="Euro-Center Rescue Worker"
+                        loading="lazy"
+                        decoding="async"
                     />
                 </div>
             </div>
