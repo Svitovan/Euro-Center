@@ -128,6 +128,23 @@ The JSON files should also be valid JSON and the map resources should be reachab
 - Files in `src/assets/` should be imported into Astro components and referenced through the imported asset URL.
 - Avoid legacy paths such as `src/assets/...`, Windows-style paths, and relative `assets/...` paths in Astro markup.
 
+## Code Quality & Tooling
+
+To maintain code consistency and prevent bad commits, the project enforces automated checks:
+
+- **ESLint**: Static code analysis for JS/TS and `.astro` files via `eslint-plugin-astro`.
+- **Prettier**: Code formatting using `prettier-plugin-astro`.
+- **TypeScript**: Static type checking for components and scripts.
+- **Husky & lint-staged**: Intercepts `git commit` to automatically format and lint staged files before committing.
+
+### Code Quality Commands
+
+| Command | Description |
+| --- | --- |
+| `npm run lint` | Run ESLint checks |
+| `npm run format` | Auto-format codebase using Prettier |
+| `npm run check` | Run Astro TypeScript diagnostics |
+
 ## Documentation
 
 - [Astro documentation](https://docs.astro.build)
