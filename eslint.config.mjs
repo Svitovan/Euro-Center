@@ -1,10 +1,28 @@
-import eslintPluginAstro from 'eslint-plugin-astro';
+import eslintPluginAstro from "eslint-plugin-astro";
+import tsParser from "@typescript-eslint/parser";
 
 export default [
-  // Базовые рекомендации ESLint для Astro
   ...eslintPluginAstro.configs.recommended,
 
   {
-    ignores: ['dist/', '.astro/', 'node_modules/'],
+    files: ["*.astro", "**/*.astro"],
+    languageOptions: {
+      parser: eslintPluginAstro.parser,
+      parserOptions: {
+        parser: tsParser,
+        extraFileExtensions: [".astro"],
+      },
+    },
+  },
+
+  {
+    files: ["*.ts", "**/*.ts"],
+    languageOptions: {
+      parser: tsParser,
+    },
+  },
+
+  {
+    ignores: ["dist/", ".astro/", "node_modules/"],
   },
 ];

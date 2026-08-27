@@ -41,6 +41,7 @@ map2/
 The interface provides two primary display modes with real-time tab switching:
 
 ### 1. "Euro-Center Network" Mode (Office Branch View)
+
 - **Pin Visualization**: All corporate office locations use the shared dark-blue pin (`dark-blue.svg`).
 - **Selected Office**: Clicking an office pin changes only the selected pin to the green highlight icon.
 - **Network Coverage**: Clicking an office pin highlights it in green and colors all countries under its regional coverage network.
@@ -48,6 +49,7 @@ The interface provides two primary display modes with real-time tab switching:
 - **Clear Selection**: Features a **"✕ Clear Selection"** button to instantly deselect an office and reset country highlights.
 
 ### 2. "Medical Network" Mode (Provider Partner View)
+
 - **Global Network Stats**: Displays total accredited clinics and healthcare partners worldwide (70,000+).
 - **Interactive Hovering**: Hovering over any country highlights its outline, displays a cursor tooltip showing provider partner totals, and dynamically updates the country details in the sidebar.
 

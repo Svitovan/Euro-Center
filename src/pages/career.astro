@@ -1,19 +1,217 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+interface Vacancy {
+  id: string;
+  title: string;
+  department: string;
+  office: string;
+  location: string;
+  employmentType: string;
+  languages: string;
+  shifts: string;
+  startDate: string;
+  email: string;
+  statusBadge?: string;
+  intro: string[];
+  highlightsTitle?: string;
+  highlights: string[];
+  requirements: string[];
+  isOpenDefault?: boolean;
+}
+
+const vacancies: Vacancy[] = [
+  {
+    id: "german-speaking-coordinator-capetown",
+    title: "German-Speaking Assistance Coordinator",
+    department: "International Assistance Operations",
+    office: "Euro-Center Cape Town",
+    location: "Pier Place, Foreshore, Cape Town, South Africa",
+    employmentType: "Permanent",
+    languages: "German (C1/C2 or Native) & English (Fluent)",
+    shifts: "Yes, including evenings, nights and weekends",
+    startDate: "21 September 2026",
+    email: "hr.capetown@euro-center.com",
+    statusBadge: "Now Hiring",
+    isOpenDefault: true,
+    intro: [
+      "We’re hiring German-speaking Assistance Coordinators at Euro-Center Cape Town! If you’re fluent in German and looking for a role where every day is different, this could be an opportunity worth exploring.",
+      "As an <strong>International Assistance Coordinator</strong>, you’ll be at the heart of helping travellers when they need support most — coordinating assistance, communicating with policyholders, hospitals, medical professionals, ambulance services and partners around the world.",
+      "It’s a role that combines people, problem-solving, international communication and real responsibility. You’ll need to stay calm under pressure, think on your feet and find solutions in challenging situations — while knowing that your work is genuinely helping someone who may be far from home.",
+    ],
+    highlightsTitle: "What Makes the Role Exciting?",
+    highlights: [
+      "Work in a truly international environment",
+      "Use your German language skills every day",
+      "Communicate with people and partners across the globe",
+      "Build experience across medical assistance, travel, insurance and international operations",
+      "Develop your problem-solving and coordination skills",
+      "Join a stable global organisation with international professional training",
+      "Work alongside a diverse, multicultural team in Cape Town, South Africa",
+    ],
+    requirements: [
+      "Previous experience in medical assistance, travel, insurance, claims, customer service, healthcare, emergency services or tourism is advantageous — but what really matters is that you’re reliable, open-minded, adaptable, calm under pressure and passionate about helping people.",
+    ],
+  },
+];
 ---
 
-<Layout title="Career">
-  <main id="main-content" class="content-page">
+<Layout title="Career Opportunities">
+  <main id="main-content" class="content-page career-page">
     <section class="content-page__section">
       <div class="container content-page__container">
         <header class="content-page__header">
-          <h1 class="section-heading mb-10">Career opportunities</h1>
+          <h1 class="section-heading mb-10">Career Opportunities</h1>
           <div class="yellow-separator" aria-hidden="true"></div>
-        </header>
-        <article class="content-page__body">
-          <p class="content-page__placeholder">
-            Add career opportunities content here. A.
+          <p class="career-lead">
+            Take your career further with Euro-Center. Explore our current
+            openings below and join our global network of medical and travel
+            assistance professionals.
           </p>
+        </header>
+
+        <article class="content-page__body career-body">
+          <div class="vacancies-list">
+            {
+              vacancies.map((job) => (
+                <details
+                  class="vacancy-accordion"
+                  open={job.isOpenDefault}
+                  id={job.id}
+                >
+                  <summary class="vacancy-summary">
+                    <div class="vacancy-summary__main">
+                      <div class="vacancy-summary__badges">
+                        {job.statusBadge && (
+                          <span class="job-badge job-badge--active">
+                            {job.statusBadge}
+                          </span>
+                        )}
+                        <span class="job-badge">{job.office}</span>
+                      </div>
+                      <h2 class="vacancy-summary__title">{job.title}</h2>
+                      <p class="vacancy-summary__meta">
+                        <span>{job.department}</span>
+                        <span class="meta-dot">·</span>
+                        <span>{job.location}</span>
+                      </p>
+                    </div>
+                    <div class="vacancy-summary__action">
+                      <span class="vacancy-summary__action-text">Details</span>
+                      <div class="vacancy-summary__chevron" aria-hidden="true">
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M6 9L12 15L18 9"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </summary>
+
+                  <div class="vacancy-content">
+                    <div class="job-meta-grid">
+                      <div class="job-meta-item">
+                        <span class="job-meta-item__label">Location</span>
+                        <span class="job-meta-item__value">{job.location}</span>
+                      </div>
+                      <div class="job-meta-item">
+                        <span class="job-meta-item__label">
+                          Employment Type
+                        </span>
+                        <span class="job-meta-item__value">
+                          {job.employmentType}
+                        </span>
+                      </div>
+                      <div class="job-meta-item">
+                        <span class="job-meta-item__label">
+                          Languages Required
+                        </span>
+                        <span class="job-meta-item__value">
+                          {job.languages}
+                        </span>
+                      </div>
+                      <div class="job-meta-item">
+                        <span class="job-meta-item__label">Shifts</span>
+                        <span class="job-meta-item__value">{job.shifts}</span>
+                      </div>
+                      <div class="job-meta-item">
+                        <span class="job-meta-item__label">Start Date</span>
+                        <span class="job-meta-item__value">
+                          {job.startDate}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="job-section">
+                      <h3 class="job-section__title">About the Role</h3>
+                      {job.intro.map((paragraph) => (
+                        <p set:html={paragraph} />
+                      ))}
+                    </div>
+
+                    <div class="job-section">
+                      <h3 class="job-section__title">
+                        {job.highlightsTitle || "What Makes the Role Exciting?"}
+                      </h3>
+                      <ul class="dash-list">
+                        {job.highlights.map((item) => (
+                          <li>
+                            <strong>{item}</strong>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="job-section">
+                      <h3 class="job-section__title">Who We Are Looking For</h3>
+                      {job.requirements.map((paragraph) => (
+                        <p set:html={paragraph} />
+                      ))}
+                    </div>
+
+                    <div class="job-apply-box">
+                      <div class="job-apply-box__content">
+                        <h3 class="job-apply-box__title">Ready to Apply?</h3>
+                        <p class="job-apply-box__desc">
+                          If you’re ready to turn your language skills into an
+                          international career with purpose, send your updated
+                          CV directly to our HR team.
+                        </p>
+                        <div class="job-apply-box__actions">
+                          <a
+                            href={`mailto:${job.email}?subject=Application%20-%20${encodeURIComponent(job.title)}`}
+                            class="btn btn--apply"
+                          >
+                            Apply via Email
+                          </a>
+                          <span class="job-apply-box__email">
+                            Send your CV to:{" "}
+                            <a href={`mailto:${job.email}`}>{job.email}</a>
+                          </span>
+                        </div>
+                      </div>
+                      <div class="job-apply-box__share">
+                        <p>
+                          Know someone who would thrive in this role? Share this
+                          opportunity with them!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              ))
+            }
+          </div>
         </article>
       </div>
     </section>

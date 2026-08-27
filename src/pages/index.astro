@@ -12,1205 +12,1062 @@ import playButton from "../assets/play-button.02529c12.svg";
 ---
 
 <Layout title="Euro-Center - Local Assistance - Worldwide">
-    <Fragment slot="head">
-        <link rel="stylesheet" href="/map/css/styles.css" />
-    </Fragment>
-    <!-- Skip to Main Content Link for Keyboard / Screen Reader Accessibility -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/map/css/styles.css" />
+  </Fragment>
+  <!-- Skip to Main Content Link for Keyboard / Screen Reader Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Main Content -->
-    <main id="main-content">
-        <!-- Hero Gallery Section -->
-        <section
-            class="hero-section hero-slider-section"
-            aria-label="Hero Feature Gallery"
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Gallery Section -->
+    <section
+      class="hero-section hero-slider-section"
+      aria-label="Hero Feature Gallery"
+    >
+      <div class="hero-slider" id="hero-slider">
+        <div class="hero-slides-wrapper">
+          <!-- Slider 1 -->
+          <div
+            class="hero-slide active"
+            id="hero-slide-1"
+            role="tabpanel"
+            aria-labelledby="hero-dot-1"
+            aria-hidden="false"
+          >
+            <div class="container hero-container">
+              <div class="hero-content">
+                <h1 class="hero-title">
+                  We have built a network<br /> of 70,000 medical facilities.<br
+                  /><span class="text-blue">Worldwide.</span>
+                </h1>
+                <p class="hero-subtitle">
+                  We have built an unparalleled worldwide network for cashless
+                  assistance solutions.<br /><strong
+                    >Global. Extensive. Reliable. Connected.</strong
+                  >
+                </p>
+                <a href="/about" class="btn">ABOUT US</a>
+              </div>
+              <div class="hero-image">
+                <img
+                  src={slide1.src}
+                  alt="Proven Partners Worldwide"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div
+            class="hero-slide"
+            id="hero-slide-2"
+            role="tabpanel"
+            aria-labelledby="hero-dot-2"
+            aria-hidden="true"
+            inert
+          >
+            <div class="container hero-container">
+              <div class="hero-content">
+                <h1 class="hero-title">
+                  We only work<br />with proven partners.<br /><span
+                    class="text-blue">Worldwide.</span
+                  >
+                </h1>
+                <p class="hero-subtitle">
+                  We have built an unparalleled worldwide network for cashless
+                  assistance solutions.<br /><strong
+                    >Global. Extensive. Reliable. Connected.</strong
+                  >
+                </p>
+                <a href="/about" class="btn">ABOUT US</a>
+              </div>
+              <div class="hero-image">
+                <img
+                  src={slide2.src}
+                  alt="Proven Partners Network"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div
+            class="hero-slide"
+            id="hero-slide-3"
+            role="tabpanel"
+            aria-labelledby="hero-dot-3"
+            aria-hidden="true"
+            inert
+          >
+            <div class="container hero-container">
+              <div class="hero-content">
+                <h1 class="hero-title">
+                  Over 50 years,<br />we have reliably handled<br />thousands of
+                  cases.<br /><span class="text-blue">Worldwide.</span>
+                </h1>
+                <p class="hero-subtitle">
+                  We have built an unparalleled worldwide network for cashless
+                  assistance solutions.<br /><strong
+                    >Global. Extensive. Reliable. Connected.</strong
+                  >
+                </p>
+                <a href="/about" class="btn">ABOUT US</a>
+              </div>
+              <div class="hero-image">
+                <img
+                  src={slide3.src}
+                  alt="Over 50 years experience"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Navigation Dots -->
+        <div
+          class="hero-dots"
+          role="tablist"
+          aria-label="Hero Gallery Navigation"
         >
-            <div class="hero-slider" id="hero-slider">
-                <div class="hero-slides-wrapper">
-                    <!-- Slider 1 -->
-                    <div
-                        class="hero-slide active"
-                        id="hero-slide-1"
-                        role="tabpanel"
-                        aria-labelledby="hero-dot-1"
-                        aria-hidden="false"
-                    >
-                        <div class="container hero-container">
-                            <div class="hero-content">
-                                <h1 class="hero-title">
-                                    We have built a network<br /> of 70,000 medical
-                                    facilities.<br /><span class="text-blue"
-                                        >Worldwide.</span
-                                    >
-                                </h1>
-                                <p class="hero-subtitle">
-                                    We have built an unparalleled worldwide
-                                    network for cashless assistance solutions.<br
-                                    /><strong
-                                        >Global. Extensive. Reliable. Connected.</strong
-                                    >
-                                </p>
-                                <a href="/about" class="btn">ABOUT US</a>
-                            </div>
-                            <div class="hero-image">
-                                <img
-                                    src={slide1.src}
-                                    alt="Proven Partners Worldwide"
-                                    loading="eager"
-                                    fetchpriority="high"
-                                />
-                            </div>
-                        </div>
-                    </div>
+          <button
+            class="hero-dot active"
+            id="hero-dot-1"
+            type="button"
+            data-slide="0"
+            role="tab"
+            aria-selected="true"
+            aria-controls="hero-slide-1"
+            aria-label="Slide 1"
+            tabindex="0"></button>
+          <button
+            class="hero-dot"
+            id="hero-dot-2"
+            type="button"
+            data-slide="1"
+            role="tab"
+            aria-selected="false"
+            aria-controls="hero-slide-2"
+            aria-label="Slide 2"
+            tabindex="-1"></button>
+          <button
+            class="hero-dot"
+            id="hero-dot-3"
+            type="button"
+            data-slide="2"
+            role="tab"
+            aria-selected="false"
+            aria-controls="hero-slide-3"
+            aria-label="Slide 3"
+            tabindex="-1"></button>
+        </div>
+        <button
+          class="hero-autoplay-toggle"
+          id="hero-autoplay-toggle"
+          type="button"
+          aria-pressed="false">Pause slideshow</button
+        >
+      </div>
+    </section>
 
-                    <!-- Slide 2 -->
-                    <div
-                        class="hero-slide"
-                        id="hero-slide-2"
-                        role="tabpanel"
-                        aria-labelledby="hero-dot-2"
-                        aria-hidden="true"
-                        inert
-                    >
-                        <div class="container hero-container">
-                            <div class="hero-content">
-                                <h1 class="hero-title">
-                                    We only work<br />with proven partners.<br
-                                    /><span class="text-blue">Worldwide.</span>
-                                </h1>
-                                <p class="hero-subtitle">
-                                    We have built an unparalleled worldwide
-                                    network for cashless assistance solutions.<br
-                                    /><strong
-                                        >Global. Extensive. Reliable. Connected.</strong
-                                    >
-                                </p>
-                                <a href="/about" class="btn">ABOUT US</a>
-                            </div>
-                            <div class="hero-image">
-                                <img
-                                    src={slide2.src}
-                                    alt="Proven Partners Network"
-                                    loading="lazy"
-                                    decoding="async"
-                                />
-                            </div>
-                        </div>
-                    </div>
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container stats-container">
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="stat-count" data-target="55">0</span>
+            <span class="stat-line"></span>
+          </div>
+          <div class="stat-label">years<br />of experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="stat-count" data-target="100">0</span><sup>+</sup>
+            <span class="stat-line"></span>
+          </div>
+          <div class="stat-label">
+            fully satisfied<br />B2B customers
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="stat-count" data-target="12">0</span>
+            <span class="stat-line"></span>
+          </div>
+          <div class="stat-label">
+            assistance centers<br />worldwide
+          </div>
+        </div>
+      </div>
+    </section>
 
-                    <!-- Slide 3 -->
-                    <div
-                        class="hero-slide"
-                        id="hero-slide-3"
-                        role="tabpanel"
-                        aria-labelledby="hero-dot-3"
-                        aria-hidden="true"
-                        inert
-                    >
-                        <div class="container hero-container">
-                            <div class="hero-content">
-                                <h1 class="hero-title">
-                                    Over 50 years,<br />we have reliably handled<br
-                                    />thousands of cases.<br /><span
-                                        class="text-blue">Worldwide.</span
-                                    >
-                                </h1>
-                                <p class="hero-subtitle">
-                                    We have built an unparalleled worldwide
-                                    network for cashless assistance solutions.<br
-                                    /><strong
-                                        >Global. Extensive. Reliable. Connected.</strong
-                                    >
-                                </p>
-                                <a href="/about" class="btn">ABOUT US</a>
-                            </div>
-                            <div class="hero-image">
-                                <img
-                                    src={slide3.src}
-                                    alt="Over 50 years experience"
-                                    loading="lazy"
-                                    decoding="async"
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- Video Player Section -->
+    <section class="video-section">
+      <div class="container">
+        <div class="video-wrapper">
+          <video controls muted loop playsinline width="100%">
+            <source src="/video/long_small.mp4" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        </div>
+      </div>
+    </section>
 
-                <!-- Slider Navigation Dots -->
-                <div
-                    class="hero-dots"
-                    role="tablist"
-                    aria-label="Hero Gallery Navigation"
+    <!-- Services Rows Section -->
+    <section class="services-rows-section">
+      <div class="container">
+        <!-- Travel Insurance Row -->
+        <div class="service-row">
+          <div class="service-row-img">
+            <img
+              src={travelImage.src}
+              alt="Travel and expatriate insurance solutions"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="service-row-content">
+            <h2 class="service-row-title mb-20">
+              Travel and expatriate<br />insurance companies
+            </h2>
+            <p class="service-row-desc">
+              Euro-Center has serviced its expatriate and travel insurance
+              shareholder companies since 1971. Many companies in the Munich Re
+              group multiple third party insurance companies from all over the
+              world, have since benefited from our services. Our insurance
+              clients list global players, as well as smaller companies.
+              Dependent on their specific requirements <strong
+                >we provide emergency assistance via our 24/7 assistance hubs
+                and chosen language platforms, travel assistance, claims
+                handling, specialised expatriate services and associated
+                services.</strong
+              >
+            </p>
+            <ul class="dash-list mb-30">
+              <li>
+                <strong>Travel assistance and advice</strong>
+              </li>
+              <li>
+                <strong>Multiple language platforms</strong>
+              </li>
+              <li>
+                <strong>Claims handling and cost containment</strong>
+              </li>
+              <li>
+                <strong>Outsourcing solutions</strong> of customer service and claims
+                handling
+              </li>
+              <li><strong>Country reports</strong></li>
+              <li>
+                <strong>Associated services:</strong> psychological support and security
+                solutions
+              </li>
+            </ul>
+            <a href="/services" class="btn">ALL OUR SERVICES</a>
+          </div>
+        </div>
+
+        <!-- Assistance Companies Row -->
+        <div class="service-row reverse">
+          <div class="service-row-img">
+            <img
+              src={assistanceImage.src}
+              alt="Assistance companies networks"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="service-row-content">
+            <h2 class="service-row-title mb-20">Assistance companies</h2>
+            <p class="service-row-desc">
+              Assistance companies with their own 24/7 call centers enjoy
+              <strong
+                >direct access to our 12 Euro-Centers covering all regions
+                around the globe</strong
+              >
+              and provide <strong
+                >specialised know-how and local knowledge.</strong
+              > Instead of working with multiple TPAs around the globe, they benefit
+              from <strong
+                >one seamless solution covering assistance and network in all
+                countries and territories.</strong
+              > Our assistance clients include global top five companies, as well
+              as smaller boutique operations.
+            </p>
+            <ul class="dash-list mb-30">
+              <li>
+                <strong>Local advice and know-how</strong>
+              </li>
+              <li>
+                <strong>Navigation</strong> to the best providers for quality and
+                cost
+              </li>
+              <li>
+                <strong>Case management support</strong>
+              </li>
+              <li><strong>Local language skills</strong></li>
+              <li>
+                <strong>Air ambulance quotations</strong>
+              </li>
+              <li>
+                <strong>Real time access</strong> to an interface of Euro-Centers
+                case handling system
+              </li>
+            </ul>
+            <a href="/services" class="btn">ALL OUR SERVICES</a>
+          </div>
+        </div>
+
+        <!-- Corporate Companies Row -->
+        <div class="service-row">
+          <div class="service-row-img">
+            <img
+              src={corporateImage.src}
+              alt="Corporate assistance and support"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="service-row-content">
+            <h2 class="service-row-title mb-20">Corporate companies</h2>
+            <p class="service-row-desc">
+              Companies who are self-insured or partly self-insured are provided
+              <strong
+                >full 24/7 medical assistance, local network access, cashless
+                services, advice, and evacuation solutions. Various security
+                services, remote onsite medical personnel solutions, and
+                occupational health services may be chosen as add-ons.</strong
+              >
+            </p>
+            <ul class="dash-list mb-30">
+              <li>
+                <strong>Emergency assistance solutions</strong>
+              </li>
+              <li>
+                <strong>Provider network app solution</strong>
+              </li>
+              <li>
+                <strong>Provision</strong> of medical emergency response plans (MERPs)
+              </li>
+              <li>
+                <strong>Associated services:</strong> topside support and security
+                solutions
+              </li>
+              <li>
+                <strong>Expatriate & local employee support and advice</strong>
+              </li>
+              <li>
+                <strong>Occupational health services</strong>
+              </li>
+            </ul>
+            <a href="/services" class="btn">ALL OUR SERVICES</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Network Map Section -->
+    <section class="network-map-section" id="our-offices">
+      <div
+        class="homepage-map homepage-map--embedded"
+        data-map-base="/map"
+        aria-label="Euro-Center Global Offices Interactive Map"
+      >
+        <div class="interactive-map__header">
+          <h2 class="homepage-map__headline" id="map-headline">
+            Euro-Center network
+          </h2>
+          <div
+            class="homepage-map__switch_buttons"
+            role="tablist"
+            aria-label="Map Mode Selector"
+          >
+            <button
+              type="button"
+              class="active"
+              id="map_grouped"
+              role="tab"
+              aria-selected="true"
+              aria-controls="worldMap">Euro-Center<br />Network</button
+            >
+            <button
+              type="button"
+              id="map_simple"
+              role="tab"
+              aria-selected="false"
+              aria-controls="worldMap">Medical<br />Network</button
+            >
+          </div>
+        </div>
+
+        <div class="interactive-map__layout">
+          <div class="interactive-map__details" aria-live="polite">
+            <div
+              class="homepage-map__country-detail__inner homepage-map__country-detail__inner__grouped"
+            >
+              <div class="groupDetail is-hidden">
+                <strong
+                  class="homepage-map__country-detail__grouped__name homepage-map__country-detail__name"
+                  >EURO-CENTER</strong
                 >
-                    <button
-                        class="hero-dot active"
-                        id="hero-dot-1"
-                        type="button"
-                        data-slide="0"
-                        role="tab"
-                        aria-selected="true"
-                        aria-controls="hero-slide-1"
-                        aria-label="Slide 1"
-                        tabindex="0"></button>
-                    <button
-                        class="hero-dot"
-                        id="hero-dot-2"
-                        type="button"
-                        data-slide="1"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="hero-slide-2"
-                        aria-label="Slide 2"
-                        tabindex="-1"></button>
-                    <button
-                        class="hero-dot"
-                        id="hero-dot-3"
-                        type="button"
-                        data-slide="2"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="hero-slide-3"
-                        aria-label="Slide 3"
-                        tabindex="-1"></button>
+                <div class="row homepage-map__country-detail__grouped__address">
                 </div>
                 <button
-                    class="hero-autoplay-toggle"
-                    id="hero-autoplay-toggle"
-                    type="button"
-                    aria-pressed="false">Pause slideshow</button
+                  type="button"
+                  class="btn-reset-selection is-hidden"
+                  id="btn-clear-selection"
+                  aria-label="Clear office selection">✕ Clear Selection</button
                 >
+              </div>
+              <div class="groupDefault">
+                <p>Select an office pin to view regional branch information.</p>
+              </div>
             </div>
-        </section>
 
-        <!-- Stats Section -->
-        <section class="stats-section">
-            <div class="container stats-container">
-                <div class="stat-item">
-                    <div class="stat-number">
-                        <span class="stat-count" data-target="55">0</span>
-                        <span class="stat-line"></span>
-                    </div>
-                    <div class="stat-label">years<br />of experience</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">
-                        <span class="stat-count" data-target="100">0</span><sup
-                            >+</sup
-                        >
-                        <span class="stat-line"></span>
-                    </div>
-                    <div class="stat-label">
-                        fully satisfied<br />B2B customers
-                    </div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">
-                        <span class="stat-count" data-target="12">0</span>
-                        <span class="stat-line"></span>
-                    </div>
-                    <div class="stat-label">
-                        assistance centers<br />worldwide
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Video Player Section -->
-        <section class="video-section">
-            <div class="container">
-                <div class="video-wrapper">
-                    <video controls muted loop playsinline width="100%">
-                        <source src="/video/long_small.mp4" type="video/mp4" />
-                        Your browser does not support video playback.
-                    </video>
-                </div>
-            </div>
-        </section>
-
-        <!-- Services Rows Section -->
-        <section class="services-rows-section">
-            <div class="container">
-                <!-- Travel Insurance Row -->
-                <div class="service-row">
-                    <div class="service-row-img">
-                        <img
-                            src={travelImage.src}
-                            alt="Travel and expatriate insurance solutions"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    </div>
-                    <div class="service-row-content">
-                        <h2 class="service-row-title mb-20">
-                            Travel and expatriate<br />insurance companies
-                        </h2>
-                        <p class="service-row-desc">
-                            Euro-Center has serviced its expatriate and travel
-                            insurance shareholder companies since 1971. Many
-                            companies in the Munich Re group multiple third
-                            party insurance companies from all over the world,
-                            have since benefited from our services. Our
-                            insurance clients list global players, as well as
-                            smaller companies. Dependent on their specific
-                            requirements <strong
-                                >we provide emergency assistance via our 24/7
-                                assistance hubs and chosen language platforms,
-                                travel assistance, claims handling, specialised
-                                expatriate services and associated services.</strong
-                            >
-                        </p>
-                        <ul class="dash-list mb-30">
-                            <li>
-                                <strong>Travel assistance and advice</strong>
-                            </li>
-                            <li>
-                                <strong>Multiple language platforms</strong>
-                            </li>
-                            <li>
-                                <strong
-                                    >Claims handling and cost containment</strong
-                                >
-                            </li>
-                            <li>
-                                <strong>Outsourcing solutions</strong> of customer
-                                service and claims handling
-                            </li>
-                            <li><strong>Country reports</strong></li>
-                            <li>
-                                <strong>Associated services:</strong> psychological
-                                support and security solutions
-                            </li>
-                        </ul>
-                        <a href="/services" class="btn">ALL OUR SERVICES</a>
-                    </div>
-                </div>
-
-                <!-- Assistance Companies Row -->
-                <div class="service-row reverse">
-                    <div class="service-row-img">
-                        <img
-                            src={assistanceImage.src}
-                            alt="Assistance companies networks"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    </div>
-                    <div class="service-row-content">
-                        <h2 class="service-row-title mb-20">
-                            Assistance companies
-                        </h2>
-                        <p class="service-row-desc">
-                            Assistance companies with their own 24/7 call
-                            centers enjoy
-                            <strong
-                                >direct access to our 12 Euro-Centers covering
-                                all regions around the globe</strong
-                            >
-                            and provide <strong
-                                >specialised know-how and local knowledge.</strong
-                            > Instead of working with multiple TPAs around the globe,
-                            they benefit from <strong
-                                >one seamless solution covering assistance and
-                                network in all countries and territories.</strong
-                            > Our assistance clients include global top five companies,
-                            as well as smaller boutique operations.
-                        </p>
-                        <ul class="dash-list mb-30">
-                            <li>
-                                <strong>Local advice and know-how</strong>
-                            </li>
-                            <li>
-                                <strong>Navigation</strong> to the best providers
-                                for quality and cost
-                            </li>
-                            <li>
-                                <strong>Case management support</strong>
-                            </li>
-                            <li><strong>Local language skills</strong></li>
-                            <li>
-                                <strong>Air ambulance quotations</strong>
-                            </li>
-                            <li>
-                                <strong>Real time access</strong> to an interface
-                                of Euro-Centers case handling system
-                            </li>
-                        </ul>
-                        <a href="/services" class="btn">ALL OUR SERVICES</a>
-                    </div>
-                </div>
-
-                <!-- Corporate Companies Row -->
-                <div class="service-row">
-                    <div class="service-row-img">
-                        <img
-                            src={corporateImage.src}
-                            alt="Corporate assistance and support"
-                            loading="lazy"
-                            decoding="async"
-                        />
-                    </div>
-                    <div class="service-row-content">
-                        <h2 class="service-row-title mb-20">
-                            Corporate companies
-                        </h2>
-                        <p class="service-row-desc">
-                            Companies who are self-insured or partly
-                            self-insured are provided
-                            <strong
-                                >full 24/7 medical assistance, local network
-                                access, cashless services, advice, and
-                                evacuation solutions. Various security services,
-                                remote onsite medical personnel solutions, and
-                                occupational health services may be chosen as
-                                add-ons.</strong
-                            >
-                        </p>
-                        <ul class="dash-list mb-30">
-                            <li>
-                                <strong>Emergency assistance solutions</strong>
-                            </li>
-                            <li>
-                                <strong>Provider network app solution</strong>
-                            </li>
-                            <li>
-                                <strong>Provision</strong> of medical emergency response
-                                plans (MERPs)
-                            </li>
-                            <li>
-                                <strong>Associated services:</strong> topside support
-                                and security solutions
-                            </li>
-                            <li>
-                                <strong
-                                    >Expatriate & local employee support and
-                                    advice</strong
-                                >
-                            </li>
-                            <li>
-                                <strong>Occupational health services</strong>
-                            </li>
-                        </ul>
-                        <a href="/services" class="btn">ALL OUR SERVICES</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Interactive Network Map Section -->
-        <section class="network-map-section" id="our-offices">
             <div
-                class="homepage-map homepage-map--embedded"
-                data-map-base="/map"
-                aria-label="Euro-Center Global Offices Interactive Map"
+              class="homepage-map__country-detail__inner homepage-map__country-detail__inner__simple is-hidden"
             >
-                <div class="interactive-map__header">
-                    <h2 class="homepage-map__headline" id="map-headline">
-                        Euro-Center network
-                    </h2>
-                    <div
-                        class="homepage-map__switch_buttons"
-                        role="tablist"
-                        aria-label="Map Mode Selector"
-                    >
-                        <button
-                            type="button"
-                            class="active"
-                            id="map_grouped"
-                            role="tab"
-                            aria-selected="true"
-                            aria-controls="worldMap"
-                            >Euro-Center<br />Network</button
-                        >
-                        <button
-                            type="button"
-                            id="map_simple"
-                            role="tab"
-                            aria-selected="false"
-                            aria-controls="worldMap"
-                            >Medical<br />Network</button
-                        >
-                    </div>
-                </div>
-
-                <div class="interactive-map__layout">
-                    <div class="interactive-map__details" aria-live="polite">
-                        <div
-                            class="homepage-map__country-detail__inner homepage-map__country-detail__inner__grouped"
-                        >
-                            <div class="groupDetail is-hidden">
-                                <strong
-                                    class="homepage-map__country-detail__grouped__name homepage-map__country-detail__name"
-                                    >EURO-CENTER</strong
-                                >
-                                <div
-                                    class="row homepage-map__country-detail__grouped__address"
-                                >
-                                </div>
-                                <button
-                                    type="button"
-                                    class="btn-reset-selection is-hidden"
-                                    id="btn-clear-selection"
-                                    aria-label="Clear office selection"
-                                    >✕ Clear Selection</button
-                                >
-                            </div>
-                            <div class="groupDefault">
-                                <p>
-                                    Select an office pin to view regional branch
-                                    information.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div
-                            class="homepage-map__country-detail__inner homepage-map__country-detail__inner__simple is-hidden"
-                        >
-                            <strong
-                                class="homepage-map__country-detail__simple__name homepage-map__country-detail__name"
-                                >&nbsp;</strong
-                            >
-                            <span class="homepage-map__country-detail__count"
-                                >0</span
-                            >
-                            <span class="homepage-map__country-detail__prov"
-                                >Total provider partners</span
-                            >
-                            <div class="homepage-map__country-detail__explore">
-                                Explore the map<span></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="interactive-map__canvas">
-                        <div
-                            id="map-tooltip"
-                            class="interactive-map__tooltip"
-                            role="tooltip"
-                            aria-hidden="true"
-                        >
-                        </div>
-                        <div
-                            class="interactive-map__zoom-controls"
-                            role="group"
-                            aria-label="Map Zoom Controls"
-                        >
-                            <button
-                                type="button"
-                                class="interactive-map__zoom-btn"
-                                id="btn-zoom-in"
-                                aria-label="Zoom in"
-                                title="Zoom in">+</button
-                            >
-                            <button
-                                type="button"
-                                class="interactive-map__zoom-btn"
-                                id="btn-zoom-out"
-                                aria-label="Zoom out"
-                                title="Zoom out">−</button
-                            >
-                            <button
-                                type="button"
-                                class="interactive-map__zoom-btn"
-                                id="btn-zoom-reset"
-                                aria-label="Reset zoom"
-                                title="Reset zoom">⟲</button
-                            >
-                        </div>
-                        <svg
-                            id="worldMap"
-                            viewBox="0 0 1000 392"
-                            width="100%"
-                            height="auto"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-label="World map showing Euro-Center office locations and medical provider coverage"
-                        >
-                            <!-- Country paths and office pins are generated by map/js/main.js. -->
-                        </svg>
-                    </div>
-                </div>
+              <strong
+                class="homepage-map__country-detail__simple__name homepage-map__country-detail__name"
+                >&nbsp;</strong
+              >
+              <span class="homepage-map__country-detail__count">0</span>
+              <span class="homepage-map__country-detail__prov"
+                >Total provider partners</span
+              >
+              <div class="homepage-map__country-detail__explore">
+                Explore the map<span></span>
+              </div>
             </div>
-        </section>
+          </div>
 
-        <!-- Case Studies Slider Section -->
-        <section
-            class="case-studies-section"
-            aria-label="Case Studies Carousel"
-        >
-            <div class="container">
-                <h2 class="case-studies-title mb-40">Case studies</h2>
-
-                <div class="carousel-container">
-                    <button
-                        class="carousel-btn prev"
-                        type="button"
-                        aria-label="Previous Case Study Slide"
-                    >
-                        <img
-                            src={arrowBottom.src}
-                            alt=""
-                            aria-hidden="true"
-                            class="arrow-left-img"
-                        />
-                    </button>
-
-                    <div class="carousel-viewport">
-                        <div class="carousel-track">
-                            <!-- Slide 1 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-1"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-1"
-                                aria-hidden="false"
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Choosing the right provider in Singapore
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            An expatriate in Singapore with
-                                            European expatriate insurance
-                                            informed Euro-Center Bangkok that
-                                            his doctor had recommended he
-                                            undergo lumbar spine surgery, a very
-                                            delicate procedure. The Bangkok
-                                            assistance team recommended a second
-                                            medical opinion due to the
-                                            complexity of the surgery. It was
-                                            advised that the cost could be
-                                            extremely high in certain
-                                            Singaporean medical center’s,
-                                            without necessarily receiving
-                                            superior treatment.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            The expatriate needed the surgery,
-                                            and so, was admitted to a
-                                            Euro-Center preferred medical
-                                            provider. Asides from smooth case
-                                            handling, this resulted in a medical
-                                            cost savings of EUR 20,000 compared
-                                            to the initial quote obtained by the
-                                            expat from a provider outside of
-                                            Euro-Center’s network.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Slide 2 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-2"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-2"
-                                aria-hidden="true"
-                                inert
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Transportation of vaccine to Ethiopia
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            A particular vaccine, unavailable in
-                                            Ethiopia, was urgently needed for an
-                                            expatriate family. The family
-                                            requested commercial flights to
-                                            Kenya to obtain the vaccinations.
-                                            Euro-Center Cape Town arranged for
-                                            the vaccine to be imported to
-                                            Ethiopia via one of its medical
-                                            network providers in Addis Ababa.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            The vaccine was legally registered
-                                            and stored at one of Euro-Center’s
-                                            preferred medical providers.
-                                            Euro-Center Cape Town arranged for
-                                            the vaccination of the family via a
-                                            local registered nurse. The family
-                                            avoided an inconvenient flight to
-                                            Nairobi, and the insurance company
-                                            saved EUR 5,200.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Slide 3 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-3"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-3"
-                                aria-hidden="true"
-                                inert
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Second medical opinion for child on holiday
-                                    in Turkey
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            A 9-year-old boy on holiday with his
-                                            family in Turkey was admitted to a
-                                            local hospital in Izmir with
-                                            abdominal pain. The medical report
-                                            obtained from Euro-Center Istanbul
-                                            showed diagnosis as acute
-                                            appendicitis. The Euro-Center
-                                            medical team reviewed the report and
-                                            found no evidence of this.
-                                            Euro-Center Istanbul immediately
-                                            transferred the child to another
-                                            hospital in Izmir, one within
-                                            Euro-Center’s network of providers.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            This hospital diagnosed the boy with
-                                            abdominal lymphangitis, which was
-                                            successfully treated. The child was
-                                            discharged the day after treatment.
-                                            Total savings: EUR 10,000 and as
-                                            important, a 9-year-old boy avoided
-                                            unnecessary surgery.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Slide 4 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-4"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-4"
-                                aria-hidden="true"
-                                inert
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Security support amidst earthquake in
-                                    Indonesia
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            When a major earthquake hit the
-                                            Indonesian island of Sulawesi in
-                                            January 2021, local resources were
-                                            overstretched and medical facilities
-                                            in the vicinity overrun. A Czech
-                                            tourist was injured during the
-                                            earthquake. He contacted the
-                                            Euro-Center emergency assistance
-                                            team in Prague. The medical team
-                                            assessed his injuries via video
-                                            link, and confirmed he was well
-                                            enough to be transported on a
-                                            commercial flight. Extraction from
-                                            the area was however a problem.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            Euro-Center’s security partner was
-                                            activated by the emergency team in
-                                            Prague, though it was apparent local
-                                            support was needed. As Asia falls
-                                            under the responsibility of
-                                            Euro-Center Bangkok, they organised
-                                            a local security consultant with
-                                            local language capabilities and
-                                            contacts. The local security
-                                            consultant secured air
-                                            transportation to the city of
-                                            Balikpapan, where the Czech tourist
-                                            could receive treatment, before
-                                            travelling home.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Slide 5 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-5"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-5"
-                                aria-hidden="true"
-                                inert
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Luggage delays and flight cancellations in
-                                    Europe
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            Due to the unexpected spike in
-                                            travel following the Covid pandemic,
-                                            there have been many flight delays
-                                            and cancellations. This led to an
-                                            unprecedented high number of
-                                            assistance cases for emergency
-                                            accommodation. Euro-Center Mallorca,
-                                            Euro-Center Cyprus and Euro-Center
-                                            Prague, are responsible for the
-                                            high-volume touristic destinations
-                                            in Europe.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            Each office worked relentlessly to
-                                            keep up with the calls for
-                                            assistance following delayed or
-                                            cancelled flights. By expanding the
-                                            radius of the local hotel and guest
-                                            house network, areas away from
-                                            overbooked touristic areas, cities
-                                            and airports were found to ensure
-                                            accommodation for the many stranded
-                                            tourists.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Slide 6 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-6"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-6"
-                                aria-hidden="true"
-                                inert
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Medical specialist consultation via
-                                    telemedicine for remote policyholder
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            A policyholder in Tonga suffered a
-                                            laceration of the left wrist, due to
-                                            a machete knife accident. The
-                                            suspected diagnosis was a severed
-                                            tendon. Due to a lack of specialist
-                                            medical treatment in Tonga,
-                                            Euro-Center Sydney arranged a
-                                            telemedicine specialist consultation
-                                            with an upper limb Specialist in
-                                            Brisbane, Australia.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            Euro-Center Sydney further supported
-                                            the policyholder by obtaining a
-                                            medical visa and navigation to
-                                            Brisbane, as opposed to New Zealand,
-                                            which was more convenient for the
-                                            policyholder and saved the insurance
-                                            EUR 3,900.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Slide 7 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-7"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-7"
-                                aria-hidden="true"
-                                inert
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Medical evacuation from Mogadishu to Nairobi
-                                    to Manila utilising three local Euro-Center
-                                    offices
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            Euro-Center’s emergency team was
-                                            contacted by a UAE corporate client
-                                            after a 38-year-old Filipino
-                                            consultant in Mogadishu, Somalia,
-                                            became critically ill with COVID-19.
-                                            Suffering from fever, headaches,
-                                            nausea, and rapidly declining oxygen
-                                            levels, he required urgent
-                                            specialist care that was unavailable
-                                            locally. Euro-Center Cape Town
-                                            coordinated with the 24/7 medical
-                                            team in Prague, which arranged an
-                                            air ambulance evacuation to Nairobi,
-                                            Kenya. Within 24 hours, the patient
-                                            was transferred safely and admitted
-                                            to an ICU at a private hospital.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            After two months of treatment, he
-                                            was discharged and remained in
-                                            Nairobi for follow-up care, with
-                                            accommodation and transport
-                                            organized by Euro-Center. Once fit
-                                            to travel, he flew to the
-                                            Philippines, where Euro-Center
-                                            Bangkok managed his quarantine,
-                                            onward transportation, and
-                                            rehabilitation, including
-                                            physiotherapy and pulmonology
-                                            appointments. Several months later,
-                                            the consultant made a full recovery
-                                            and returned to work in Somalia.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Slide 8 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-8"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-8"
-                                aria-hidden="true"
-                                inert
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Boat evacuation from Greek island
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            A policyholder had a serious
-                                            motorbike accident on a small Greek
-                                            island, with just one limited public
-                                            medical center. The policyholder
-                                            needed to be transferred to the
-                                            nearest medically sufficient island
-                                            for an MRI scan and potential
-                                            treatment. The island did not have a
-                                            landing strip, so the policyholder
-                                            could not be transported via air
-                                            ambulance, the distance was too far
-                                            for a helicopter transfer. The only
-                                            official transportation off the
-                                            island was by ferry. Unfortunately,
-                                            it was not guaranteed that the
-                                            policyholder could carry out this
-                                            journey lying flat, this being
-                                            medically essential.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            Therefore, Euro-Center Cyprus hired
-                                            a private speedboat which swiftly
-                                            took the policyholder to the nearest
-                                            suitable island. The trip was not
-                                            particularly comfortable, but only
-                                            took 30 minutes. A ground ambulance
-                                            was arranged to collect the
-                                            policyholder from the pier. He was
-                                            then taken to a preferred medical
-                                            center within Euro-Center’s network
-                                            of providers. An MRI was carried
-                                            out, the policyholder was admitted
-                                            for treatment. Euro-Center Cyprus
-                                            arranged a nearby hotel for his
-                                            spouse. After a few days of
-                                            treatment, the policyholder was
-                                            transported to his home country via
-                                            air ambulance.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Slide 9 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-9"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-9"
-                                aria-hidden="true"
-                                inert
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Blacklisted medical providers
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            Euro-Center Sydney was requested to
-                                            arrange cashless treatment for a
-                                            policyholder with a doctor at an
-                                            Adelaide medical centre. The
-                                            policyholder had already arranged
-                                            the appointment with the doctor. The
-                                            provider was not one in the
-                                            Euro-Center network. As the
-                                            appointment was already secured,
-                                            Euro-Center Sydney checked the
-                                            provider’s credentials i.e. license,
-                                            insurance and registration. The
-                                            objective being that if the provider
-                                            was of good quality, they could be
-                                            contacted to become a member of the
-                                            Euro-Center network and provide
-                                            cashless services.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            In the process of checking the
-                                            provider’s registration, Euro-Center
-                                            Sydney established that the
-                                            particular doctor the policyholder
-                                            was going to see, had nine different
-                                            restrictions in practicing medicine;
-                                            this is a red flag. The provider was
-                                            consequently added to the network
-                                            database as ‘Blacklisted’. When the
-                                            policyholder was informed, he was
-                                            thankful and agreed to move his
-                                            appointment to another medical
-                                            provider within Euro-Center Sydney’s
-                                            preferred provider network in South
-                                            Australia.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Slide 10 -->
-                            <div
-                                class="carousel-slide"
-                                id="case-study-slide-10"
-                                role="tabpanel"
-                                aria-labelledby="case-study-dot-10"
-                                aria-hidden="true"
-                                inert
-                            >
-                                <h3 class="slide-subtitle mb-30">
-                                    Outside EC network discounts
-                                </h3>
-                                <div class="slide-grid">
-                                    <div class="slide-col">
-                                        <p>
-                                            A policyholder hit her head on the
-                                            sea floor as she fell off a boat in
-                                            shallow waters off the coast of
-                                            Cancún, Mexico. The insurance of the
-                                            policyholder had just expired, but,
-                                            the insurer agreed to cover the
-                                            accident under an ex-gratia basis
-                                            due to her critical condition.
-                                            Before Euro-Center was contacted,
-                                            the policyholder was taken to a
-                                            tourist hospital in Cancún, well
-                                            known for its excessively expensive
-                                            medical bills. Euro-Center does not
-                                            normally refer policyholders to this
-                                            facility, there are other excellent
-                                            quality, reasonably priced hospitals
-                                            within the vicinity in the
-                                            Euro-Center network.
-                                        </p>
-                                    </div>
-                                    <div class="slide-col">
-                                        <p>
-                                            The policyholder required highly
-                                            complex surgery and post-operative
-                                            care. The insurer asked Euro-Center
-                                            São Paulo to carefully manage the
-                                            case to minimize the total bill,
-                                            given the lack of actual insurance.
-                                            Euro-Center São Paulo and the
-                                            Euro-Center global medical team kept
-                                            in close contact with the
-                                            policyholder, co-travelers and the
-                                            treating doctors. Medical audits
-                                            were undertaken throughout the case.
-                                            The final invoice was almost USD
-                                            500,000, Euro-Center São Paulo
-                                            negotiated an 18% discount. The
-                                            hospital was outside Euro-Center’s
-                                            network, however, Euro-Center’s
-                                            local reputation and e
-                                            professionalism within the industry
-                                            together with fast payment made this
-                                            discount possible.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button
-                        class="carousel-btn next"
-                        type="button"
-                        aria-label="Next Case Study Slide"
-                    >
-                        <img
-                            src={arrowBottom.src}
-                            alt=""
-                            aria-hidden="true"
-                            class="arrow-right-img"
-                        />
-                    </button>
-                </div>
-
-                <!-- Carousel indicator dots -->
-                <div
-                    class="carousel-dots"
-                    role="tablist"
-                    aria-label="Case Studies Pagination"
-                >
-                    <button
-                        class="carousel-dot active"
-                        id="case-study-dot-1"
-                        type="button"
-                        data-slide="0"
-                        role="tab"
-                        aria-selected="true"
-                        aria-controls="case-study-slide-1"
-                        aria-label="Case study 1"
-                        tabindex="0"></button>
-                    <button
-                        class="carousel-dot"
-                        id="case-study-dot-2"
-                        type="button"
-                        data-slide="1"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="case-study-slide-2"
-                        aria-label="Case study 2"
-                        tabindex="-1"></button>
-                    <button
-                        class="carousel-dot"
-                        id="case-study-dot-3"
-                        type="button"
-                        data-slide="2"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="case-study-slide-3"
-                        aria-label="Case study 3"
-                        tabindex="-1"></button>
-                    <button
-                        class="carousel-dot"
-                        id="case-study-dot-4"
-                        type="button"
-                        data-slide="3"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="case-study-slide-4"
-                        aria-label="Case study 4"
-                        tabindex="-1"></button>
-                    <button
-                        class="carousel-dot"
-                        id="case-study-dot-5"
-                        type="button"
-                        data-slide="4"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="case-study-slide-5"
-                        aria-label="Case study 5"
-                        tabindex="-1"></button>
-                    <button
-                        class="carousel-dot"
-                        id="case-study-dot-6"
-                        type="button"
-                        data-slide="5"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="case-study-slide-6"
-                        aria-label="Case study 6"
-                        tabindex="-1"></button>
-                    <button
-                        class="carousel-dot"
-                        id="case-study-dot-7"
-                        type="button"
-                        data-slide="6"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="case-study-slide-7"
-                        aria-label="Case study 7"
-                        tabindex="-1"></button>
-                    <button
-                        class="carousel-dot"
-                        id="case-study-dot-8"
-                        type="button"
-                        data-slide="7"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="case-study-slide-8"
-                        aria-label="Case study 8"
-                        tabindex="-1"></button>
-                    <button
-                        class="carousel-dot"
-                        id="case-study-dot-9"
-                        type="button"
-                        data-slide="8"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="case-study-slide-9"
-                        aria-label="Case study 9"
-                        tabindex="-1"></button>
-                    <button
-                        class="carousel-dot"
-                        id="case-study-dot-10"
-                        type="button"
-                        data-slide="9"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="case-study-slide-10"
-                        aria-label="Case study 10"
-                        tabindex="-1"></button>
-                </div>
+          <div class="interactive-map__canvas">
+            <div
+              id="map-tooltip"
+              class="interactive-map__tooltip"
+              role="tooltip"
+              aria-hidden="true"
+            >
             </div>
-        </section>
+            <div
+              class="interactive-map__zoom-controls"
+              role="group"
+              aria-label="Map Zoom Controls"
+            >
+              <button
+                type="button"
+                class="interactive-map__zoom-btn"
+                id="btn-zoom-in"
+                aria-label="Zoom in"
+                title="Zoom in">+</button
+              >
+              <button
+                type="button"
+                class="interactive-map__zoom-btn"
+                id="btn-zoom-out"
+                aria-label="Zoom out"
+                title="Zoom out">−</button
+              >
+              <button
+                type="button"
+                class="interactive-map__zoom-btn"
+                id="btn-zoom-reset"
+                aria-label="Reset zoom"
+                title="Reset zoom">⟲</button
+              >
+            </div>
+            <svg
+              id="worldMap"
+              viewBox="0 0 1000 392"
+              width="100%"
+              height="auto"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="World map showing Euro-Center office locations and medical provider coverage"
+            >
+              <!-- Country paths and office pins are generated by map/js/main.js. -->
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <!-- Bottom Banner Section -->
-        <section class="bottom-banner-section">
-            <div class="container banner-container">
-                <div class="banner-content">
-                    <h2 class="banner-title mb-30">
-                        Worldwide network for global assistance solutions
-                    </h2>
-                    <p class="banner-desc">
-                        Bringing people closer together. Worldwide. We make
-                        travel safer. That means more travelling, more personal
-                        meetings, more mutual understanding and at the end a
-                        better world.
+    <!-- Case Studies Slider Section -->
+    <section class="case-studies-section" aria-label="Case Studies Carousel">
+      <div class="container">
+        <h2 class="case-studies-title mb-40">Case studies</h2>
+
+        <div class="carousel-container">
+          <button
+            class="carousel-btn prev"
+            type="button"
+            aria-label="Previous Case Study Slide"
+          >
+            <img
+              src={arrowBottom.src}
+              alt=""
+              aria-hidden="true"
+              class="arrow-left-img"
+            />
+          </button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track">
+              <!-- Slide 1 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-1"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-1"
+                aria-hidden="false"
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Choosing the right provider in Singapore
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      An expatriate in Singapore with European expatriate
+                      insurance informed Euro-Center Bangkok that his doctor had
+                      recommended he undergo lumbar spine surgery, a very
+                      delicate procedure. The Bangkok assistance team
+                      recommended a second medical opinion due to the complexity
+                      of the surgery. It was advised that the cost could be
+                      extremely high in certain Singaporean medical center’s,
+                      without necessarily receiving superior treatment.
                     </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      The expatriate needed the surgery, and so, was admitted to
+                      a Euro-Center preferred medical provider. Asides from
+                      smooth case handling, this resulted in a medical cost
+                      savings of EUR 20,000 compared to the initial quote
+                      obtained by the expat from a provider outside of
+                      Euro-Center’s network.
+                    </p>
+                  </div>
                 </div>
-                <div class="banner-image">
-                    <img
-                        src={worldwideNetworkImage.src}
-                        alt="Euro-Center Rescue Worker"
-                        loading="lazy"
-                        decoding="async"
-                    />
-                </div>
-            </div>
-        </section>
-    </main>
+              </div>
 
-    <script is:inline src="/map/js/map-paths.js?v=14"></script>
-    <script is:inline src="/map/js/countries-data.js?v=14"></script>
-    <script is:inline src="/map/js/offices-structured-data.js?v=14"></script>
-    <script is:inline src="/map/js/main.js?v=14"></script>
+              <!-- Slide 2 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-2"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-2"
+                aria-hidden="true"
+                inert
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Transportation of vaccine to Ethiopia
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      A particular vaccine, unavailable in Ethiopia, was
+                      urgently needed for an expatriate family. The family
+                      requested commercial flights to Kenya to obtain the
+                      vaccinations. Euro-Center Cape Town arranged for the
+                      vaccine to be imported to Ethiopia via one of its medical
+                      network providers in Addis Ababa.
+                    </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      The vaccine was legally registered and stored at one of
+                      Euro-Center’s preferred medical providers. Euro-Center
+                      Cape Town arranged for the vaccination of the family via a
+                      local registered nurse. The family avoided an inconvenient
+                      flight to Nairobi, and the insurance company saved EUR
+                      5,200.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-3"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-3"
+                aria-hidden="true"
+                inert
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Second medical opinion for child on holiday in Turkey
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      A 9-year-old boy on holiday with his family in Turkey was
+                      admitted to a local hospital in Izmir with abdominal pain.
+                      The medical report obtained from Euro-Center Istanbul
+                      showed diagnosis as acute appendicitis. The Euro-Center
+                      medical team reviewed the report and found no evidence of
+                      this. Euro-Center Istanbul immediately transferred the
+                      child to another hospital in Izmir, one within
+                      Euro-Center’s network of providers.
+                    </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      This hospital diagnosed the boy with abdominal
+                      lymphangitis, which was successfully treated. The child
+                      was discharged the day after treatment. Total savings: EUR
+                      10,000 and as important, a 9-year-old boy avoided
+                      unnecessary surgery.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 4 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-4"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-4"
+                aria-hidden="true"
+                inert
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Security support amidst earthquake in Indonesia
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      When a major earthquake hit the Indonesian island of
+                      Sulawesi in January 2021, local resources were
+                      overstretched and medical facilities in the vicinity
+                      overrun. A Czech tourist was injured during the
+                      earthquake. He contacted the Euro-Center emergency
+                      assistance team in Prague. The medical team assessed his
+                      injuries via video link, and confirmed he was well enough
+                      to be transported on a commercial flight. Extraction from
+                      the area was however a problem.
+                    </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      Euro-Center’s security partner was activated by the
+                      emergency team in Prague, though it was apparent local
+                      support was needed. As Asia falls under the responsibility
+                      of Euro-Center Bangkok, they organised a local security
+                      consultant with local language capabilities and contacts.
+                      The local security consultant secured air transportation
+                      to the city of Balikpapan, where the Czech tourist could
+                      receive treatment, before travelling home.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 5 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-5"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-5"
+                aria-hidden="true"
+                inert
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Luggage delays and flight cancellations in Europe
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      Due to the unexpected spike in travel following the Covid
+                      pandemic, there have been many flight delays and
+                      cancellations. This led to an unprecedented high number of
+                      assistance cases for emergency accommodation. Euro-Center
+                      Mallorca, Euro-Center Cyprus and Euro-Center Prague, are
+                      responsible for the high-volume touristic destinations in
+                      Europe.
+                    </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      Each office worked relentlessly to keep up with the calls
+                      for assistance following delayed or cancelled flights. By
+                      expanding the radius of the local hotel and guest house
+                      network, areas away from overbooked touristic areas,
+                      cities and airports were found to ensure accommodation for
+                      the many stranded tourists.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 6 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-6"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-6"
+                aria-hidden="true"
+                inert
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Medical specialist consultation via telemedicine for remote
+                  policyholder
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      A policyholder in Tonga suffered a laceration of the left
+                      wrist, due to a machete knife accident. The suspected
+                      diagnosis was a severed tendon. Due to a lack of
+                      specialist medical treatment in Tonga, Euro-Center Sydney
+                      arranged a telemedicine specialist consultation with an
+                      upper limb Specialist in Brisbane, Australia.
+                    </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      Euro-Center Sydney further supported the policyholder by
+                      obtaining a medical visa and navigation to Brisbane, as
+                      opposed to New Zealand, which was more convenient for the
+                      policyholder and saved the insurance EUR 3,900.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 7 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-7"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-7"
+                aria-hidden="true"
+                inert
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Medical evacuation from Mogadishu to Nairobi to Manila
+                  utilising three local Euro-Center offices
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      Euro-Center’s emergency team was contacted by a UAE
+                      corporate client after a 38-year-old Filipino consultant
+                      in Mogadishu, Somalia, became critically ill with
+                      COVID-19. Suffering from fever, headaches, nausea, and
+                      rapidly declining oxygen levels, he required urgent
+                      specialist care that was unavailable locally. Euro-Center
+                      Cape Town coordinated with the 24/7 medical team in
+                      Prague, which arranged an air ambulance evacuation to
+                      Nairobi, Kenya. Within 24 hours, the patient was
+                      transferred safely and admitted to an ICU at a private
+                      hospital.
+                    </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      After two months of treatment, he was discharged and
+                      remained in Nairobi for follow-up care, with accommodation
+                      and transport organized by Euro-Center. Once fit to
+                      travel, he flew to the Philippines, where Euro-Center
+                      Bangkok managed his quarantine, onward transportation, and
+                      rehabilitation, including physiotherapy and pulmonology
+                      appointments. Several months later, the consultant made a
+                      full recovery and returned to work in Somalia.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 8 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-8"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-8"
+                aria-hidden="true"
+                inert
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Boat evacuation from Greek island
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      A policyholder had a serious motorbike accident on a small
+                      Greek island, with just one limited public medical center.
+                      The policyholder needed to be transferred to the nearest
+                      medically sufficient island for an MRI scan and potential
+                      treatment. The island did not have a landing strip, so the
+                      policyholder could not be transported via air ambulance,
+                      the distance was too far for a helicopter transfer. The
+                      only official transportation off the island was by ferry.
+                      Unfortunately, it was not guaranteed that the policyholder
+                      could carry out this journey lying flat, this being
+                      medically essential.
+                    </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      Therefore, Euro-Center Cyprus hired a private speedboat
+                      which swiftly took the policyholder to the nearest
+                      suitable island. The trip was not particularly
+                      comfortable, but only took 30 minutes. A ground ambulance
+                      was arranged to collect the policyholder from the pier. He
+                      was then taken to a preferred medical center within
+                      Euro-Center’s network of providers. An MRI was carried
+                      out, the policyholder was admitted for treatment.
+                      Euro-Center Cyprus arranged a nearby hotel for his spouse.
+                      After a few days of treatment, the policyholder was
+                      transported to his home country via air ambulance.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 9 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-9"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-9"
+                aria-hidden="true"
+                inert
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Blacklisted medical providers
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      Euro-Center Sydney was requested to arrange cashless
+                      treatment for a policyholder with a doctor at an Adelaide
+                      medical centre. The policyholder had already arranged the
+                      appointment with the doctor. The provider was not one in
+                      the Euro-Center network. As the appointment was already
+                      secured, Euro-Center Sydney checked the provider’s
+                      credentials i.e. license, insurance and registration. The
+                      objective being that if the provider was of good quality,
+                      they could be contacted to become a member of the
+                      Euro-Center network and provide cashless services.
+                    </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      In the process of checking the provider’s registration,
+                      Euro-Center Sydney established that the particular doctor
+                      the policyholder was going to see, had nine different
+                      restrictions in practicing medicine; this is a red flag.
+                      The provider was consequently added to the network
+                      database as ‘Blacklisted’. When the policyholder was
+                      informed, he was thankful and agreed to move his
+                      appointment to another medical provider within Euro-Center
+                      Sydney’s preferred provider network in South Australia.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 10 -->
+              <div
+                class="carousel-slide"
+                id="case-study-slide-10"
+                role="tabpanel"
+                aria-labelledby="case-study-dot-10"
+                aria-hidden="true"
+                inert
+              >
+                <h3 class="slide-subtitle mb-30">
+                  Outside EC network discounts
+                </h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>
+                      A policyholder hit her head on the sea floor as she fell
+                      off a boat in shallow waters off the coast of Cancún,
+                      Mexico. The insurance of the policyholder had just
+                      expired, but, the insurer agreed to cover the accident
+                      under an ex-gratia basis due to her critical condition.
+                      Before Euro-Center was contacted, the policyholder was
+                      taken to a tourist hospital in Cancún, well known for its
+                      excessively expensive medical bills. Euro-Center does not
+                      normally refer policyholders to this facility, there are
+                      other excellent quality, reasonably priced hospitals
+                      within the vicinity in the Euro-Center network.
+                    </p>
+                  </div>
+                  <div class="slide-col">
+                    <p>
+                      The policyholder required highly complex surgery and
+                      post-operative care. The insurer asked Euro-Center São
+                      Paulo to carefully manage the case to minimize the total
+                      bill, given the lack of actual insurance. Euro-Center São
+                      Paulo and the Euro-Center global medical team kept in
+                      close contact with the policyholder, co-travelers and the
+                      treating doctors. Medical audits were undertaken
+                      throughout the case. The final invoice was almost USD
+                      500,000, Euro-Center São Paulo negotiated an 18% discount.
+                      The hospital was outside Euro-Center’s network, however,
+                      Euro-Center’s local reputation and e professionalism
+                      within the industry together with fast payment made this
+                      discount possible.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="carousel-btn next"
+            type="button"
+            aria-label="Next Case Study Slide"
+          >
+            <img
+              src={arrowBottom.src}
+              alt=""
+              aria-hidden="true"
+              class="arrow-right-img"
+            />
+          </button>
+        </div>
+
+        <!-- Carousel indicator dots -->
+        <div
+          class="carousel-dots"
+          role="tablist"
+          aria-label="Case Studies Pagination"
+        >
+          <button
+            class="carousel-dot active"
+            id="case-study-dot-1"
+            type="button"
+            data-slide="0"
+            role="tab"
+            aria-selected="true"
+            aria-controls="case-study-slide-1"
+            aria-label="Case study 1"
+            tabindex="0"></button>
+          <button
+            class="carousel-dot"
+            id="case-study-dot-2"
+            type="button"
+            data-slide="1"
+            role="tab"
+            aria-selected="false"
+            aria-controls="case-study-slide-2"
+            aria-label="Case study 2"
+            tabindex="-1"></button>
+          <button
+            class="carousel-dot"
+            id="case-study-dot-3"
+            type="button"
+            data-slide="2"
+            role="tab"
+            aria-selected="false"
+            aria-controls="case-study-slide-3"
+            aria-label="Case study 3"
+            tabindex="-1"></button>
+          <button
+            class="carousel-dot"
+            id="case-study-dot-4"
+            type="button"
+            data-slide="3"
+            role="tab"
+            aria-selected="false"
+            aria-controls="case-study-slide-4"
+            aria-label="Case study 4"
+            tabindex="-1"></button>
+          <button
+            class="carousel-dot"
+            id="case-study-dot-5"
+            type="button"
+            data-slide="4"
+            role="tab"
+            aria-selected="false"
+            aria-controls="case-study-slide-5"
+            aria-label="Case study 5"
+            tabindex="-1"></button>
+          <button
+            class="carousel-dot"
+            id="case-study-dot-6"
+            type="button"
+            data-slide="5"
+            role="tab"
+            aria-selected="false"
+            aria-controls="case-study-slide-6"
+            aria-label="Case study 6"
+            tabindex="-1"></button>
+          <button
+            class="carousel-dot"
+            id="case-study-dot-7"
+            type="button"
+            data-slide="6"
+            role="tab"
+            aria-selected="false"
+            aria-controls="case-study-slide-7"
+            aria-label="Case study 7"
+            tabindex="-1"></button>
+          <button
+            class="carousel-dot"
+            id="case-study-dot-8"
+            type="button"
+            data-slide="7"
+            role="tab"
+            aria-selected="false"
+            aria-controls="case-study-slide-8"
+            aria-label="Case study 8"
+            tabindex="-1"></button>
+          <button
+            class="carousel-dot"
+            id="case-study-dot-9"
+            type="button"
+            data-slide="8"
+            role="tab"
+            aria-selected="false"
+            aria-controls="case-study-slide-9"
+            aria-label="Case study 9"
+            tabindex="-1"></button>
+          <button
+            class="carousel-dot"
+            id="case-study-dot-10"
+            type="button"
+            data-slide="9"
+            role="tab"
+            aria-selected="false"
+            aria-controls="case-study-slide-10"
+            aria-label="Case study 10"
+            tabindex="-1"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Banner Section -->
+    <section class="bottom-banner-section">
+      <div class="container banner-container">
+        <div class="banner-content">
+          <h2 class="banner-title mb-30">
+            Worldwide network for global assistance solutions
+          </h2>
+          <p class="banner-desc">
+            Bringing people closer together. Worldwide. We make travel safer.
+            That means more travelling, more personal meetings, more mutual
+            understanding and at the end a better world.
+          </p>
+        </div>
+        <div class="banner-image">
+          <img
+            src={worldwideNetworkImage.src}
+            alt="Euro-Center Rescue Worker"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline src="/map/js/map-paths.js?v=14"></script>
+  <script is:inline src="/map/js/countries-data.js?v=14"></script>
+  <script is:inline src="/map/js/offices-structured-data.js?v=14"></script>
+  <script is:inline src="/map/js/main.js?v=14"></script>
 </Layout>

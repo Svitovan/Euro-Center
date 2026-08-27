@@ -1,45 +1,45 @@
 ﻿const officesData = [
   {
-    "id": "prague",
-    "name": "EURO-CENTER PRAGUE",
-    "type": "Holding / Medical Assistance Center",
-    "coordinates": {
-      "latitude": 50.0921674,
-      "longitude": 14.4210527
+    id: "prague",
+    name: "EURO-CENTER PRAGUE",
+    type: "Holding / Medical Assistance Center",
+    coordinates: {
+      latitude: 50.0921674,
+      longitude: 14.4210527,
     },
-    "contact": {
-      "medical_phone": "+420 221 860 619",
-      "medical_email": "help@euro-center.com",
-      "phone": "+420 221 860 630",
-      "holding_phone": "+420 221 860 330",
-      "email": "czechrepublic@euro-center.com",
-      "holding_emails": [
+    contact: {
+      medical_phone: "+420 221 860 619",
+      medical_email: "help@euro-center.com",
+      phone: "+420 221 860 630",
+      holding_phone: "+420 221 860 330",
+      email: "czechrepublic@euro-center.com",
+      holding_emails: [
         "commercial@euro-center.com",
         "support@euro-center.com",
-        "finance@euro-center.com"
+        "finance@euro-center.com",
       ],
-      "fax": "+420 221 860 600"
+      fax: "+420 221 860 600",
     },
-    "management": [
+    management: [
       {
-        "name": "Renish Thomas",
-        "role": "General manager"
+        name: "Renish Thomas",
+        role: "General manager",
       },
       {
-        "name": "Jamil Juma",
-        "role": "Regional General Manager",
-        "department": "Network and claims department"
-      }
+        name: "Jamil Juma",
+        role: "Regional General Manager",
+        department: "Network and claims department",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center Prague s.r.o.",
-      "street": "Křižíkova 36a",
-      "city": "Prague 8 – Karlín",
-      "postal_code": "186 00",
-      "country": "Czech Republic"
+    address: {
+      legal_name: "Euro-Center Prague s.r.o.",
+      street: "Křižíkova 36a",
+      city: "Prague 8 – Karlín",
+      postal_code: "186 00",
+      country: "Czech Republic",
     },
-    "office_hours": "24/7/365",
-    "network_coverage": [
+    office_hours: "24/7/365",
+    network_coverage: [
       "AL",
       "AT",
       "BE",
@@ -79,38 +79,38 @@
       "KZ",
       "UZ",
       "TJ",
-      "TM"
-    ]
+      "TM",
+    ],
   },
   {
-    "id": "bangkok",
-    "name": "EURO-CENTER BANGKOK",
-    "type": "Medical Assistance Center",
-    "coordinates": {
-      "latitude": 13.756331,
-      "longitude": 100.501762
+    id: "bangkok",
+    name: "EURO-CENTER BANGKOK",
+    type: "Medical Assistance Center",
+    coordinates: {
+      latitude: 13.756331,
+      longitude: 100.501762,
     },
-    "contact": {
-      "phone": "+66 (0) 2569 0229",
-      "email": "bangkok@euro-center.com",
-      "fax": "+66 (0) 25 69 00 91"
+    contact: {
+      phone: "+66 (0) 2569 0229",
+      email: "bangkok@euro-center.com",
+      fax: "+66 (0) 25 69 00 91",
     },
-    "management": [
+    management: [
       {
-        "name": "Napassawan Phatthanaharncharas",
-        "role": "General manager"
-      }
+        name: "Napassawan Phatthanaharncharas",
+        role: "General manager",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center (Thailand) Co., Ltd.",
-      "street": "188 Spring Tower Building, 22nd Floor",
-      "floor_suite": "Phayathai Road",
-      "city": "Ratchatewi District, Bangkok",
-      "postal_code": "10400",
-      "country": "Thailand"
+    address: {
+      legal_name: "Euro-Center (Thailand) Co., Ltd.",
+      street: "188 Spring Tower Building, 22nd Floor",
+      floor_suite: "Phayathai Road",
+      city: "Ratchatewi District, Bangkok",
+      postal_code: "10400",
+      country: "Thailand",
     },
-    "office_hours": "24/7/365",
-    "network_coverage": [
+    office_hours: "24/7/365",
+    network_coverage: [
       "BD",
       "MM",
       "KH",
@@ -130,71 +130,70 @@
       "VN",
       "BN",
       "BT",
-      "IO"
-    ]
+      "IO",
+    ],
   },
   {
-    "id": "florida",
-    "name": "EURO-CENTER FLORIDA",
-    "type": "Local Euro-Center",
-    "coordinates": {
-      "latitude": 27.76598,
-      "longitude": -81.4545265
+    id: "florida",
+    name: "EURO-CENTER FLORIDA",
+    type: "Local Euro-Center",
+    coordinates: {
+      latitude: 27.76598,
+      longitude: -81.4545265,
     },
-    "contact": {
-      "phone": "+1 212 265 8522",
-      "tollfree": "+1 800 844 3876",
-      "email": "florida@euro-center.com",
-      "fax": "+1 212 202 7527"
+    contact: {
+      phone: "+1 212 265 8522",
+      tollfree: "+1 800 844 3876",
+      email: "florida@euro-center.com",
+      fax: "+1 212 202 7527",
     },
-    "management": [
+    management: [
       {
-        "name": "Aline Estrella",
-        "role": "Interim Regional General Manager Americas"
-      }
+        name: "Aline Estrella",
+        role: "Interim Regional General Manager Americas",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center USA, Inc.",
-      "street": "7951 Southwest 6th Street",
-      "floor_suite": "Ste 308",
-      "city": "Plantation, FL",
-      "postal_code": "33324",
-      "country": "USA"
+    address: {
+      legal_name: "Euro-Center USA, Inc.",
+      street: "7951 Southwest 6th Street",
+      floor_suite: "Ste 308",
+      city: "Plantation, FL",
+      postal_code: "33324",
+      country: "USA",
     },
-    "office_hours": "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
-      "US",
-      "CA"
-    ]
+    office_hours:
+      "Office hours. Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    network_coverage: ["US", "CA"],
   },
   {
-    "id": "spaolo",
-    "name": "EURO-CENTER SÃO PAULO",
-    "type": "Local Euro-Center",
-    "coordinates": {
-      "latitude": -23.55052,
-      "longitude": -46.633308
+    id: "spaolo",
+    name: "EURO-CENTER SÃO PAULO",
+    type: "Local Euro-Center",
+    coordinates: {
+      latitude: -23.55052,
+      longitude: -46.633308,
     },
-    "contact": {
-      "phone": "+55 11 3508-5000",
-      "email": "latinamerica@euro-center.com"
+    contact: {
+      phone: "+55 11 3508-5000",
+      email: "latinamerica@euro-center.com",
     },
-    "management": [
+    management: [
       {
-        "name": "Aline Estrella",
-        "role": "Global Head of Local Assistance"
-      }
+        name: "Aline Estrella",
+        role: "Global Head of Local Assistance",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center Ltda.",
-      "street": "Alameda Santos 745",
-      "floor_suite": "Conjunto 52",
-      "city": "Cerqueira César",
-      "postal_code": "01419-001",
-      "country": "Brazil"
+    address: {
+      legal_name: "Euro-Center Ltda.",
+      street: "Alameda Santos 745",
+      floor_suite: "Conjunto 52",
+      city: "Cerqueira César",
+      postal_code: "01419-001",
+      country: "Brazil",
     },
-    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
+    office_hours:
+      "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    network_coverage: [
       "AR",
       "BZ",
       "BO",
@@ -220,75 +219,67 @@
       "DO",
       "BB",
       "HT",
-      "JM"
-    ]
+      "JM",
+    ],
   },
   {
-    "id": "mallorca",
-    "name": "EURO-CENTER MALLORCA",
-    "type": "Local Euro-Center",
-    "coordinates": {
-      "latitude": 39.56826,
-      "longitude": 2.955231
+    id: "mallorca",
+    name: "EURO-CENTER MALLORCA",
+    type: "Local Euro-Center",
+    coordinates: {
+      latitude: 39.56826,
+      longitude: 2.955231,
     },
-    "contact": {
-      "phone": "+34 971 72 60 03",
-      "email": "mallorca@euro-center.com",
-      "fax": "+34 971 72 26 16"
+    contact: {
+      phone: "+34 971 72 60 03",
+      email: "mallorca@euro-center.com",
+      fax: "+34 971 72 26 16",
     },
-    "management": [
+    management: [
       {
-        "name": "Jamil Juma",
-        "role": "Regional General Manager"
-      }
+        name: "Jamil Juma",
+        role: "Regional General Manager",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center, S.A. – Mallorca",
-      "street": "Calle Andreu Torrents 16",
-      "city": "Palma de Mallorca",
-      "postal_code": "07011",
-      "country": "Spain"
+    address: {
+      legal_name: "Euro-Center, S.A. – Mallorca",
+      street: "Calle Andreu Torrents 16",
+      city: "Palma de Mallorca",
+      postal_code: "07011",
+      country: "Spain",
     },
-    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
-      "ES",
-      "PT",
-      "FR",
-      "IT",
-      "AD",
-      "MC",
-      "SM",
-      "VA",
-      "GI"
-    ]
+    office_hours:
+      "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    network_coverage: ["ES", "PT", "FR", "IT", "AD", "MC", "SM", "VA", "GI"],
   },
   {
-    "id": "c_town",
-    "name": "EURO-CENTER CAPE TOWN",
-    "type": "Medical Assistance Center",
-    "coordinates": {
-      "latitude": -33.92487,
-      "longitude": 18.424055
+    id: "c_town",
+    name: "EURO-CENTER CAPE TOWN",
+    type: "Medical Assistance Center",
+    coordinates: {
+      latitude: -33.92487,
+      longitude: 18.424055,
     },
-    "contact": {
-      "phone": "+27 21 440 9999",
-      "email": "capetown@euro-center.com"
+    contact: {
+      phone: "+27 21 440 9999",
+      email: "capetown@euro-center.com",
     },
-    "management": [
+    management: [
       {
-        "name": "Hanne Bodil Smit",
-        "role": "General manager"
-      }
+        name: "Hanne Bodil Smit",
+        role: "General manager",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center Cape Town (Pty) Ltd.",
-      "street": "Pier Place",
-      "floor_suite": "Heerengracht Street, 11th floor",
-      "city": "Foreshore, 8000 Cape Town",
-      "country": "South Africa"
+    address: {
+      legal_name: "Euro-Center Cape Town (Pty) Ltd.",
+      street: "Pier Place",
+      floor_suite: "Heerengracht Street, 11th floor",
+      city: "Foreshore, 8000 Cape Town",
+      country: "South Africa",
     },
-    "office_hours": "Out of office emergency medical assistance calls are answered by Euro-Center's global 24/7 assistance hubs",
-    "network_coverage": [
+    office_hours:
+      "Out of office emergency medical assistance calls are answered by Euro-Center's global 24/7 assistance hubs",
+    network_coverage: [
       "DZ",
       "AO",
       "BJ",
@@ -344,37 +335,38 @@
       "UG",
       "EH",
       "ZM",
-      "ZW"
-    ]
+      "ZW",
+    ],
   },
   {
-    "id": "istanbul",
-    "name": "EURO-CENTER ISTANBUL",
-    "type": "Local Euro-Center",
-    "coordinates": {
-      "latitude": 41.032197,
-      "longitude": 28.958011
+    id: "istanbul",
+    name: "EURO-CENTER ISTANBUL",
+    type: "Local Euro-Center",
+    coordinates: {
+      latitude: 41.032197,
+      longitude: 28.958011,
     },
-    "contact": {
-      "phone": "+90 212 922 0922",
-      "email": "istanbul@euro-center.com"
+    contact: {
+      phone: "+90 212 922 0922",
+      email: "istanbul@euro-center.com",
     },
-    "management": [
+    management: [
       {
-        "name": "Jamil Juma",
-        "role": "Regional General Manager"
-      }
+        name: "Jamil Juma",
+        role: "Regional General Manager",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center Yerel Yardim Hizmetleri Ltd.",
-      "street": "Fulya Mahallesi Büyükdere Caddesi Quasar Plaza",
-      "floor_suite": "No:76 Kat:13 Daire No:188",
-      "city": "Şişli, Istanbul",
-      "postal_code": "PK:34394",
-      "country": "Turkey"
+    address: {
+      legal_name: "Euro-Center Yerel Yardim Hizmetleri Ltd.",
+      street: "Fulya Mahallesi Büyükdere Caddesi Quasar Plaza",
+      floor_suite: "No:76 Kat:13 Daire No:188",
+      city: "Şişli, Istanbul",
+      postal_code: "PK:34394",
+      country: "Turkey",
     },
-    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs",
-    "network_coverage": [
+    office_hours:
+      "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs",
+    network_coverage: [
       "TR",
       "BG",
       "RO",
@@ -389,107 +381,99 @@
       "IQ",
       "IR",
       "YE",
-      "AE"
-    ]
+      "AE",
+    ],
   },
   {
-    "id": "larnaca",
-    "name": "EURO-CENTER LARNACA",
-    "type": "Local Euro-Center",
-    "coordinates": {
-      "latitude": 34.924475,
-      "longitude": 33.611416
+    id: "larnaca",
+    name: "EURO-CENTER LARNACA",
+    type: "Local Euro-Center",
+    coordinates: {
+      latitude: 34.924475,
+      longitude: 33.611416,
     },
-    "contact": {
-      "phone": "+357-24 65 9860",
-      "email": "cyprus@euro-center.com"
+    contact: {
+      phone: "+357-24 65 9860",
+      email: "cyprus@euro-center.com",
     },
-    "management": [
+    management: [
       {
-        "name": "Jamil Juma",
-        "role": "Regional General Manager"
-      }
+        name: "Jamil Juma",
+        role: "Regional General Manager",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center (Cyprus) Limited",
-      "street": "12 Nikodemou Mylona Street",
-      "floor_suite": "1st floor",
-      "city": "Larnaca",
-      "postal_code": "6050",
-      "country": "Cyprus"
+    address: {
+      legal_name: "Euro-Center (Cyprus) Limited",
+      street: "12 Nikodemou Mylona Street",
+      floor_suite: "1st floor",
+      city: "Larnaca",
+      postal_code: "6050",
+      country: "Cyprus",
     },
-    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
-      "CY",
-      "GR",
-      "IL",
-      "EG",
-      "MT"
-    ]
+    office_hours:
+      "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    network_coverage: ["CY", "GR", "IL", "EG", "MT"],
   },
   {
-    "id": "bejing",
-    "name": "EURO-CENTER BEIJING",
-    "type": "Local Euro-Center",
-    "coordinates": {
-      "latitude": 39.931356,
-      "longitude": 116.387144
+    id: "bejing",
+    name: "EURO-CENTER BEIJING",
+    type: "Local Euro-Center",
+    coordinates: {
+      latitude: 39.931356,
+      longitude: 116.387144,
     },
-    "contact": {
-      "phone": "+86 10 8455 9500",
-      "email": "beijing@euro-center.com"
+    contact: {
+      phone: "+86 10 8455 9500",
+      email: "beijing@euro-center.com",
     },
-    "management": [
+    management: [
       {
-        "name": "Song Lu Yan",
-        "role": "General manager"
-      }
+        name: "Song Lu Yan",
+        role: "General manager",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center ERGO Consulting Limited",
-      "street": "Room 1101 B, Shun Tak Tower (Xinde Jinghui Center), Building 11, No. 1 Xiangheyuan Street",
-      "city": "Dongcheng District, Beijing",
-      "postal_code": "CN-100028",
-      "country": "China"
+    address: {
+      legal_name: "Euro-Center ERGO Consulting Limited",
+      street:
+        "Room 1101 B, Shun Tak Tower (Xinde Jinghui Center), Building 11, No. 1 Xiangheyuan Street",
+      city: "Dongcheng District, Beijing",
+      postal_code: "CN-100028",
+      country: "China",
     },
-    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
-      "CN",
-      "HK",
-      "MO",
-      "MN",
-      "TW"
-    ]
+    office_hours:
+      "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    network_coverage: ["CN", "HK", "MO", "MN", "TW"],
   },
   {
-    "id": "sydney",
-    "name": "EURO-CENTER SYDNEY",
-    "type": "Local Euro-Center",
-    "coordinates": {
-      "latitude": -33.856017,
-      "longitude": 151.209554
+    id: "sydney",
+    name: "EURO-CENTER SYDNEY",
+    type: "Local Euro-Center",
+    coordinates: {
+      latitude: -33.856017,
+      longitude: 151.209554,
     },
-    "contact": {
-      "phone": "+61 2 8274 5700",
-      "email": "sydney@euro-center.com",
-      "fax": "+61 2 9884 9947"
+    contact: {
+      phone: "+61 2 8274 5700",
+      email: "sydney@euro-center.com",
+      fax: "+61 2 9884 9947",
     },
-    "management": [
+    management: [
       {
-        "name": "Bodil Fricke",
-        "role": "General manager"
-      }
+        name: "Bodil Fricke",
+        role: "General manager",
+      },
     ],
-    "address": {
-      "legal_name": "Euro-Center Sydney Pty Ltd",
-      "street": "Suite 2, Level 8, South Tower",
-      "floor_suite": "Chatswood Central",
-      "city": "1-5 Railway Street, Chatswood NSW 2067, Sydney",
-      "postal_code": "",
-      "country": "Australia"
+    address: {
+      legal_name: "Euro-Center Sydney Pty Ltd",
+      street: "Suite 2, Level 8, South Tower",
+      floor_suite: "Chatswood Central",
+      city: "1-5 Railway Street, Chatswood NSW 2067, Sydney",
+      postal_code: "",
+      country: "Australia",
     },
-    "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
+    office_hours:
+      "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
+    network_coverage: [
       "AU",
       "JP",
       "NZ",
@@ -504,53 +488,50 @@
       "KI",
       "TV",
       "NR",
-      "TO"
-    ]
-  },
-  {
-    "id": "helsinky",
-    "name": "EURO-CENTER HELSINKI",
-    "type": "Medical Assistance Center",
-    "coordinates": {
-      "latitude": 60.190499,
-      "longitude": 24.91646
-    },
-    "contact": {
-      "phone": "+358 9 431 501 12",
-      "email": "helsinki@euro-center.com"
-    },
-    "management": [
-      {
-        "name": "Ville Lehtonen",
-        "role": "Business director"
-      }
+      "TO",
     ],
-    "address": {
-      "legal_name": "EMA Finland Oy",
-      "street": "Nuijamiestentie 3 C",
-      "city": "Helsinki",
-      "postal_code": "00400",
-      "country": "Finland"
-    },
-    "office_hours": "24/7/365",
-    "network_coverage": [
-      "FI"
-    ]
   },
   {
-    "id": "katowice",
-    "name": "EURO-CENTER KATOWICE",
-    "type": "Local Euro-Center",
-    "coordinates": {
-      "latitude": 50.264893,
-      "longitude": 19.023782
+    id: "helsinky",
+    name: "EURO-CENTER HELSINKI",
+    type: "Medical Assistance Center",
+    coordinates: {
+      latitude: 60.190499,
+      longitude: 24.91646,
     },
-    "address": {
-      "legal_name": "Euro-Center BPO Katowice",
-      "street": "Supersam, 3.pietro, ul. Księdza Piotra Skargi 6a, Katowice, Poland."
+    contact: {
+      phone: "+358 9 431 501 12",
+      email: "helsinki@euro-center.com",
     },
-    "network_coverage": [
-      "PL"
-    ]
-  }
+    management: [
+      {
+        name: "Ville Lehtonen",
+        role: "Business director",
+      },
+    ],
+    address: {
+      legal_name: "EMA Finland Oy",
+      street: "Nuijamiestentie 3 C",
+      city: "Helsinki",
+      postal_code: "00400",
+      country: "Finland",
+    },
+    office_hours: "24/7/365",
+    network_coverage: ["FI"],
+  },
+  {
+    id: "katowice",
+    name: "EURO-CENTER KATOWICE",
+    type: "Local Euro-Center",
+    coordinates: {
+      latitude: 50.264893,
+      longitude: 19.023782,
+    },
+    address: {
+      legal_name: "Euro-Center BPO Katowice",
+      street:
+        "Supersam, 3.pietro, ul. Księdza Piotra Skargi 6a, Katowice, Poland.",
+    },
+    network_coverage: ["PL"],
+  },
 ];

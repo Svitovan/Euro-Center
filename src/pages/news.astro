@@ -3,135 +3,58 @@ import { getCollection, render } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 
 const entries = (await getCollection("news")).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const news = await Promise.all(
-    entries.map(async (entry) => ({
-        ...entry,
-        Content: (await render(entry)).Content,
-    })),
+  entries.map(async (entry) => ({
+    ...entry,
+    Content: (await render(entry)).Content,
+  })),
 );
 ---
 
 <Layout title="News & Media">
-    <main id="main-content" class="content-page news-page">
-        <section class="content-page__section">
-            <div class="container content-page__container">
-                <header class="content-page__header">
-                    <h1 class="section-heading mb-10">News &amp; Media</h1>
-                    <div class="yellow-separator" aria-hidden="true"></div>
-                </header>
+  <main id="main-content" class="content-page news-page">
+    <section class="content-page__section">
+      <div class="container content-page__container">
+        <header class="content-page__header">
+          <h1 class="section-heading mb-10">News &amp; Media</h1>
+          <div class="yellow-separator" aria-hidden="true"></div>
+        </header>
 
-                <div class="news-list">
-                    {
-                        news.map((item) => (
-                            <article class="news-card">
-                                <div class="news-card__heading">
-                                    <h2>{item.data.title}</h2>
-                                    <time
-                                        datetime={item.data.pubDate.toISOString()}
-                                    >
-                                        {item.data.pubDate.toLocaleDateString(
-                                            "en-GB",
-                                            {
-                                                day: "numeric",
-                                                month: "long",
-                                                year: "numeric",
-                                            },
-                                        )}
-                                    </time>
-                                </div>
-                                <div class="news-card__content">
-                                    <div class="news-card__text">
-                                        <p>{item.data.description}</p>
-                                        <div class="news-card__markdown">
-                                            <item.Content />
-                                        </div>
-                                    </div>
-                                    <img
-                                        src={item.data.image}
-                                        alt={item.data.imageAlt}
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                </div>
-                            </article>
-                        ))
-                    }
+        <div class="news-list">
+          {
+            news.map((item) => (
+              <article class="news-card">
+                <div class="news-card__heading">
+                  <h2>{item.data.title}</h2>
+                  <time datetime={item.data.pubDate.toISOString()}>
+                    {item.data.pubDate.toLocaleDateString("en-GB", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </time>
                 </div>
-            </div>
-        </section>
-    </main>
+                <div class="news-card__content">
+                  <div class="news-card__text">
+                    <p>{item.data.description}</p>
+                    <div class="news-card__markdown">
+                      <item.Content />
+                    </div>
+                  </div>
+                  <img
+                    src={item.data.image}
+                    alt={item.data.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
 </Layout>
-
-<style>
-    .news-list {
-        display: grid;
-        gap: 32px;
-    }
-
-    .news-card {
-        padding: 32px;
-        background: #fff;
-        border: 1px solid var(--border-light);
-        border-radius: 4px;
-    }
-
-    .news-card__heading {
-        margin-bottom: 24px;
-    }
-
-    .news-card h2 {
-        color: var(--primary-navy);
-        font-size: 1.8rem;
-        line-height: 1.25;
-        margin-bottom: 8px;
-    }
-
-    .news-card time {
-        color: var(--accent-blue);
-        font-size: 0.9rem;
-        font-weight: 600;
-    }
-
-    .news-card__content {
-        display: grid;
-        grid-template-columns: 1fr 0.9fr;
-        gap: 40px;
-        align-items: start;
-    }
-
-    .news-card__text p {
-        margin-bottom: 16px;
-    }
-
-    .news-card__text p:last-child {
-        margin-bottom: 0;
-    }
-
-    .news-card__markdown :global(p:last-child) {
-        margin-bottom: 0;
-    }
-
-    .news-card__content img {
-        width: 100%;
-        aspect-ratio: 5 / 3;
-        object-fit: cover;
-        border-radius: 16px;
-    }
-
-    @media (max-width: 768px) {
-        .news-card {
-            padding: 24px;
-        }
-
-        .news-card__content {
-            grid-template-columns: 1fr;
-            gap: 24px;
-        }
-
-        .news-card__content img {
-            grid-row: 1;
-        }
-    }
-</style>

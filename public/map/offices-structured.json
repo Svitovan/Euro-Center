@@ -162,10 +162,7 @@
       "country": "USA"
     },
     "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
-      "US",
-      "CA"
-    ]
+    "network_coverage": ["US", "CA"]
   },
   {
     "id": "spaolo",
@@ -250,17 +247,7 @@
       "country": "Spain"
     },
     "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
-      "ES",
-      "PT",
-      "FR",
-      "IT",
-      "AD",
-      "MC",
-      "SM",
-      "VA",
-      "GI"
-    ]
+    "network_coverage": ["ES", "PT", "FR", "IT", "AD", "MC", "SM", "VA", "GI"]
   },
   {
     "id": "c_town",
@@ -419,13 +406,7 @@
       "country": "Cyprus"
     },
     "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
-      "CY",
-      "GR",
-      "IL",
-      "EG",
-      "MT"
-    ]
+    "network_coverage": ["CY", "GR", "IL", "EG", "MT"]
   },
   {
     "id": "bejing",
@@ -453,13 +434,7 @@
       "country": "China"
     },
     "office_hours": "Outside office hours calls are answered by Euro-Center's global 24/7 assistance hubs.",
-    "network_coverage": [
-      "CN",
-      "HK",
-      "MO",
-      "MN",
-      "TW"
-    ]
+    "network_coverage": ["CN", "HK", "MO", "MN", "TW"]
   },
   {
     "id": "sydney",
@@ -533,9 +508,7 @@
       "country": "Finland"
     },
     "office_hours": "24/7/365",
-    "network_coverage": [
-      "FI"
-    ]
+    "network_coverage": ["FI"]
   },
   {
     "id": "katowice",
@@ -549,8 +522,6 @@
       "legal_name": "Euro-Center BPO Katowice",
       "street": "Supersam, 3.pietro, ul. Księdza Piotra Skargi 6a, Katowice, Poland."
     },
-    "network_coverage": [
-      "PL"
-    ]
+    "network_coverage": ["PL"]
   }
 ]

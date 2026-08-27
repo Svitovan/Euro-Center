@@ -35,16 +35,16 @@ The site is available at `http://localhost:4321`.
 
 ## Available Commands
 
-| Command | Description |
-| --- | --- |
-| `npm install` | Install project dependencies |
+| Command                             | Description                                     |
+| ----------------------------------- | ----------------------------------------------- |
+| `npm install`                       | Install project dependencies                    |
 | `npm run astro -- dev --background` | Start the development server in background mode |
-| `npm run astro -- dev status` | Show development server status |
-| `npm run astro -- dev logs` | Show development server logs |
-| `npm run astro -- dev stop` | Stop the background development server |
-| `npm run build` | Build the static production site in `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run astro -- --help` | Show Astro CLI help |
+| `npm run astro -- dev status`       | Show development server status                  |
+| `npm run astro -- dev logs`         | Show development server logs                    |
+| `npm run astro -- dev stop`         | Stop the background development server          |
+| `npm run build`                     | Build the static production site in `dist/`     |
+| `npm run preview`                   | Preview the production build locally            |
+| `npm run astro -- --help`           | Show Astro CLI help                             |
 
 ## Routes
 
@@ -139,11 +139,11 @@ To maintain code consistency and prevent bad commits, the project enforces autom
 
 ### Code Quality Commands
 
-| Command | Description |
-| --- | --- |
-| `npm run lint` | Run ESLint checks |
+| Command          | Description                         |
+| ---------------- | ----------------------------------- |
+| `npm run lint`   | Run ESLint checks                   |
 | `npm run format` | Auto-format codebase using Prettier |
-| `npm run check` | Run Astro TypeScript diagnostics |
+| `npm run check`  | Run Astro TypeScript diagnostics    |
 
 ## Documentation
 

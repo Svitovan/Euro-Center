@@ -3,152 +3,81 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Help Center">
-    <main id="main-content" class="content-page">
-        <section class="content-page__section">
-            <div class="container content-page__container">
-                <header class="content-page__header">
-                    <h1 class="section-heading mb-10">Help Center</h1>
-                    <div class="yellow-separator" aria-hidden="true"></div>
-                </header>
+  <main id="main-content" class="content-page">
+    <section class="content-page__section">
+      <div class="container content-page__container">
+        <header class="content-page__header">
+          <h1 class="section-heading mb-10">Help Center</h1>
+          <div class="yellow-separator" aria-hidden="true"></div>
+        </header>
 
-                <article class="content-page__body help-content">
-                    <section class="help-topic" aria-labelledby="expats-title">
-                        <h2 id="expats-title" class="section-heading mb-10">
-                            How to Access Medical Care in the United States: A
-                            Guide for Expats
-                        </h2>
-                        <p class="content-page__placeholder">
-                            Learn the essential steps for getting medical
-                            treatment in the U.S. as an insured expatriate. This
-                            video explains how to find the right provider, what
-                            information you need before your visit, and how
-                            Euro-Center supports you throughout your care
-                            journey.
-                        </p>
-                        <div class="help-video">
-                            <video
-                                controls
-                                muted
-                                loop
-                                playsinline
-                                preload="metadata"
-                            >
-                                <source
-                                    src="/video/ec-healthcare-expats.mp4"
-                                    type="video/mp4"
-                                />
-                                Your browser does not support video playback.
-                            </video>
-                        </div>
-                    </section>
-
-                    <section
-                        class="help-topic"
-                        aria-labelledby="travellers-title"
-                    >
-                        <h2 id="travellers-title" class="section-heading mb-10">
-                            Medical Assistance for Travellers in the United
-                            States: What You Need to Know
-                        </h2>
-                        <p class="content-page__placeholder">
-                            If you become ill or injured while travelling in the
-                            U.S., this guide walks you through how to seek care
-                            quickly and safely. Discover the difference between
-                            urgent care and emergency rooms, how to contact us
-                            for support, and what to expect during your visit.
-                        </p>
-                        <div class="help-video">
-                            <video
-                                controls
-                                muted
-                                loop
-                                playsinline
-                                preload="metadata"
-                            >
-                                <source
-                                    src="/video/ec-healthcare-for-travellers.mp4"
-                                    type="video/mp4"
-                                />
-                                Your browser does not support video playback.
-                            </video>
-                        </div>
-                    </section>
-
-                    <section class="help-topic" aria-labelledby="billing-title">
-                        <h2 id="billing-title" class="section-heading mb-10">
-                            Understanding U.S. Medical Bills: How to Respond and
-                            What to Expect
-                        </h2>
-                        <p class="content-page__placeholder">
-                            The U.S. healthcare billing system can differ
-                            significantly from other regions. This video
-                            outlines common reasons why a statement or invoice
-                            may be issued, the recommended steps to follow upon
-                            receiving one, and the support Euro-Center provides
-                            in resolving billing questions with healthcare
-                            providers or insurers.
-                        </p>
-                        <div class="help-video">
-                            <video
-                                controls
-                                muted
-                                loop
-                                playsinline
-                                preload="metadata"
-                            >
-                                <source
-                                    src="/video/ec-billing-system.mp4"
-                                    type="video/mp4"
-                                />
-                                Your browser does not support video playback.
-                            </video>
-                        </div>
-                    </section>
-                </article>
+        <article class="content-page__body help-content">
+          <section class="help-topic" aria-labelledby="expats-title">
+            <h2 id="expats-title" class="section-heading mb-10">
+              How to Access Medical Care in the United States: A Guide for
+              Expats
+            </h2>
+            <p class="content-page__placeholder">
+              Learn the essential steps for getting medical treatment in the
+              U.S. as an insured expatriate. This video explains how to find the
+              right provider, what information you need before your visit, and
+              how Euro-Center supports you throughout your care journey.
+            </p>
+            <div class="help-video">
+              <video controls muted loop playsinline preload="metadata">
+                <source
+                  src="/video/ec-healthcare-expats.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support video playback.
+              </video>
             </div>
-        </section>
-    </main>
+          </section>
+
+          <section class="help-topic" aria-labelledby="travellers-title">
+            <h2 id="travellers-title" class="section-heading mb-10">
+              Medical Assistance for Travellers in the United States: What You
+              Need to Know
+            </h2>
+            <p class="content-page__placeholder">
+              If you become ill or injured while travelling in the U.S., this
+              guide walks you through how to seek care quickly and safely.
+              Discover the difference between urgent care and emergency rooms,
+              how to contact us for support, and what to expect during your
+              visit.
+            </p>
+            <div class="help-video">
+              <video controls muted loop playsinline preload="metadata">
+                <source
+                  src="/video/ec-healthcare-for-travellers.mp4"
+                  type="video/mp4"
+                />
+                Your browser does not support video playback.
+              </video>
+            </div>
+          </section>
+
+          <section class="help-topic" aria-labelledby="billing-title">
+            <h2 id="billing-title" class="section-heading mb-10">
+              Understanding U.S. Medical Bills: How to Respond and What to
+              Expect
+            </h2>
+            <p class="content-page__placeholder">
+              The U.S. healthcare billing system can differ significantly from
+              other regions. This video outlines common reasons why a statement
+              or invoice may be issued, the recommended steps to follow upon
+              receiving one, and the support Euro-Center provides in resolving
+              billing questions with healthcare providers or insurers.
+            </p>
+            <div class="help-video">
+              <video controls muted loop playsinline preload="metadata">
+                <source src="/video/ec-billing-system.mp4" type="video/mp4" />
+                Your browser does not support video playback.
+              </video>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
 </Layout>
-
-<style>
-    .help-topic + .help-topic {
-        margin-top: 64px;
-        padding-top: 64px;
-        border-top: 1px solid var(--border-light);
-    }
-
-    .help-topic .section-heading {
-        font-size: 1.7rem;
-        line-height: 1.25;
-    }
-
-    .help-video {
-        margin-top: 28px;
-        overflow: hidden;
-        border-radius: 16px;
-        box-shadow: 0 20px 40px rgba(12, 30, 67, 0.1);
-        background-color: var(--bg-light);
-    }
-
-    .help-video video {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        object-fit: contain;
-    }
-
-    @media (max-width: 768px) {
-        .content-page__body {
-            padding: 24px;
-        }
-
-        .help-topic + .help-topic {
-            margin-top: 40px;
-            padding-top: 40px;
-        }
-
-        .help-topic .section-heading {
-            font-size: 1.45rem;
-        }
-    }
-</style>

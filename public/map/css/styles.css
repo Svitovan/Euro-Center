@@ -1,5 +1,5 @@
 /* Custom map2 styles */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap");
 
 :root {
   --color-primary: #283583;
@@ -12,7 +12,7 @@
   --color-text-muted: #777777;
   --color-bg-light: #f4f4f4;
   --color-border: #e2e8f0;
-  --font-family-base: 'Montserrat', sans-serif;
+  --font-family-base: "Montserrat", sans-serif;
   --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -186,7 +186,7 @@ body {
   background: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   color: var(--color-primary);
   font-size: 16px;
   font-weight: 700;
@@ -237,12 +237,14 @@ body {
 #worldMap image.pin {
   cursor: pointer;
   outline: none;
-  transition: transform var(--transition-fast), filter var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    filter var(--transition-fast);
   transform-origin: center bottom;
 }
 
 #worldMap image.pin:hover {
-  filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.3));
+  filter: drop-shadow(0px 3px 5px rgba(0, 0, 0, 0.3));
 }
 
 /* Interactive hover on country in Medical Network (simple) tab */
@@ -264,12 +266,14 @@ body {
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
   z-index: 100;
   white-space: nowrap;
   opacity: 0;
   transform: translate(-50%, -120%) scale(0.95);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
   backdrop-filter: blur(4px);
 }
 
@@ -376,12 +380,12 @@ body {
     flex-direction: column;
     gap: 30px;
   }
-  
+
   .interactive-map__canvas {
     order: 1;
     width: 100%;
   }
-  
+
   .interactive-map__details {
     order: 2;
     flex: 1 1 auto;

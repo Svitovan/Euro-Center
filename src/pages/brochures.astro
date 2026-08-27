@@ -1,21 +1,192 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+interface Brochure {
+  title: string;
+  url: string;
+}
+
+interface LanguageGroup {
+  language: string;
+  brochures: Brochure[];
+}
+
+const brochureCategories: LanguageGroup[] = [
+  {
+    language: "English",
+    brochures: [
+      {
+        title: "GENERAL Brochure",
+        url: "/docs/brochures/eng/EC_2026_GENERAL_ENG_online.pdf",
+      },
+      {
+        title: "NETWORK Brochure",
+        url: "/docs/brochures/eng/EC_2026_NETWORK_ENG_online.pdf",
+      },
+      {
+        title: "OUTSOURCING Brochure",
+        url: "/docs/brochures/eng/EC_BPO_outsourcing_brochure_ENG_online.pdf",
+      },
+    ],
+  },
+  {
+    language: "Deutsch",
+    brochures: [
+      {
+        title: "GENERAL Brochure",
+        url: "/docs/brochures/de/EC_2026_GENERAL_GERMAN_online.pdf",
+      },
+      {
+        title: "NETWORK Brochure",
+        url: "/docs/brochures/de/EC_2026_NETWORK_DE_online.pdf",
+      },
+      {
+        title: "OUTSOURCING Brochure",
+        url: "/docs/brochures/de/EC_BPO_outsourcing_brochure_GERMAN_online.pdf",
+      },
+    ],
+  },
+  {
+    language: "Español",
+    brochures: [
+      {
+        title: "GENERAL Brochure",
+        url: "/docs/brochures/esp/EC_2026_GENERAL_SPANISH_online.pdf",
+      },
+      {
+        title: "NETWORK Brochure",
+        url: "/docs/brochures/esp/EC_2026_NETWORK_SPANISH_online.pdf",
+      },
+    ],
+  },
+  {
+    language: "Français",
+    brochures: [
+      {
+        title: "GENERAL Brochure",
+        url: "/docs/brochures/fra/EC_2026_GENERAL_FRENCH_online.pdf",
+      },
+      {
+        title: "NETWORK Brochure",
+        url: "/docs/brochures/fra/EC_2026_NETWORK_FRENCH_online.pdf",
+      },
+    ],
+  },
+];
 ---
 
 <Layout title="Brochures">
-    <main id="main-content" class="content-page">
-        <section class="content-page__section">
-            <div class="container content-page__container">
-                <header class="content-page__header">
-                    <h1 class="section-heading mb-10">Brochures</h1>
-                    <div class="yellow-separator" aria-hidden="true"></div>
-                </header>
-                <article class="content-page__body">
-                    <p class="content-page__placeholder">
-                        Add brochure content here.
-                    </p>
-                </article>
-            </div>
-        </section>
-    </main>
+  <main id="main-content" class="content-page brochures-page">
+    <section class="content-page__section">
+      <div class="container content-page__container">
+        <header class="content-page__header">
+          <h1 class="section-heading mb-10">Brochures</h1>
+          <div class="yellow-separator" aria-hidden="true"></div>
+          <p class="brochures-lead">
+            Explore and download our corporate brochures, network overviews, and
+            outsourcing service guides across multiple languages.
+          </p>
+        </header>
+
+        <article class="content-page__body brochures-body">
+          <div class="brochures-groups">
+            {
+              brochureCategories.map((group) => (
+                <section
+                  class="brochure-group"
+                  aria-labelledby={`heading-${group.language.toLowerCase()}`}
+                >
+                  <div class="brochure-group__header">
+                    <h2
+                      id={`heading-${group.language.toLowerCase()}`}
+                      class="brochure-group__title"
+                    >
+                      {group.language}
+                    </h2>
+                  </div>
+                  <div class="brochure-grid">
+                    {group.brochures.map((item) => (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="brochure-card"
+                      >
+                        <div class="brochure-card__icon" aria-hidden="true">
+                          <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M14 2V8H20"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M12 18V12"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M9 15L12 18L15 15"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                        <div class="brochure-card__info">
+                          <span class="brochure-card__tag">PDF</span>
+                          <span class="brochure-card__title">{item.title}</span>
+                        </div>
+                        <div class="brochure-card__action" aria-hidden="true">
+                          <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M5 12H19"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                            <path
+                              d="M12 5L19 12L12 19"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              ))
+            }
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 </Layout>
