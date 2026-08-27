@@ -1,11 +1,15 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import weHaveBuiltImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_ABOUT-US_1.be82f0de.jpg";
 import whyUsImage from "../assets/Team-walking-3458.jpg";
 import corpRespImage from "../assets/corp-resp.jpg";
 ---
 
-<Layout title="About us">
+<Layout
+  title="About Us"
+  description="Euro-Center is one of the world's leading companies in medical assistance, travel assistance and insurance claims handling since 1971."
+>
   <!-- Main Content -->
   <main id="main-content">
     <!-- About Hero Section -->
@@ -40,7 +44,7 @@ import corpRespImage from "../assets/corp-resp.jpg";
               system
             </li>
           </ul>
-          <a href="services.html" class="btn">OUR SERVICES</a>
+          <a href="/services" class="btn">OUR SERVICES</a>
         </div>
       </div>
     </section>
@@ -49,8 +53,8 @@ import corpRespImage from "../assets/corp-resp.jpg";
     <section class="image-overlap-section">
       <div class="container overlap-container">
         <div class="overlap-wrapper">
-          <img
-            src={weHaveBuiltImage.src}
+          <Image
+            src={weHaveBuiltImage}
             alt="Euro-Center Office Collaboration"
             class="overlap-main-img"
             loading="lazy"
@@ -133,8 +137,8 @@ import corpRespImage from "../assets/corp-resp.jpg";
         </p>
 
         <div class="why-us-img-wrapper mb-40">
-          <img
-            src={whyUsImage.src}
+          <Image
+            src={whyUsImage}
             alt="Euro-Center Team Photo on Bridge"
             class="why-us-main-img"
             loading="lazy"
@@ -213,7 +217,7 @@ import corpRespImage from "../assets/corp-resp.jpg";
             of claims settlement, extensive cost containment, quality assurance and
             advanced reporting tools. The result is a cost efficient global solution.
           </p>
-          <a href="services.html" class="btn">OUR SERVICES</a>
+          <a href="/services" class="btn">OUR SERVICES</a>
         </div>
         <div class="one-stop-map"></div>
       </div>
@@ -224,8 +228,8 @@ import corpRespImage from "../assets/corp-resp.jpg";
       <div class="container">
         <div class="cr-header-block mb-40">
           <div class="cr-header-img">
-            <img
-              src={corpRespImage.src}
+            <Image
+              src={corpRespImage}
               alt="Euro-Center Professional in Office"
               loading="lazy"
               decoding="async"
@@ -260,7 +264,11 @@ import corpRespImage from "../assets/corp-resp.jpg";
               opportunities our operations may have for society, the
               environment, and our reputation.
             </p>
-            <a href="public\docs\Environmental-Policy.pdf" class="cr-link"
+            <a
+              href="/docs/Environmental-Policy.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cr-link"
               >Euro-Center's Environment & Sustainability Policy</a
             >
           </div>

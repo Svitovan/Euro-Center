@@ -1,0 +1,128 @@
+---
+import { Image } from "astro:assets";
+import slide1 from "../assets/slide1.jpg";
+import slide2 from "../assets/slide2.jpg";
+import slide3 from "../assets/slide3.jpg";
+
+interface Slide {
+  id: string;
+  dotId: string;
+  title: string;
+  subtitle: string;
+  btnLink: string;
+  btnText: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  loading: "eager" | "lazy";
+  fetchpriority?: "high" | "low" | "auto";
+}
+
+const slides: Slide[] = [
+  {
+    id: "hero-slide-1",
+    dotId: "hero-dot-1",
+    title:
+      'We have built a network<br /> of 70,000 medical facilities.<br /><span class="text-blue">Worldwide.</span>',
+    subtitle:
+      "We have built an unparalleled worldwide network for cashless assistance solutions.<br /><strong>Global. Extensive. Reliable. Connected.</strong>",
+    btnLink: "/about",
+    btnText: "ABOUT US",
+    image: slide1,
+    imageAlt: "Proven Partners Worldwide",
+    loading: "eager",
+    fetchpriority: "high",
+  },
+  {
+    id: "hero-slide-2",
+    dotId: "hero-dot-2",
+    title:
+      'We only work<br />with proven partners.<br /><span class="text-blue">Worldwide.</span>',
+    subtitle:
+      "We have built an unparalleled worldwide network for cashless assistance solutions.<br /><strong>Global. Extensive. Reliable. Connected.</strong>",
+    btnLink: "/about",
+    btnText: "ABOUT US",
+    image: slide2,
+    imageAlt: "Proven Partners Network",
+    loading: "lazy",
+  },
+  {
+    id: "hero-slide-3",
+    dotId: "hero-dot-3",
+    title:
+      'Over 50 years,<br />we have reliably handled<br />thousands of cases.<br /><span class="text-blue">Worldwide.</span>',
+    subtitle:
+      "We have built an unparalleled worldwide network for cashless assistance solutions.<br /><strong>Global. Extensive. Reliable. Connected.</strong>",
+    btnLink: "/about",
+    btnText: "ABOUT US",
+    image: slide3,
+    imageAlt: "Over 50 years experience",
+    loading: "lazy",
+  },
+];
+---
+
+<section
+  class="hero-section hero-slider-section"
+  aria-label="Hero Feature Gallery"
+>
+  <div class="hero-slider" id="hero-slider">
+    <div class="hero-slides-wrapper">
+      {
+        slides.map((slide, index) => (
+          <div
+            class:list={["hero-slide", { active: index === 0 }]}
+            id={slide.id}
+            role="tabpanel"
+            aria-labelledby={slide.dotId}
+            aria-hidden={index === 0 ? "false" : "true"}
+            inert={index !== 0}
+          >
+            <div class="container hero-container">
+              <div class="hero-content">
+                <h1 class="hero-title" set:html={slide.title} />
+                <p class="hero-subtitle" set:html={slide.subtitle} />
+                <a href={slide.btnLink} class="btn">
+                  {slide.btnText}
+                </a>
+              </div>
+              <div class="hero-image">
+                <Image
+                  src={slide.image}
+                  alt={slide.imageAlt}
+                  loading={slide.loading}
+                  fetchpriority={slide.fetchpriority}
+                  decoding={index === 0 ? "sync" : "async"}
+                />
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Slider Navigation Dots -->
+    <div class="hero-dots" role="tablist" aria-label="Hero Gallery Navigation">
+      {
+        slides.map((slide, index) => (
+          <button
+            class:list={["hero-dot", { active: index === 0 }]}
+            id={slide.dotId}
+            type="button"
+            data-slide={index}
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-controls={slide.id}
+            aria-label={`Slide ${index + 1}`}
+            tabindex={index === 0 ? "0" : "-1"}
+          />
+        ))
+      }
+    </div>
+    <button
+      class="hero-autoplay-toggle"
+      id="hero-autoplay-toggle"
+      type="button"
+      aria-pressed="false">Pause slideshow</button
+    >
+  </div>
+</section>

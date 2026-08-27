@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+function initInteractiveMap() {
   var offices = [];
   var countries = [];
   var mapPathsObj = {};
@@ -800,4 +800,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     return html;
   }
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initInteractiveMap);
+} else {
+  initInteractiveMap();
+}

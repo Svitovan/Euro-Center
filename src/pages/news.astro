@@ -11,9 +11,36 @@ const news = await Promise.all(
     Content: (await render(entry)).Content,
   })),
 );
+
+const newsSchema = {
+  "@type": "ItemList",
+  itemListElement: news.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "NewsArticle",
+      headline: item.data.title,
+      description: item.data.description,
+      datePublished: item.data.pubDate.toISOString(),
+      image: new URL(
+        item.data.image,
+        Astro.site || "https://www.euro-center.com",
+      ).href,
+      publisher: {
+        "@type": "Organization",
+        name: "Euro-Center",
+        url: "https://www.euro-center.com",
+      },
+    },
+  })),
+};
 ---
 
-<Layout title="News & Media">
+<Layout
+  title="News & Media"
+  description="Stay updated with the latest corporate news, global medical trend insights, awards and updates from Euro-Center worldwide."
+  schema={newsSchema}
+>
   <main id="main-content" class="content-page news-page">
     <section class="content-page__section">
       <div class="container content-page__container">

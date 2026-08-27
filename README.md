@@ -68,18 +68,22 @@ The site is available at `http://localhost:4321`.
 ├── src/
 │   ├── assets/                     # Images and SVGs processed by Astro
 │   ├── components/
-│   │   ├── Header.astro
-│   │   └── Footer.astro
+│   │   ├── Header.astro            # Global navigation header
+│   │   ├── Footer.astro            # Global footer
+│   │   ├── HeroSlider.astro        # Homepage hero feature slider
+│   │   ├── StatsCounter.astro      # Homepage animated stats counters
+│   │   ├── ServiceRows.astro       # Homepage service segment rows
+│   │   ├── InteractiveMap.astro    # Embedded interactive world map
+│   │   └── CaseStudies.astro       # Homepage case studies carousel
+│   ├── content/                    # News & media content collections
 │   ├── layouts/
-│   │   └── Layout.astro
-│   ├── pages/
-│   │   ├── index.astro
-│   │   ├── about.astro
-│   │   └── services.astro
+│   │   └── Layout.astro            # Base HTML layout with SEO & OpenGraph
+│   ├── pages/                      # Static routes (index, about, services, etc.)
 │   ├── scripts/
-│   │   └── script.js              # Homepage interactions
+│   │   ├── mobile-nav.js           # Global mobile navigation handler
+│   │   └── home-interactive.js     # Homepage animations & sliders
 │   └── styles/
-│       └── styles.css              # Global site styles
+│       └── styles.css              # Consolidated site stylesheet
 ├── AGENTS.md
 ├── package.json
 └── README.md

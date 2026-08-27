@@ -6,4 +6,4 @@ image: "/news/news1.png"
 imageAlt: "MMB Health Trend Global Insurer Survey Report 2023"
 ---
 
-MMB Health Trend Global Insurer Survey Report 2023: [PDF](public\news\MMB_Health_Trends_2023.pdf)
+MMB Health Trend Global Insurer Survey Report 2023: [PDF](/news/MMB_Health_Trends_2023.pdf)

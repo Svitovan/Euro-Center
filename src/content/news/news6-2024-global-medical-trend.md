@@ -6,4 +6,4 @@ image: "/news/news6.jpg"
 imageAlt: "2024 Global Medical Trend Rates Report"
 ---
 
-Read it in [PDF](public\news\aon-global-medical-trend-rates-report-2024.pdf)
+Read it in [PDF](/news/aon-global-medical-trend-rates-report-2024.pdf)

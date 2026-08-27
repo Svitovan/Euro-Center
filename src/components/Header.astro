@@ -1,22 +1,35 @@
 ---
 import logo from "../assets/logo.7bc95fb9.svg";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isAbout = pathname === "/about" || pathname.startsWith("/about/");
+const isServices =
+  pathname === "/services" || pathname.startsWith("/services/");
 ---
 
 <header class="site-header">
   <div class="container header-container">
     <nav class="nav-left" aria-label="Primary Left Navigation">
-      <a href="/about" class="nav-link">ABOUT US</a>
-      <a href="/services" class="nav-link">OUR SERVICES</a>
+      <a href="/about" class:list={["nav-link", { active: isAbout }]}
+        >ABOUT US</a
+      >
+      <a href="/services" class:list={["nav-link", { active: isServices }]}
+        >OUR SERVICES</a
+      >
     </nav>
 
     <a href="/" class="site-logo" aria-label="Euro-Center Homepage">
-      <img src={logo.src} alt="Euro-Center Logo" />
+      <img src={logo.src} alt="Euro-Center Logo" width="220" height="48" />
     </a>
 
     <nav class="nav-right" aria-label="Primary Right Navigation">
       <a href="/#our-offices" class="nav-link">OUR OFFICES</a>
-      <a href="https://provider.euro-center.com/" class="nav-link"
-        >PROVIDER PORTAL</a
+      <a
+        href="https://provider.euro-center.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-link"
+        aria-label="Provider Portal (opens in a new tab)">PROVIDER PORTAL</a
       >
     </nav>
 
@@ -48,10 +61,18 @@ import logo from "../assets/logo.7bc95fb9.svg";
     id="mobile-nav-close-btn"
     aria-label="Close Navigation Menu">&times;</button
   >
-  <a href="/about" class="mobile-nav-link">ABOUT US</a>
-  <a href="/services" class="mobile-nav-link">OUR SERVICES</a>
+  <a href="/about" class:list={["mobile-nav-link", { active: isAbout }]}
+    >ABOUT US</a
+  >
+  <a href="/services" class:list={["mobile-nav-link", { active: isServices }]}
+    >OUR SERVICES</a
+  >
   <a href="/#our-offices" class="mobile-nav-link">OUR OFFICES</a>
-  <a href="https://provider.euro-center.com/" class="mobile-nav-link"
-    >PROVIDER PORTAL</a
+  <a
+    href="https://provider.euro-center.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mobile-nav-link"
+    aria-label="Provider Portal (opens in a new tab)">PROVIDER PORTAL</a
   >
 </div>

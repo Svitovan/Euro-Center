@@ -1,0 +1,33 @@
+---
+interface StatItem {
+  target: number;
+  hasPlus?: boolean;
+  label: string;
+}
+
+const stats: StatItem[] = [
+  { target: 55, label: "years<br />of experience" },
+  { target: 100, hasPlus: true, label: "fully satisfied<br />B2B customers" },
+  { target: 12, label: "assistance centers<br />worldwide" },
+];
+---
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="container stats-container">
+    {
+      stats.map((stat) => (
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="stat-count" data-target={stat.target}>
+              0
+            </span>
+            {stat.hasPlus && <sup>+</sup>}
+            <span class="stat-line" />
+          </div>
+          <div class="stat-label" set:html={stat.label} />
+        </div>
+      ))
+    }
+  </div>
+</section>

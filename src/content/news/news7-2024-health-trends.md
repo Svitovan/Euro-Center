@@ -6,4 +6,4 @@ image: "/news/news7.jpg"
 imageAlt: "Health Trends 2024"
 ---
 
-Read it in [PDF](public\news\mercer-health-trends-2024-report.pdf)
+Read it in [PDF](/news/mercer-health-trends-2024-report.pdf)

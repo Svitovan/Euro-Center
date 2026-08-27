@@ -2,26 +2,134 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/styles.css";
-const { title } = Astro.props;
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = "Euro-Center is one of the world's leading providers in medical assistance, travel assistance, and claims management services worldwide.",
+  image = "/favicon.png",
+  type = "website",
+  schema,
+} = Astro.props;
+
+const siteName = "Euro-Center";
+const formattedTitle = title
+  ? title.includes("Euro-Center")
+    ? title
+    : `${title} | ${siteName}`
+  : "Euro-Center - Local Assistance - Worldwide";
+
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site || "https://www.euro-center.com",
+);
+const ogImageURL = new URL(image, Astro.site || "https://www.euro-center.com");
+
+const baseSchemaGraph: Record<string, unknown>[] = [
+  {
+    "@type": "Organization",
+    "@id": "https://www.euro-center.com/#organization",
+    name: "Euro-Center",
+    legalName: "EURO-CENTER Holding SE",
+    url: "https://www.euro-center.com",
+    logo: "https://www.euro-center.com/favicon.png",
+    description:
+      "Euro-Center is one of the world's leading providers in medical assistance, travel assistance, and claims management services worldwide.",
+    foundingDate: "1971",
+    parentOrganization: {
+      "@type": "Organization",
+      name: "Munich Re Group",
+      url: "https://www.munichre.com",
+    },
+    sameAs: ["https://www.linkedin.com/company/euro-center/"],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: "https://www.euro-center.com/help",
+    },
+  },
+  {
+    "@type": "WebSite",
+    "@id": "https://www.euro-center.com/#website",
+    url: "https://www.euro-center.com",
+    name: "Euro-Center",
+    publisher: {
+      "@id": "https://www.euro-center.com/#organization",
+    },
+  },
+  {
+    "@type": "WebPage",
+    "@id": `${canonicalURL.href}#webpage`,
+    url: canonicalURL.href,
+    name: formattedTitle,
+    description: description,
+    isPartOf: {
+      "@id": "https://www.euro-center.com/#website",
+    },
+  },
+];
+
+if (schema) {
+  if (Array.isArray(schema)) {
+    baseSchemaGraph.push(...schema);
+  } else {
+    baseSchemaGraph.push(schema);
+  }
+}
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": baseSchemaGraph,
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.png" />
+    <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 
-    <title>{title}</title>
+    <!-- Primary Meta Tags -->
+    <title>{formattedTitle}</title>
+    <meta name="title" content={formattedTitle} />
+    <meta name="description" content={description} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={formattedTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:site_name" content={siteName} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={formattedTitle} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={ogImageURL} />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
     <slot name="head" />
   </head>
   <body>
     <Header />
     <slot />
     <Footer />
-    <script src="../scripts/script.js"></script>
+    <script src="../scripts/mobile-nav.js"></script>
   </body>
 </html>
 

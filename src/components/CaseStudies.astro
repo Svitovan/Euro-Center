@@ -1,0 +1,175 @@
+---
+import arrowBottom from "../assets/arrow-bottom.f94146d5.svg";
+
+interface CaseStudy {
+  id: string;
+  dotId: string;
+  title: string;
+  col1: string;
+  col2: string;
+}
+
+const caseStudies: CaseStudy[] = [
+  {
+    id: "case-study-slide-1",
+    dotId: "case-study-dot-1",
+    title: "Choosing the right provider in Singapore",
+    col1: "An expatriate in Singapore with European expatriate insurance informed Euro-Center Bangkok that his doctor had recommended he undergo lumbar spine surgery, a very delicate procedure. The Bangkok assistance team recommended a second medical opinion due to the complexity of the surgery. It was advised that the cost could be extremely high in certain Singaporean medical center’s, without necessarily receiving superior treatment.",
+    col2: "The expatriate needed the surgery, and so, was admitted to a Euro-Center preferred medical provider. Asides from smooth case handling, this resulted in a medical cost savings of EUR 20,000 compared to the initial quote obtained by the expat from a provider outside of Euro-Center’s network.",
+  },
+  {
+    id: "case-study-slide-2",
+    dotId: "case-study-dot-2",
+    title: "Transportation of vaccine to Ethiopia",
+    col1: "A particular vaccine, unavailable in Ethiopia, was urgently needed for an expatriate family. The family requested commercial flights to Kenya to obtain the vaccinations. Euro-Center Cape Town arranged for the vaccine to be imported to Ethiopia via one of its medical network providers in Addis Ababa.",
+    col2: "The vaccine was legally registered and stored at one of Euro-Center’s preferred medical providers. Euro-Center Cape Town arranged for the vaccination of the family via a local registered nurse. The family avoided an inconvenient flight to Nairobi, and the insurance company saved EUR 5,200.",
+  },
+  {
+    id: "case-study-slide-3",
+    dotId: "case-study-dot-3",
+    title: "Second medical opinion for child on holiday in Turkey",
+    col1: "A 9-year-old boy on holiday with his family in Turkey was admitted to a local hospital in Izmir with abdominal pain. The medical report obtained from Euro-Center Istanbul showed diagnosis as acute appendicitis. The Euro-Center medical team reviewed the report and found no evidence of this. Euro-Center Istanbul immediately transferred the child to another hospital in Izmir, one within Euro-Center’s network of providers.",
+    col2: "This hospital diagnosed the boy with abdominal lymphangitis, which was successfully treated. The child was discharged the day after treatment. Total savings: EUR 10,000 and as important, a 9-year-old boy avoided unnecessary surgery.",
+  },
+  {
+    id: "case-study-slide-4",
+    dotId: "case-study-dot-4",
+    title: "Security support amidst earthquake in Indonesia",
+    col1: "When a major earthquake hit the Indonesian island of Sulawesi in January 2021, local resources were overstretched and medical facilities in the vicinity overrun. A Czech tourist was injured during the earthquake. He contacted the Euro-Center emergency assistance team in Prague. The medical team assessed his injuries via video link, and confirmed he was well enough to be transported on a commercial flight. Extraction from the area was however a problem.",
+    col2: "Euro-Center’s security partner was activated by the emergency team in Prague, though it was apparent local support was needed. As Asia falls under the responsibility of Euro-Center Bangkok, they organised a local security consultant with local language capabilities and contacts. The local security consultant secured air transportation to the city of Balikpapan, where the Czech tourist could receive treatment, before travelling home.",
+  },
+  {
+    id: "case-study-slide-5",
+    dotId: "case-study-dot-5",
+    title: "Luggage delays and flight cancellations in Europe",
+    col1: "Due to the unexpected spike in travel following the Covid pandemic, there have been many flight delays and cancellations. This led to an unprecedented high number of assistance cases for emergency accommodation. Euro-Center Mallorca, Euro-Center Cyprus and Euro-Center Prague, are responsible for the high-volume touristic destinations in Europe.",
+    col2: "Each office worked relentlessly to keep up with the calls for assistance following delayed or cancelled flights. By expanding the radius of the local hotel and guest house network, areas away from overbooked touristic areas, cities and airports were found to ensure accommodation for the many stranded tourists.",
+  },
+  {
+    id: "case-study-slide-6",
+    dotId: "case-study-dot-6",
+    title:
+      "Medical specialist consultation via telemedicine for remote policyholder",
+    col1: "A policyholder in Tonga suffered a laceration of the left wrist, due to a machete knife accident. The suspected diagnosis was a severed tendon. Due to a lack of specialist medical treatment in Tonga, Euro-Center Sydney arranged a telemedicine specialist consultation with an upper limb Specialist in Brisbane, Australia.",
+    col2: "Euro-Center Sydney further supported the policyholder by obtaining a medical visa and navigation to Brisbane, as opposed to New Zealand, which was more convenient for the policyholder and saved the insurance EUR 3,900.",
+  },
+  {
+    id: "case-study-slide-7",
+    dotId: "case-study-dot-7",
+    title:
+      "Medical evacuation from Mogadishu to Nairobi to Manila utilising three local Euro-Center offices",
+    col1: "Euro-Center’s emergency team was contacted by a UAE corporate client after a 38-year-old Filipino consultant in Mogadishu, Somalia, became critically ill with COVID-19. Suffering from fever, headaches, nausea, and rapidly declining oxygen levels, he required urgent specialist care that was unavailable locally. Euro-Center Cape Town coordinated with the 24/7 medical team in Prague, which arranged an air ambulance evacuation to Nairobi, Kenya. Within 24 hours, the patient was transferred safely and admitted to an ICU at a private hospital.",
+    col2: "After two months of treatment, he was discharged and remained in Nairobi for follow-up care, with accommodation and transport organized by Euro-Center. Once fit to travel, he flew to the Philippines, where Euro-Center Bangkok managed his quarantine, onward transportation, and rehabilitation, including physiotherapy and pulmonology appointments. Several months later, the consultant made a full recovery and returned to work in Somalia.",
+  },
+  {
+    id: "case-study-slide-8",
+    dotId: "case-study-dot-8",
+    title: "Boat evacuation from Greek island",
+    col1: "A policyholder had a serious motorbike accident on a small Greek island, with just one limited public medical center. The policyholder needed to be transferred to the nearest medically sufficient island for an MRI scan and potential treatment. The island did not have a landing strip, so the policyholder could not be transported via air ambulance, the distance was too far for a helicopter transfer. The only official transportation off the island was by ferry. Unfortunately, it was not guaranteed that the policyholder could carry out this journey lying flat, this being medically essential.",
+    col2: "Therefore, Euro-Center Cyprus hired a private speedboat which swiftly took the policyholder to the nearest suitable island. The trip was not particularly comfortable, but only took 30 minutes. A ground ambulance was arranged to collect the policyholder from the pier. He was then taken to a preferred medical center within Euro-Center’s network of providers. An MRI was carried out, the policyholder was admitted for treatment. Euro-Center Cyprus arranged a nearby hotel for his spouse. After a few days of treatment, the policyholder was transported to his home country via air ambulance.",
+  },
+  {
+    id: "case-study-slide-9",
+    dotId: "case-study-dot-9",
+    title: "Blacklisted medical providers",
+    col1: "Euro-Center Sydney was requested to arrange cashless treatment for a policyholder with a doctor at an Adelaide medical centre. The policyholder had already arranged the appointment with the doctor. The provider was not one in the Euro-Center network. As the appointment was already secured, Euro-Center Sydney checked the provider’s credentials i.e. license, insurance and registration. The objective being that if the provider was of good quality, they could be contacted to become a member of the Euro-Center network and provide cashless services.",
+    col2: "In the process of checking the provider’s registration, Euro-Center Sydney established that the particular doctor the policyholder was going to see, had nine different restrictions in practicing medicine; this is a red flag. The provider was consequently added to the network database as ‘Blacklisted’. When the policyholder was informed, he was thankful and agreed to move his appointment to another medical provider within Euro-Center Sydney’s preferred provider network in South Australia.",
+  },
+  {
+    id: "case-study-slide-10",
+    dotId: "case-study-dot-10",
+    title: "Outside EC network discounts",
+    col1: "A policyholder hit her head on the sea floor as she fell off a boat in shallow waters off the coast of Cancún, Mexico. The insurance of the policyholder had just expired, but, the insurer agreed to cover the accident under an ex-gratia basis due to her critical condition. Before Euro-Center was contacted, the policyholder was taken to a tourist hospital in Cancún, well known for its excessively expensive medical bills. Euro-Center does not normally refer policyholders to this facility, there are other excellent quality, reasonably priced hospitals within the vicinity in the Euro-Center network.",
+    col2: "The policyholder required highly complex surgery and post-operative care. The insurer asked Euro-Center São Paulo to carefully manage the case to minimize the total bill, given the lack of actual insurance. Euro-Center São Paulo and the Euro-Center global medical team kept in close contact with the policyholder, co-travelers and the treating doctors. Medical audits were undertaken throughout the case. The final invoice was almost USD 500,000, Euro-Center São Paulo negotiated an 18% discount. The hospital was outside Euro-Center’s network, however, Euro-Center’s local reputation and e professionalism within the industry together with fast payment made this discount possible.",
+  },
+];
+---
+
+<!-- Case Studies Slider Section -->
+<section class="case-studies-section" aria-label="Case Studies Carousel">
+  <div class="container">
+    <h2 class="case-studies-title mb-40">Case studies</h2>
+
+    <div class="carousel-container">
+      <button
+        class="carousel-btn prev"
+        type="button"
+        aria-label="Previous Case Study Slide"
+      >
+        <img
+          src={arrowBottom.src}
+          alt=""
+          aria-hidden="true"
+          class="arrow-left-img"
+          width="24"
+          height="24"
+        />
+      </button>
+
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          {
+            caseStudies.map((study, index) => (
+              <div
+                class="carousel-slide"
+                id={study.id}
+                role="tabpanel"
+                aria-labelledby={study.dotId}
+                aria-hidden={index === 0 ? "false" : "true"}
+                inert={index !== 0}
+              >
+                <h3 class="slide-subtitle mb-30">{study.title}</h3>
+                <div class="slide-grid">
+                  <div class="slide-col">
+                    <p>{study.col1}</p>
+                  </div>
+                  <div class="slide-col">
+                    <p>{study.col2}</p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <button
+        class="carousel-btn next"
+        type="button"
+        aria-label="Next Case Study Slide"
+      >
+        <img
+          src={arrowBottom.src}
+          alt=""
+          aria-hidden="true"
+          class="arrow-right-img"
+          width="24"
+          height="24"
+        />
+      </button>
+    </div>
+
+    <!-- Carousel indicator dots -->
+    <div
+      class="carousel-dots"
+      role="tablist"
+      aria-label="Case Studies Pagination"
+    >
+      {
+        caseStudies.map((study, index) => (
+          <button
+            class:list={["carousel-dot", { active: index === 0 }]}
+            id={study.dotId}
+            type="button"
+            data-slide={index}
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-controls={study.id}
+            aria-label={`Case study ${index + 1}`}
+            tabindex={index === 0 ? "0" : "-1"}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

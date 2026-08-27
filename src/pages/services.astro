@@ -1,8 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import worldwideImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICE_family.c57c9b5e.jpg";
-import slide2 from "../assets/slide2.jpg";
-import playButton from "../assets/play-button.02529c12.svg";
 import providerImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICES_Call.25c50adc.jpg";
 import bpoImage from "../assets/bpo.jpg";
 import globalTransportImage from "../assets/global-transport.jpg";
@@ -12,15 +11,18 @@ import vipImage from "../assets/vip-services.png";
 import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_ABOUT-US.d416882c.jpg";
 ---
 
-<Layout title="Our Services">
+<Layout
+  title="Our Services"
+  description="Explore Euro-Center's comprehensive assistance services: 24/7 emergency medical assistance, claims handling, global transport, BPO outsourcing, cost containment and VIP services."
+>
   <main id="main-content" class="services-page">
     <!-- Services Hero Section -->
     <section class="services-hero-section">
       <div class="container services-hero-container">
         <div class="services-hero-left">
           <div class="services-hero-img-wrapper">
-            <img
-              src={worldwideImage.src}
+            <Image
+              src={worldwideImage}
               alt="Family traveling - medical assistance"
               class="services-hero-img"
               loading="eager"
@@ -131,7 +133,14 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
     <section class="video-section">
       <div class="container">
         <div class="video-wrapper">
-          <video controls muted loop playsinline width="100%">
+          <video
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            width="100%"
+          >
             <source src="/video/Short_2.mp4" type="video/mp4" />
             Your browser does not support video playback.
           </video>
@@ -193,8 +202,8 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
           </div>
         </div>
         <div class="provider-img-wrapper">
-          <img
-            src={providerImage.src}
+          <Image
+            src={providerImage}
             alt="Smiling Customer Support Representative"
             class="provider-main-img"
             loading="lazy"
@@ -327,8 +336,8 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
           </p>
         </div>
         <div class="bpo-img">
-          <img
-            src={bpoImage.src}
+          <Image
+            src={bpoImage}
             alt="BPO Team Representative"
             loading="lazy"
             decoding="async"
@@ -341,8 +350,8 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
     <section class="global-transport-section">
       <div class="container transport-grid">
         <div class="transport-img">
-          <img
-            src={globalTransportImage.src}
+          <Image
+            src={globalTransportImage}
             alt="Ambulance plane medical transport"
             loading="lazy"
             decoding="async"
@@ -411,9 +420,11 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
       <div class="container split-grid-2">
         <div class="split-col border-box">
           <div class="col-header-img mb-30">
-            <img
-              src={securityServiceImage.src}
+            <Image
+              src={securityServiceImage}
               alt="Security operations control room"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <h2 class="section-heading mb-20">Security services</h2>
@@ -450,9 +461,11 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
         </div>
         <div class="split-col border-box">
           <div class="col-header-img mb-30">
-            <img
-              src={telemedicineImage.src}
+            <Image
+              src={telemedicineImage}
               alt="Telemedicine service representative"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <h2 class="section-heading mb-20">Telemedicine</h2>
@@ -491,7 +504,12 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
     <section class="premium-vip-section">
       <div class="container premium-vip-grid">
         <div class="vip-img">
-          <img src={vipImage.src} alt="Premium private travel assistance" />
+          <Image
+            src={vipImage}
+            alt="Premium private travel assistance"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div class="vip-content">
           <h2 class="section-heading mb-20">
@@ -544,7 +562,12 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
           </ul>
         </div>
         <div class="expat-img">
-          <img src={expatriateImage.src} alt="Expatriate client consultant" />
+          <Image
+            src={expatriateImage}
+            alt="Expatriate client consultant"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </section>
