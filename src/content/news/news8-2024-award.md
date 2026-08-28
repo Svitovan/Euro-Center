@@ -2,7 +2,7 @@
 title: "Celebrating Innovation: Euro-Center Wins Genesys Innovation Award 2024!"
 pubDate: 2024-03-01
 description: ""
-image: "/news/news8.png"
+image: "../../assets/news/news8.png"
 imageAlt: "Celebrating Innovation: Euro-Center Wins Genesys Innovation Award 2024!"
 ---
 

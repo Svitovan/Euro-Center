@@ -2,7 +2,7 @@
 title: "NTT Group"
 pubDate: 2023-03-01
 description: ""
-image: "/news/news4.png"
+image: "../../assets/news/news4.png"
 imageAlt: "NTT Group"
 ---
 

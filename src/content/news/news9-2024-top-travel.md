@@ -2,7 +2,7 @@
 title: "Euro-Center Awarded Top Travel Insurance Services Provider 2024"
 pubDate: 2024-05-01
 description: ""
-image: "/news/news9.png"
+image: "../../assets/news/news9.png"
 imageAlt: "Top Travel Insurance Services Provider 2024"
 ---
 

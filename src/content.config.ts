@@ -7,13 +7,14 @@ const news = defineCollection({
     pattern: "**/*.md",
     base: new URL("./content/news", import.meta.url),
   }),
-  schema: z.object({
-    title: z.string(),
-    pubDate: z.coerce.date(),
-    description: z.string(),
-    image: z.string(),
-    imageAlt: z.string(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      pubDate: z.coerce.date(),
+      description: z.string(),
+      image: image(),
+      imageAlt: z.string(),
+    }),
 });
 
 export const collections = { news };

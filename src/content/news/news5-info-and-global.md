@@ -2,7 +2,7 @@
 title: "Information and global assistance solutions in times of natural disaster"
 pubDate: 2023-04-01
 description: ""
-image: "/news/news5.jpg"
+image: "../../assets/news/news5.jpg"
 imageAlt: "Information and global assistance solutions in times of natural disaster"
 ---
 

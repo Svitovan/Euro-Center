@@ -1,4 +1,5 @@
 ---
+import { getImage, Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 
@@ -9,6 +10,7 @@ const news = await Promise.all(
   entries.map(async (entry) => ({
     ...entry,
     Content: (await render(entry)).Content,
+    image: await getImage({ src: entry.data.image }),
   })),
 );
 
@@ -23,7 +25,7 @@ const newsSchema = {
       description: item.data.description,
       datePublished: item.data.pubDate.toISOString(),
       image: new URL(
-        item.data.image,
+        item.image.src,
         Astro.site || "https://www.euro-center.com",
       ).href,
       publisher: {
@@ -70,7 +72,7 @@ const newsSchema = {
                       <item.Content />
                     </div>
                   </div>
-                  <img
+                  <Image
                     src={item.data.image}
                     alt={item.data.imageAlt}
                     loading="lazy"

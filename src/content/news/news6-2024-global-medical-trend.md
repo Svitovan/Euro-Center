@@ -2,7 +2,7 @@
 title: "2024 Global Medical Trend Rates Report"
 pubDate: 2024-01-01
 description: ""
-image: "/news/news6.jpg"
+image: "../../assets/news/news6.jpg"
 imageAlt: "2024 Global Medical Trend Rates Report"
 ---
 

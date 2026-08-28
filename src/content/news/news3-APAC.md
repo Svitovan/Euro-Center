@@ -2,7 +2,7 @@
 title: "Top Claims Adjusting Firm in APAC 2023"
 pubDate: 2023-02-01
 description: ""
-image: "/news/news3.jpg"
+image: "../../assets/news/news3.jpg"
 imageAlt: "Top Claims Adjusting Firm in APAC 2023"
 ---
 
