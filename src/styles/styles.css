@@ -420,24 +420,6 @@ section {
   opacity: 1;
 }
 
-.lang-selector select {
-  background: transparent;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  padding: 6px 16px;
-  border-radius: 4px;
-  font-family: var(--font-family);
-  font-weight: 500;
-  font-size: 0.85rem;
-  outline: none;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.lang-selector select:hover {
-  border-color: #ffffff;
-}
-
 /* Responsive Breakpoints */
 @media (max-width: 992px) {
   .nav-left,
