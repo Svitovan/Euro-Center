@@ -27,8 +27,8 @@ The interactive office map is stored in `public/map` and is embedded on the home
 
 - Keep map resources under `public/map` so they remain available at `/map/...`.
 - The embedded map must load its stylesheet from `/map/css/styles.css`.
-- Map data is loaded from `/map/*.json`; keep it synchronized with the fallback data in `public/map/js/offices-structured-data.js`.
-- When changing office details, update both data sources and verify the rendering logic in `public/map/js/main.js`.
+- Map data is loaded from `/map/*.json` via `fetch()`; these JSON files are the single source of truth.
+- When changing office details, update `public/map/offices-structured.json` and verify the rendering logic in `public/map/js/main.js`.
 - All offices use `public/map/assets/dark-blue.svg` as their default pin. Use `pin-green.svg` only for the selected office state.
 - Do not restore type-based pin selection or references to the former `pin-1`, `pin-2`, or `pin-3` assets.
 - Validate map JavaScript with `node --check` and run `npm run build` after map changes.

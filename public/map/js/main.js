@@ -78,17 +78,13 @@ function initInteractiveMap() {
     tooltipEl.style.top = y + "px";
   }
 
-  // --- 1. Async Data Fetching with Global Script Fallback ---
+  // --- 1. Async Data Fetching ---
   initData();
 
   async function initData() {
     try {
-      // Try fetching JSON files asynchronously
-      var resPaths = await fetch(getMapUrl("map-paths.min.json")).catch(
-        function () {
-          return fetch(getMapUrl("map-paths.json"));
-        },
-      );
+      // Fetch JSON map data
+      var resPaths = await fetch(getMapUrl("map-paths.json"));
       var resOffices = await fetch(getMapUrl("offices-structured.json"));
       var resCountries = await fetch(getMapUrl("countries.json"));
 
@@ -97,13 +93,11 @@ function initInteractiveMap() {
         offices = await resOffices.json();
         countries = await resCountries.json();
       } else {
-        throw new Error("HTTP fetch failed, loading fallback");
+        throw new Error("HTTP fetch failed");
       }
     } catch (e) {
-      // Fallback to global script variables if fetch fails or runs via file://
-      offices = typeof officesData !== "undefined" ? officesData : [];
-      countries = typeof countriesData !== "undefined" ? countriesData : [];
-      mapPathsObj = typeof mapPaths !== "undefined" ? mapPaths : {};
+      console.error("Euro-Center map: failed to load map data", e);
+      return;
     }
 
     renderMap();

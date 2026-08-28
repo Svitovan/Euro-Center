@@ -23,11 +23,8 @@ map2/
 ├── css/
 │   └── styles.css                           # Design system, CSS variables, map styling & animations
 ├── js/
-│   ├── main.js                              # Main controller (event delegation, zoom, pan, tooltips)
-│   ├── map-paths.js                         # SVG country vector path definitions (fallback script)
-│   ├── countries-data.js                    # Country provider partner statistics (fallback script)
-│   └── offices-structured-data.js           # Offices, address, contacts, and coverage data (fallback script)
-├── map-paths.min.json                       # Compressed SVG country vector paths (JSON format)
+│   └── main.js                              # Main controller (event delegation, zoom, pan, tooltips)
+├── map-paths.json                           # SVG country vector path definitions (JSON format)
 ├── offices-structured.json                  # Database of offices, addresses, contacts, & coverage (JSON)
 ├── countries.json                           # Provider partner statistics per country (JSON)
 ├── index.html                               # Main HTML5 document with semantic markup & ARIA attributes
@@ -81,14 +78,12 @@ The interface provides two primary display modes with real-time tab switching:
 
 1. **High-Performance Event Delegation**:
    - Replaced over 1000+ individual element listeners with **5 delegated event handlers** on the root `<svg id="worldMap">` container, reducing memory overhead by ~99%.
-2. **SVG Path Coordinate Compression**:
-   - SVG country path coordinates are rounded to 1 decimal place (`map-paths.min.json`), reducing file size from **166 KB down to 133 KB** (~33 KB saved) with zero visual quality loss.
-3. **Asynchronous Loading with Fallback**:
-   - Loads JSON data asynchronously via `fetch()`. If executed locally without a web server (via `file://`), the controller automatically falls back to local JS variables.
+2. **Asynchronous Loading**:
+   - Loads JSON data asynchronously via `fetch()`. The map requires an HTTP(S) context (a web server); the JSON files in this folder are the single source of truth.
 
 ---
 
 ## 🛠 Setup & Deployment
 
-1. Open `index.html` in any modern web browser.
+1. Serve this folder over HTTP (for example `npx serve public` from the site root) and open `/map/` in any modern web browser. The `fetch()`-based data loading does not work from `file://`.
 2. For production deployment, copy the `map2/` folder to any static web server directory (Nginx, Apache, Node.js static host).

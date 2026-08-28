@@ -97,20 +97,16 @@ The embedded map is rendered on the homepage and uses static resources from `pub
 
 - Stylesheet: `/map/css/styles.css`
 - Controller: `/map/js/main.js`
-- Fallback scripts: `/map/js/map-paths.js`, `/map/js/countries-data.js`, `/map/js/offices-structured-data.js`
-- JSON data: `/map/map-paths*.json`, `/map/offices-structured.json`, `/map/countries.json`
+- JSON data: `/map/map-paths.json`, `/map/offices-structured.json`, `/map/countries.json`
 - Office pins: `/map/assets/dark-blue.svg` and `/map/assets/pin-green.svg`
 
 All offices use `dark-blue.svg` as their default pin. `pin-green.svg` is used only for the currently selected office.
 
 ### Updating office data
 
-When changing an office, update both data sources:
+Office data lives in a single source of truth: `public/map/offices-structured.json`. The map loads it (and the other JSON files) via `fetch()` at runtime, so no other data file needs to be kept in sync.
 
-1. `public/map/offices-structured.json`
-2. `public/map/js/offices-structured-data.js`
-
-Then verify the rendering rules in `public/map/js/main.js`. Some offices have dedicated formatting rules for their address and office-hours text.
+Verify the rendering rules in `public/map/js/main.js`. Some offices have dedicated formatting rules for their address and office-hours text.
 
 Do not restore type-based pin selection or references to the former `pin-1`, `pin-2` or `pin-3` assets.
 
@@ -120,7 +116,6 @@ After changing map JavaScript or data, run:
 
 ```sh
 node --check public/map/js/main.js
-node --check public/map/js/offices-structured-data.js
 npm run build
 ```
 
