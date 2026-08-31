@@ -1,0 +1,83 @@
+{
+  "trailingSlash": "auto",
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  },
+  "headers": [
+    {
+      "comment": "Astro build output is content-hashed, so it can be cached forever",
+      "glob": "/_astro/**",
+      "headers": [
+        {
+          "name": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "comment": "Self-hosted web fonts - effectively never change",
+      "glob": "/fonts/**",
+      "headers": [
+        { "name": "Cache-Control", "value": "public, max-age=31536000" }
+      ]
+    },
+    {
+      "comment": "Map pins/assets rarely change",
+      "glob": "/map/assets/**",
+      "headers": [
+        { "name": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    },
+    {
+      "comment": "Map JS/CSS are not hashed - short TTL so deploy updates propagate within a day",
+      "glob": "/map/{js,css}/**",
+      "headers": [{ "name": "Cache-Control", "value": "public, max-age=86400" }]
+    },
+    {
+      "comment": "Map JSON is fetched at runtime and is the single source of truth - keep short TTL",
+      "glob": "/map/*.json",
+      "headers": [
+        { "name": "Cache-Control", "value": "public, max-age=3600" },
+        { "name": "Content-Type", "value": "application/json; charset=utf-8" }
+      ]
+    },
+    {
+      "comment": "Videos are large static files - cache for a week",
+      "glob": "/video/**",
+      "headers": [
+        { "name": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    },
+    {
+      "comment": "PDF documents - cache for a week",
+      "glob": "/{docs,news}/*.pdf",
+      "headers": [
+        { "name": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    },
+    {
+      "comment": "Favicons and OG image - cache for a week",
+      "glob": "/{favicon,og-default}*",
+      "headers": [
+        { "name": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    }
+  ],
+  "navigationFallback": {
+    "rewrite": "/404.html",
+    "exclude": [
+      "/_astro/*",
+      "/fonts/*",
+      "/map/*",
+      "/video/*",
+      "/docs/*",
+      "/news/*",
+      "*.{css,js,json,svg,png,jpg,jpeg,webp,avif,gif,ico,txt,xml,pdf,woff,woff2,mp4,webm}"
+    ]
+  }
+}
