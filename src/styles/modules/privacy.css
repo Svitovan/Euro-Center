@@ -1,0 +1,135 @@
+/* Privacy Policy Page Styles */
+.privacy-lead {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.privacy-body {
+  padding: 40px;
+}
+
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.policy-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--primary-navy);
+  transition: var(--transition);
+  position: relative;
+}
+
+.policy-card:hover {
+  background-color: #ffffff;
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(12, 30, 67, 0.08);
+  color: var(--accent-blue);
+}
+
+.policy-card__icon {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: var(--accent-blue);
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  transition: var(--transition);
+}
+
+.policy-card:hover .policy-card__icon {
+  background-color: var(--accent-lime);
+  color: var(--primary-navy);
+  border-color: var(--accent-lime);
+}
+
+.policy-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.policy-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.policy-card__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+}
+
+.policy-card__lang {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-body);
+  background-color: #ffffff;
+  padding: 1px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+}
+
+.policy-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+}
+
+.policy-card:hover .policy-card__title {
+  color: var(--accent-blue);
+}
+
+.policy-card__region {
+  font-size: 0.85rem;
+  color: var(--text-body);
+}
+
+.policy-card__action {
+  flex-shrink: 0;
+  color: var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.policy-card:hover .policy-card__action {
+  color: var(--accent-blue);
+  transform: translateX(3px);
+}
+
+@media (max-width: 768px) {
+  .privacy-body {
+    padding: 24px 16px;
+  }
+
+  .policy-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .policy-card {
+    padding: 16px 18px;
+  }
+}

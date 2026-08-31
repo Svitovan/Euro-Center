@@ -22,7 +22,7 @@ const newsSchema = {
     item: {
       "@type": "NewsArticle",
       headline: item.data.title,
-      description: item.data.description,
+      description: item.data.description || item.data.title,
       datePublished: item.data.pubDate.toISOString(),
       image: new URL(
         item.image.src,
@@ -67,7 +67,7 @@ const newsSchema = {
                 </div>
                 <div class="news-card__content">
                   <div class="news-card__text">
-                    <p>{item.data.description}</p>
+                    {item.data.description && <p>{item.data.description}</p>}
                     <div class="news-card__markdown">
                       <item.Content />
                     </div>

@@ -1,0 +1,37 @@
+/* Help Page Styles */
+.help-topic + .help-topic {
+  margin-top: 64px;
+  padding-top: 64px;
+  border-top: 1px solid var(--border-light);
+}
+
+.help-topic .section-heading {
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+
+.help-video {
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(12, 30, 67, 0.1);
+  background-color: var(--bg-light);
+}
+
+.help-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .help-topic + .help-topic {
+    margin-top: 40px;
+    padding-top: 40px;
+  }
+
+  .help-topic .section-heading {
+    font-size: 1.45rem;
+  }
+}

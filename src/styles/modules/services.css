@@ -1,0 +1,380 @@
+/* Our Services Page Styles */
+.services-page {
+  text-align: left;
+}
+
+.services-page .dash-list {
+  width: fit-content;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+.services-page .services-hero-right,
+.services-page .emergency-right,
+.services-page .provider-col,
+.services-page .split-col,
+.services-page .bpo-content,
+.services-page .transport-content,
+.services-page .vip-content,
+.services-page .expat-content {
+  text-align: left;
+}
+
+.services-page .provider-img-wrapper,
+.services-page .bpo-img,
+.services-page .transport-img,
+.services-page .vip-img,
+.services-page .expat-img {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.services-hero-section {
+  padding: 60px 0;
+  background-color: #ffffff;
+}
+
+.services-hero-container {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+.services-hero-left {
+  flex: 0.9;
+}
+
+.services-hero-right {
+  flex: 1.1;
+  animation: slideInRight 0.8s 0.15s ease-out both;
+}
+
+.services-hero-img-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.services-hero-img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(12, 30, 67, 0.08);
+  animation: slideInLeft 0.9s 0.2s ease-out both;
+}
+
+.services-hero-badge {
+  position: absolute;
+  bottom: -35px;
+  right: 40px;
+  left: 16px;
+  background-color: var(--accent-lime);
+  color: var(--primary-navy);
+  padding: 36px 44px;
+  border-radius: 18px;
+  max-width: 520px;
+  box-shadow: 0 15px 30px rgba(12, 30, 67, 0.15);
+  animation: slideInRight 0.8s 0.55s ease-out both;
+}
+
+.services-hero-badge p {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--primary-navy);
+  margin-bottom: 0;
+}
+
+.services-hero-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--primary-navy);
+}
+
+.services-hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-body);
+  margin-bottom: 24px;
+}
+
+/* Emergency Assistance */
+.emergency-assistance-section {
+  padding: 80px 0;
+  background-color: var(--bg-light);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.emergency-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.languages-list {
+  font-size: 0.95rem;
+  color: var(--primary-navy);
+  font-weight: 600;
+  line-height: 1.7;
+  background-color: #ffffff;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+}
+
+/* Provider Network */
+.provider-network-section {
+  padding: 80px 0;
+}
+
+.provider-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.provider-img-wrapper {
+  width: 100%;
+  margin-top: 40px;
+}
+
+.provider-main-img {
+  width: 100%;
+  border-radius: 16px;
+  max-height: 500px;
+  object-fit: cover;
+  box-shadow: 0 15px 30px rgba(12, 30, 67, 0.08);
+}
+
+/* Claims and Containment */
+.claims-containment-section {
+  padding: 20px 0;
+  background-color: var(--bg-light);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.claims-containment-section .split-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px;
+  align-items: start;
+}
+
+/* BPO Section */
+.bpo-section {
+  padding: 80px 0;
+}
+
+.bpo-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.bpo-img img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(12, 30, 67, 0.08);
+}
+
+/* Global Transport */
+.global-transport-section {
+  padding: 80px 0;
+  background-color: var(--bg-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.transport-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.transport-img img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(12, 30, 67, 0.08);
+}
+
+/* Security and Telemedicine */
+.security-telemedicine-section {
+  padding: 80px 0;
+}
+
+.security-telemedicine-section .split-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px;
+  align-items: stretch;
+}
+
+.border-box {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(12, 30, 67, 0.03);
+}
+
+.col-header-img img {
+  width: 100%;
+  border-radius: 12px;
+  max-height: 280px;
+  object-fit: cover;
+}
+
+/* Premium / VIP */
+.premium-vip-section {
+  padding: 80px 0;
+  background-color: var(--bg-light);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.premium-vip-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.vip-img img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(12, 30, 67, 0.08);
+}
+
+/* Expat Services */
+.expat-services-section {
+  padding: 80px 0;
+}
+
+.expat-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.expat-img img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(12, 30, 67, 0.08);
+}
+
+/* Services Page Responsive */
+@media (max-width: 992px) {
+  .services-hero-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    text-align: left;
+  }
+
+  .services-hero-left,
+  .services-hero-right {
+    width: 100%;
+  }
+
+  .services-hero-title {
+    font-size: 2.5rem;
+  }
+
+  .services-hero-badge {
+    position: static;
+    margin-top: 20px;
+    max-width: 100%;
+    padding: 24px 28px;
+  }
+
+  .services-hero-badge p {
+    font-size: 1.35rem;
+  }
+
+  .emergency-grid,
+  .provider-cols,
+  .split-grid-2,
+  .bpo-grid,
+  .transport-grid,
+  .premium-vip-grid,
+  .expat-grid,
+  .claims-containment-section .split-grid-2,
+  .security-telemedicine-section .split-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .bpo-grid,
+  .expat-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bpo-img,
+  .expat-img {
+    width: 100%;
+  }
+
+  .transport-grid,
+  .premium-vip-grid {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .transport-img,
+  .vip-img {
+    width: 100%;
+  }
+
+  .border-box {
+    padding: 24px;
+  }
+
+  .services-page,
+  .services-page .container,
+  .services-page .emergency-grid,
+  .services-page .provider-cols,
+  .services-page .split-grid-2,
+  .services-page .bpo-grid,
+  .services-page .transport-grid,
+  .services-page .premium-vip-grid,
+  .services-page .expat-grid {
+    text-align: left;
+  }
+
+  .services-page .dash-list {
+    display: block;
+    width: fit-content;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+
+  .services-page .split-col,
+  .services-page .border-box,
+  .services-page .bpo-content,
+  .services-page .transport-content,
+  .services-page .vip-content,
+  .services-page .expat-content {
+    width: 100%;
+    text-align: left;
+  }
+
+  .services-page img {
+    display: block;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-hero-left,
+  .services-hero-right,
+  .services-hero-img,
+  .services-hero-badge {
+    animation: none !important;
+  }
+}

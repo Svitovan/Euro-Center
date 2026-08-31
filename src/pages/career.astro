@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import rawVacancies from "../data/vacancies.json";
 
 interface Vacancy {
   id: string;
@@ -20,45 +21,43 @@ interface Vacancy {
   isOpenDefault?: boolean;
 }
 
-const vacancies: Vacancy[] = [
-  {
-    id: "german-speaking-coordinator-capetown",
-    title: "German-Speaking Assistance Coordinator",
-    department: "International Assistance Operations",
-    office: "Euro-Center Cape Town",
-    location: "Pier Place, Foreshore, Cape Town, South Africa",
-    employmentType: "Permanent",
-    languages: "German (C1/C2 or Native) & English (Fluent)",
-    shifts: "Yes, including evenings, nights and weekends",
-    startDate: "21 September 2026",
-    email: "hr.capetown@euro-center.com",
-    statusBadge: "Now Hiring",
-    isOpenDefault: true,
-    intro: [
-      "We’re hiring German-speaking Assistance Coordinators at Euro-Center Cape Town! If you’re fluent in German and looking for a role where every day is different, this could be an opportunity worth exploring.",
-      "As an <strong>International Assistance Coordinator</strong>, you’ll be at the heart of helping travellers when they need support most — coordinating assistance, communicating with policyholders, hospitals, medical professionals, ambulance services and partners around the world.",
-      "It’s a role that combines people, problem-solving, international communication and real responsibility. You’ll need to stay calm under pressure, think on your feet and find solutions in challenging situations — while knowing that your work is genuinely helping someone who may be far from home.",
-    ],
-    highlightsTitle: "What Makes the Role Exciting?",
-    highlights: [
-      "Work in a truly international environment",
-      "Use your German language skills every day",
-      "Communicate with people and partners across the globe",
-      "Build experience across medical assistance, travel, insurance and international operations",
-      "Develop your problem-solving and coordination skills",
-      "Join a stable global organisation with international professional training",
-      "Work alongside a diverse, multicultural team in Cape Town, South Africa",
-    ],
-    requirements: [
-      "Previous experience in medical assistance, travel, insurance, claims, customer service, healthcare, emergency services or tourism is advantageous — but what really matters is that you’re reliable, open-minded, adaptable, calm under pressure and passionate about helping people.",
-    ],
+const vacancies: Vacancy[] = rawVacancies;
+
+const careerSchemas = vacancies.map((job) => ({
+  "@type": "JobPosting",
+  title: job.title,
+  description: job.intro.join(" "),
+  identifier: {
+    "@type": "PropertyValue",
+    name: "Euro-Center",
+    value: job.id,
   },
-];
+  datePosted: "2026-08-01",
+  validThrough: "2026-12-31",
+  employmentType: "FULL_TIME",
+  hiringOrganization: {
+    "@type": "Organization",
+    name: "Euro-Center",
+    sameAs: "https://www.euro-center.com",
+    logo: "https://www.euro-center.com/favicon.png",
+  },
+  jobLocation: {
+    "@type": "Place",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Pier Place, Foreshore",
+      addressLocality: "Cape Town",
+      addressRegion: "Western Cape",
+      addressCountry: "ZA",
+    },
+  },
+}));
 ---
 
 <Layout
   title="Career Opportunities"
   description="Build an international career with purpose at Euro-Center. Explore our current job openings in medical and travel assistance operations."
+  schema={careerSchemas}
 >
   <main id="main-content" class="content-page career-page">
     <section class="content-page__section">

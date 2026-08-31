@@ -4,7 +4,6 @@ function initInteractiveMap() {
   var mapPathsObj = {};
 
   var activeMapStyle = "grouped"; // "grouped" = Euro-Center Network, "simple" = Medical Network
-  var activeOfficeId = null;
   var currentZoomScale = 1;
   var mapRoot = document.querySelector(".homepage-map");
   var mapBasePath = mapRoot

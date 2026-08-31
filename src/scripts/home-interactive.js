@@ -261,8 +261,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. Stat Counter Animation
   const counters = document.querySelectorAll(".stat-count");
   if (counters.length > 0) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     const animateCounter = (counter) => {
       const target = parseInt(counter.getAttribute("data-target"), 10);
+      if (isNaN(target)) return;
+
+      if (reducedMotion.matches) {
+        counter.textContent = target;
+        return;
+      }
+
       const duration = 2000;
       const startTime = performance.now();
 

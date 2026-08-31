@@ -1,0 +1,111 @@
+/* Footer Styles */
+.site-footer {
+  background-color: var(--primary-navy);
+  color: #ffffff;
+  padding: 60px 0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 450px;
+}
+
+.footer-trademark {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-seal {
+  height: 40px;
+  opacity: 0.8;
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-links a {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent-lime);
+}
+
+.linkedin-icon {
+  display: inline-block;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.linkedin-icon img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 18px;
+  width: 18px;
+  transition: opacity 0.3s ease;
+}
+
+.linkedin-icon .linkedin-default {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+
+.linkedin-icon .linkedin-hover {
+  opacity: 0;
+}
+
+.linkedin-icon:hover .linkedin-default {
+  opacity: 0;
+}
+
+.linkedin-icon:hover .linkedin-hover {
+  opacity: 1;
+}
+
+/* Footer Responsive Breakpoints */
+@media (max-width: 992px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-right {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .footer-links {
+    gap: 16px;
+  }
+}
