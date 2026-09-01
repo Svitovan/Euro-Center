@@ -6,7 +6,7 @@
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de; media-src 'self'; font-src 'self' https://apps.mypurecloud.de; connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de; frame-src https://apps.mypurecloud.de; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   },
   "headers": [
     {

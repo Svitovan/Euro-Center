@@ -1,0 +1,7 @@
+Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporting'.
+chat-023/:20 Loading the script 'https://apps.mypurecloud.de/genesys-bootstrap/genesys.min.js' violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline'". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.
+(anonymous) @ chat-023/:20
+(anonymous) @ chat-023/:21
+(anonymous) @ chat-023/:46
+chat-023/:46 [Intervention] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113
+[NEW] Explain Console errors by using Copilot in Edge: click  to explain an error. Learn moreDon’t show again
