@@ -92,6 +92,8 @@ const slides: Slide[] = [
                   loading={slide.loading}
                   fetchpriority={slide.fetchpriority}
                   decoding={index === 0 ? "sync" : "async"}
+                  widths={[360, 540, 720, 1000]}
+                  sizes="(min-width: 993px) 550px, calc(100vw - 48px)"
                 />
               </div>
             </div>
