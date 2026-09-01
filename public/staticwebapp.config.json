@@ -8,64 +8,87 @@
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
     "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de; media-src 'self'; font-src 'self' https://apps.mypurecloud.de; connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de; frame-src https://apps.mypurecloud.de; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   },
-  "headers": [
+  "routes": [
+    {
+      "comment": "Chat pages need a relaxed CSP: TrueEngage widget (asset.trueengage.com + its runtime APIs) alongside the Genesys domains",
+      "route": "/chat-*",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de https://asset.trueengage.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.fontshare.com; img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de https://*.trueengage.com; media-src 'self'; font-src 'self' https://apps.mypurecloud.de https://fonts.gstatic.com https://*.fontshare.com; connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de https://*.trueengage.com https://api.ipify.org; frame-src https://apps.mypurecloud.de; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+      }
+    },
     {
       "comment": "Astro build output is content-hashed, so it can be cached forever",
-      "glob": "/_astro/**",
-      "headers": [
-        {
-          "name": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "route": "/_astro/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
     },
     {
       "comment": "Self-hosted web fonts - effectively never change",
-      "glob": "/fonts/**",
-      "headers": [
-        { "name": "Cache-Control", "value": "public, max-age=31536000" }
-      ]
+      "route": "/fonts/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000"
+      }
     },
     {
       "comment": "Map pins/assets rarely change",
-      "glob": "/map/assets/**",
-      "headers": [
-        { "name": "Cache-Control", "value": "public, max-age=604800" }
-      ]
+      "route": "/map/assets/*",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      }
     },
     {
       "comment": "Map JS/CSS are not hashed - short TTL so deploy updates propagate within a day",
-      "glob": "/map/{js,css}/**",
-      "headers": [{ "name": "Cache-Control", "value": "public, max-age=86400" }]
+      "route": "/map/js/*",
+      "headers": {
+        "Cache-Control": "public, max-age=86400"
+      }
     },
     {
-      "comment": "Map JSON is fetched at runtime and is the single source of truth - keep short TTL",
-      "glob": "/map/*.json",
-      "headers": [
-        { "name": "Cache-Control", "value": "public, max-age=3600" },
-        { "name": "Content-Type", "value": "application/json; charset=utf-8" }
-      ]
+      "route": "/map/css/*",
+      "headers": {
+        "Cache-Control": "public, max-age=86400"
+      }
+    },
+    {
+      "comment": "Map JSON is fetched at runtime and is the single source of truth - keep short TTL. Content-Type for .json is served natively by SWA",
+      "route": "/map/*",
+      "headers": {
+        "Cache-Control": "public, max-age=3600"
+      }
     },
     {
       "comment": "Videos are large static files - cache for a week",
-      "glob": "/video/**",
-      "headers": [
-        { "name": "Cache-Control", "value": "public, max-age=604800" }
-      ]
+      "route": "/video/*",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      }
     },
     {
       "comment": "PDF documents - cache for a week",
-      "glob": "/{docs,news}/*.pdf",
-      "headers": [
-        { "name": "Cache-Control", "value": "public, max-age=604800" }
-      ]
+      "route": "/docs/*",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      }
+    },
+    {
+      "route": "/news/*",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      }
     },
     {
       "comment": "Favicons and OG image - cache for a week",
-      "glob": "/{favicon,og-default}*",
-      "headers": [
-        { "name": "Cache-Control", "value": "public, max-age=604800" }
-      ]
+      "route": "/favicon*",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      }
+    },
+    {
+      "route": "/og-default*",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      }
     }
   ],
   "navigationFallback": {

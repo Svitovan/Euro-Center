@@ -38,18 +38,11 @@ const {
   );
 
   if (autoOpen) {
-    // Function to open the chat widget
-    function openChat() {
-      if (window.Genesys && window.Genesys("subscribe")) {
-        // Wait for the Messenger widget to be ready
-        window.Genesys("subscribe", "Messenger.ready", function () {
-          // Open the Messenger chat widget
-          window.Genesys("command", "Messenger.open");
-        });
-      }
-    }
-
-    // Automatically open the chat when the page loads
-    window.addEventListener("load", openChat);
+    // Subscribe right away: the bootstrap queue replays commands once the SDK
+    // initializes, so there is no race with the Messenger.ready event.
+    window.Genesys("subscribe", "Messenger.ready", function () {
+      // Open the Messenger chat widget when it is ready
+      window.Genesys("command", "Messenger.open");
+    });
   }
 </script>
