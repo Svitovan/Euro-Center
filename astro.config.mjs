@@ -6,8 +6,12 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://www.euro-center.com",
   integrations: [sitemap()],
+  build: {
+    inlineStylesheets: "always",
+  },
   image: {
     layout: "constrained",
     responsiveStyles: true,
   },
 });
+
