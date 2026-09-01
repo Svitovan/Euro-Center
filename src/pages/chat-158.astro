@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatLanding from "../components/chats/ChatLanding.astro";
+import GenesysChat from "../components/chats/GenesysChat.astro";
+---
+
+<Layout
+  title="Евроинс Чат"
+  description="Чат поддержки Застрахователно дружество ЕВРОИНС через Euro-Center."
+>
+  <main id="main-content">
+    <ChatLanding
+      heading="Застрахователно дружество ЕВРОИНС"
+      subheading="Здравейте!"
+      image="/images/chat/ecbot.png"
+      imageAlt="Euro-Center chat assistant"
+      description="Кликнете върху иконата за чат в долния десен ъгъл, за да започнете разговор."
+    >
+      <p class="chat-158__info">
+        Евроинс чат е на разположение всеки ден от 10:00 до 18:00 часа (местно
+        време София).<br />
+        Ако имате нужда от помощ извън този период, можете да ни пишете на
+        <a href="mailto:help@euro-center.com">help@euro-center.com</a> или да се свържете
+        с нас на телефон +420 221 860 651.<br />
+        Благодарим Ви за разбирането и очакваме да Ви помогнем през работното време
+        на чата!
+      </p>
+    </ChatLanding>
+    <GenesysChat
+      deploymentId="4fda6754-5e19-49fb-9c89-ff74540509e5"
+      environment="euc1"
+    />
+  </main>
+</Layout>
+
+<style>
+  .chat-158__info {
+    font-weight: 300;
+    color: var(--text-body, #4a5568);
+  }
+</style>

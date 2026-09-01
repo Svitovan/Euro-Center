@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatLanding from "../components/chats/ChatLanding.astro";
+---
+
+<Layout
+  title="ACS Chat"
+  description="Chat with ACS support via Euro-Center online chat."
+>
+  <main id="main-content">
+    <ChatLanding
+      heading="ACS"
+      image="/images/chat/ecbot.png"
+      imageAlt="Euro-Center chat assistant"
+      description="You can click on the chat icon on the bottom right to start the conversation."
+    />
+    <script
+      is:inline
+      async
+      src="https://asset.trueengage.com/accounts/44f75570-2954-4e69-9afd-ded4e567fe3a/widget.js"
+    ></script>
+  </main>
+</Layout>

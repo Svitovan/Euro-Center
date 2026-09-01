@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatLanding from "../components/chats/ChatLanding.astro";
+import GenesysChat from "../components/chats/GenesysChat.astro";
+---
+
+<Layout
+  title="Thaivivat Insurance Chat"
+  description="Chat with Thaivivat Insurance support via Euro-Center online chat."
+>
+  <main id="main-content">
+    <ChatLanding
+      heading="Thaivivat Insurance PCL"
+      image="/images/chat/ecbot.png"
+      imageAlt="Euro-Center chat assistant"
+      description="You can click on the chat icon on the bottom right to start the conversation."
+    />
+    <GenesysChat
+      deploymentId="518fb465-a41a-4409-af93-83c8c3a64af1"
+      autoOpen={true}
+    />
+  </main>
+</Layout>

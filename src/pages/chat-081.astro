@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatLanding from "../components/chats/ChatLanding.astro";
+import GenesysChat from "../components/chats/GenesysChat.astro";
+---
+
+<Layout
+  title="ERGO Reiseversicherung Chat"
+  description="Chat with ERGO Reiseversicherung AG support via Euro-Center online chat."
+>
+  <main id="main-content">
+    <ChatLanding
+      heading="ERGO Reiseversicherung AG, Oddzial w Polsce"
+      image="/images/chat/ecbot.png"
+      imageAlt="Euro-Center chat assistant"
+      description="You can click on the chat icon on the bottom right to start the conversation."
+    />
+    <GenesysChat deploymentId="2f3c060a-40cb-4946-88dc-b206c96d1dc6" />
+  </main>
+</Layout>

@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatLanding from "../components/chats/ChatLanding.astro";
+import GenesysChat from "../components/chats/GenesysChat.astro";
+---
+
+<Layout
+  title="Tokio Marine Safety Insurance Chat"
+  description="Chat with Tokio Marine Safety Insurance (Thailand) PCL support via Euro-Center online chat."
+>
+  <main id="main-content">
+    <ChatLanding
+      heading="Tokio Marine Safety Insurance (Thailand) PCL"
+      image="/images/chat/logo154.png"
+      imageAlt="Tokio Marine Safety Insurance logo"
+      imageWidth={350}
+      description="Tap the chat icon at the bottom right to start a conversation."
+      mobileBackground="/images/chat/wave2.svg"
+    />
+    <GenesysChat deploymentId="b4a80ee4-6ce0-49ee-9198-eebce3a5da97" />
+  </main>
+</Layout>

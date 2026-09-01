@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatLanding from "../components/chats/ChatLanding.astro";
+import GenesysChat from "../components/chats/GenesysChat.astro";
+---
+
+<Layout
+  title="ERV Pojistovna Chat"
+  description="Chat with ERV pojistovna a.s. support via Euro-Center online chat."
+>
+  <main id="main-content">
+    <ChatLanding
+      heading="ERV pojistovna a.s."
+      image="/images/chat/ecbot.png"
+      imageAlt="Euro-Center chat assistant"
+      description="You can click on the chat icon on the bottom right to start the conversation."
+    />
+    <GenesysChat deploymentId="815f8af2-705b-4fd5-8e89-0f84dc9183b7" />
+  </main>
+</Layout>

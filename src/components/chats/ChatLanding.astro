@@ -1,0 +1,123 @@
+---
+interface Props {
+  heading: string;
+  subheading?: string;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  description?: string;
+  mobileBackground?: string;
+}
+
+const {
+  heading,
+  subheading,
+  image,
+  imageAlt = "",
+  imageWidth,
+  description,
+  mobileBackground,
+} = Astro.props;
+
+const imageStyle = imageWidth ? `width:${imageWidth}px` : undefined;
+---
+
+<section
+  class:list={["chat-landing", { "chat-landing--wave": mobileBackground }]}
+  style={mobileBackground
+    ? `--chat-wave-bg: url('${mobileBackground}')`
+    : undefined}
+>
+  <div class="chat-landing__inner">
+    <h1 class="chat-landing__heading">{heading}</h1>
+    {subheading && <h2 class="chat-landing__subheading">{subheading}</h2>}
+    {
+      image && (
+        <img
+          class="chat-landing__image"
+          src={image}
+          alt={imageAlt}
+          style={imageStyle}
+          loading="eager"
+        />
+      )
+    }
+    {description && <p class="chat-landing__description">{description}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .chat-landing {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 95vh;
+    margin-top: 40px;
+    padding: 0 20px;
+    text-align: center;
+    font-family: var(--font-family);
+  }
+
+  .chat-landing__inner {
+    max-width: 720px;
+  }
+
+  .chat-landing__heading {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-navy, #1a2b4a);
+    margin: 0 0 24px;
+  }
+
+  .chat-landing__subheading {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--primary-navy, #1a2b4a);
+    margin: 0 0 20px;
+  }
+
+  .chat-landing__image {
+    max-width: 99%;
+    max-height: 330px;
+    height: auto;
+    margin-bottom: 24px;
+  }
+
+  .chat-landing__description {
+    font-weight: 300;
+    color: var(--text-body, #4a5568);
+    margin: 0 0 20px;
+  }
+
+  .chat-landing :global(a) {
+    color: var(--accent-blue, #0066cc);
+  }
+
+  /* Tokio Marine (chat-154) style: wave background with white text on mobile */
+  .chat-landing--wave :global(.chat-landing__inner) {
+    width: 100%;
+  }
+
+  @media screen and (max-width: 480px) {
+    .chat-landing--wave {
+      background-image: var(--chat-wave-bg);
+      background-position: -420px 0;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border-radius: 12px;
+    }
+
+    .chat-landing--wave .chat-landing__heading,
+    .chat-landing--wave .chat-landing__subheading {
+      color: #ffffff;
+      font-size: 1.2rem;
+    }
+
+    .chat-landing--wave .chat-landing__description {
+      color: #ffffff;
+      font-size: 16px;
+    }
+  }
+</style>
