@@ -7,6 +7,9 @@
 @import "./modules/header.css";
 @import "./modules/footer.css";
 
+/* Shared Feature Components */
+@import "./modules/video.css";
+
 /* Page & Feature Modules */
 @import "./modules/home.css";
 @import "./modules/about.css";

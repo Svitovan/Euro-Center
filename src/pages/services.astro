@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
+import VideoPlayer from "../components/VideoPlayer.astro";
 import worldwideImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICE_family.c57c9b5e.jpg";
 import providerImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICES_Call.25c50adc.jpg";
 import bpoImage from "../assets/bpo.jpg";
@@ -132,21 +133,15 @@ import expatriateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_AB
     <!-- Services Video Section -->
     <section class="video-section">
       <div class="container">
-        <div class="video-wrapper">
-          <video
-            controls
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            poster="/video/poster-services.jpg"
-            width="100%"
-          >
-            <source src="/video/Short_2.webm" type="video/webm" />
-            <source src="/video/Short_2.mp4" type="video/mp4" />
-            Your browser does not support video playback.
-          </video>
-        </div>
+        <VideoPlayer
+          class="video-wrapper"
+          poster="/video/poster-services.webp"
+          label="Euro-Center services overview video"
+          sources={[
+            { src: "/video/Short_2.webm", type: "video/webm" },
+            { src: "/video/Short_2.mp4", type: "video/mp4" },
+          ]}
+        />
       </div>
     </section>
 

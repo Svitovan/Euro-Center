@@ -1,0 +1,71 @@
+---
+import playIcon from "../assets/play-button.02529c12.svg";
+
+interface VideoSource {
+  src: string;
+  type: string;
+}
+
+interface Props {
+  sources: VideoSource[];
+  poster: string;
+  label: string;
+  class?: string;
+}
+
+const { sources, poster, label, class: className } = Astro.props;
+---
+
+<div class:list={["video-player", className]}>
+  <video
+    controls
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={poster}
+    aria-label={label}
+  >
+    {sources.map((source) => <source src={source.src} type={source.type} />)}
+    Your browser does not support video playback.
+  </video>
+  <button
+    type="button"
+    class="video-player__play"
+    aria-label={`Play video: ${label}`}
+  >
+    <img
+      src={playIcon.src}
+      alt=""
+      width="90"
+      height="90"
+      loading="lazy"
+      decoding="async"
+    />
+  </button>
+</div>
+
+<script>
+  const players = document.querySelectorAll(".video-player");
+
+  players.forEach((player) => {
+    const video = player.querySelector("video");
+    if (!video) return;
+
+    const syncOverlay = () => {
+      player.classList.toggle("is-playing", !video.paused);
+    };
+
+    player
+      .querySelector(".video-player__play")
+      ?.addEventListener("click", () => {
+        video.play();
+      });
+
+    ["play", "pause", "ended"].forEach((event) => {
+      video.addEventListener(event, syncOverlay);
+    });
+
+    syncOverlay();
+  });
+</script>

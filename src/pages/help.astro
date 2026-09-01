@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import VideoPlayer from "../components/VideoPlayer.astro";
 
 const siteUrl = Astro.site || "https://www.euro-center.com";
 
@@ -9,7 +10,7 @@ const helpVideoSchema = [
     name: "How to Access Medical Care in the United States: A Guide for Expats",
     description:
       "Learn the essential steps for getting medical treatment in the U.S. as an insured expatriate.",
-    thumbnailUrl: new URL("/video/poster-expats.jpg", siteUrl).href,
+    thumbnailUrl: new URL("/video/poster-expats.webp", siteUrl).href,
     contentUrl: new URL("/video/ec-healthcare-expats.mp4", siteUrl).href,
     uploadDate: "2026-01-15T00:00:00Z",
   },
@@ -18,7 +19,7 @@ const helpVideoSchema = [
     name: "Medical Assistance for Travellers in the United States: What You Need to Know",
     description:
       "If you become ill or injured while travelling in the U.S., this guide walks you through how to seek care quickly and safely.",
-    thumbnailUrl: new URL("/video/poster-travellers.jpg", siteUrl).href,
+    thumbnailUrl: new URL("/video/poster-travellers.webp", siteUrl).href,
     contentUrl: new URL("/video/ec-healthcare-for-travellers.mp4", siteUrl)
       .href,
     uploadDate: "2026-01-15T00:00:00Z",
@@ -28,7 +29,7 @@ const helpVideoSchema = [
     name: "Understanding U.S. Medical Bills: How to Respond and What to Expect",
     description:
       "The U.S. healthcare billing system can differ significantly from other regions. This video outlines common reasons why a statement or invoice may be issued and the support Euro-Center provides.",
-    thumbnailUrl: new URL("/video/poster-billing.jpg", siteUrl).href,
+    thumbnailUrl: new URL("/video/poster-billing.webp", siteUrl).href,
     contentUrl: new URL("/video/ec-billing-system.mp4", siteUrl).href,
     uploadDate: "2026-01-15T00:00:00Z",
   },
@@ -60,22 +61,14 @@ const helpVideoSchema = [
               right provider, what information you need before your visit, and
               how Euro-Center supports you throughout your care journey.
             </p>
-            <div class="help-video">
-              <video
-                controls
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="/video/poster-expats.jpg"
-              >
-                <source
-                  src="/video/ec-healthcare-expats.mp4"
-                  type="video/mp4"
-                />
-                Your browser does not support video playback.
-              </video>
-            </div>
+            <VideoPlayer
+              class="help-video"
+              poster="/video/poster-expats.webp"
+              label="How to access medical care in the United States: a guide for expats"
+              sources={[
+                { src: "/video/ec-healthcare-expats.mp4", type: "video/mp4" },
+              ]}
+            />
           </section>
 
           <section class="help-topic" aria-labelledby="travellers-title">
@@ -90,22 +83,17 @@ const helpVideoSchema = [
               how to contact us for support, and what to expect during your
               visit.
             </p>
-            <div class="help-video">
-              <video
-                controls
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="/video/poster-travellers.jpg"
-              >
-                <source
-                  src="/video/ec-healthcare-for-travellers.mp4"
-                  type="video/mp4"
-                />
-                Your browser does not support video playback.
-              </video>
-            </div>
+            <VideoPlayer
+              class="help-video"
+              poster="/video/poster-travellers.webp"
+              label="Medical assistance for travellers in the United States"
+              sources={[
+                {
+                  src: "/video/ec-healthcare-for-travellers.mp4",
+                  type: "video/mp4",
+                },
+              ]}
+            />
           </section>
 
           <section class="help-topic" aria-labelledby="billing-title">
@@ -120,19 +108,14 @@ const helpVideoSchema = [
               receiving one, and the support Euro-Center provides in resolving
               billing questions with healthcare providers or insurers.
             </p>
-            <div class="help-video">
-              <video
-                controls
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="/video/poster-billing.jpg"
-              >
-                <source src="/video/ec-billing-system.mp4" type="video/mp4" />
-                Your browser does not support video playback.
-              </video>
-            </div>
+            <VideoPlayer
+              class="help-video"
+              poster="/video/poster-billing.webp"
+              label="Understanding U.S. medical bills: how to respond and what to expect"
+              sources={[
+                { src: "/video/ec-billing-system.mp4", type: "video/mp4" },
+              ]}
+            />
           </section>
         </article>
       </div>
