@@ -388,7 +388,7 @@ body {
 }
 
 .homepage-map__country-detail__explore span {
-  background: url(../assets/long-arrow.c69f282a.svg) no-repeat center center;
+  background: url(../assets/long-arrow.svg) no-repeat center center;
   background-size: contain;
   display: inline-block;
   width: 45px;

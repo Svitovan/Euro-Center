@@ -13,11 +13,11 @@ Built using vanilla HTML5, CSS3 (Custom Properties), and JavaScript (ES6+) with 
 ```
 map2/
 ├── assets/                                  # Vector graphic assets and pin SVG icons
-│   ├── arrow-bottom.f94146d5.svg
-│   ├── arrow-bottom-green.8efa00d5.svg
-│   ├── lens.f57b3f24.svg
-│   ├── logo.7bc95fb9.svg
-│   ├── long-arrow.c69f282a.svg
+│   ├── arrow-bottom.svg
+│   ├── arrow-bottom-green.svg
+│   ├── lens.svg
+│   ├── logo.svg
+│   ├── long-arrow.svg
 │   ├── dark-blue.svg                         # Shared dark-blue pin for all offices
 │   └── pin-green.svg                         # Green Pin: Active Selected Office
 ├── css/
