@@ -1,104 +1,126 @@
-**Architecture Diagram and Specification: Azure Static Web Apps (Astro Framework)**
+# Architecture Diagram and Specification: Euro-Center Web (Astro on Azure Static Web Apps)
 
-**1\. Executive Summary**
+**Project:** `ec-astro-web` — Euro-Center global assistance services website  
+**Live domain:** https://www.euro-center.com  
+**Stack:** Astro 7 (static output) · Node.js ≥ 22.12 · Azure DevOps Repos & Pipelines · Azure Static Web Apps
 
-This document presents the target architecture for a web application built with the **Astro Framework** and deployed to **Azure Static Web Apps (SWA)**.
+## 1. Executive Summary
 
-The architecture follows the **Jamstack** (JavaScript, API, Markup) methodology, delivering maximum performance, zero server administration overhead, and enterprise-grade security (since no dynamic server or database is exposed on the public perimeter).
+This document presents the architecture of the **Euro-Center public website**, built with the **Astro Framework** in fully static (SSG) mode and deployed to **Azure Static Web Apps (SWA)** — resource `gentle-forest-0542aab03`.
 
-All source code control and automated CI/CD pipelines are fully integrated within the **Azure DevOps** ecosystem (**Azure Repos** & **Azure Pipelines**).
+The architecture follows the **Jamstack** methodology: every page is pre-rendered to HTML/CSS/JS at build time, so no application server, database, or serverless backend is exposed on the public perimeter. Dynamic functionality (customer chat, NPS surveys, staff & holiday forms) is delivered by **third-party SaaS services embedded in the browser** and tightly controlled by Content-Security-Policy headers:
 
-**2\. Architecture Diagram (Mermaid Diagram)**
+- **Genesys Cloud** (`*.mypurecloud.de`, WebSockets `wss://*.mypurecloud.de`) — live chat
+- **TrueEngage** (`*.trueengage.com`, `asset.trueengage.com`) — auxiliary chat widget
+- **Microsoft Forms** (`forms.office.com`) — NPS, holiday, and staff form iframes
+- **Google Tag Manager / GA4** — analytics on NPS survey pages only
 
-**Go to** [**Link**](https://mermaid.live/edit#pako:eNqNletu40QUx19l5NWiXeG2dlI3l5UQrp0batNQZ7eCBlUT-9iZreMxM3a72W4_8B0JxCcuHxBvgcTb8ALwCJxxHOfSjUSkKDP2nN-cy_-cPGg-D0Bra2HM7_0ZFRkZuxMxSQh-ZD6NBE1nxO28IdcTjfz7-09_ERfuIObpHJKMfEI8ngsfiIMUMtG-WZmqj40m5WEQ-I4cHHz2YaJFLCM-n8_x54ikuZxNtA_kFM_a73MB5BJSLieT5EUPDxQblnGxeLkDPy1p_VzeLkif81uknbEkK2irk5AEavkkIGfguEVEf__6yz9__oD7I3wwYinELAHyYunKai9fkj23VxZjwaJIRfmBOMgt0vFlTmOWLVQsHU-5Rj4lIwFZxkDshuOUQGcG_i1JqZQQKJir8iIzwclpzuJAsZJ0TkSekKl6sMtxS46X0Yz5pAcJCFzxRME6CCswxBYZC6mfFYk-CpjMSMjj4KlfnZJXJGQJvYKpnaafG2RM5a3Cdh8QK2jiz7AEo0tSxDDRHjc53VXC8jjGqn6bA175BvMTVN71rgu3I5ZEiiPgjsE98WKe7fi0Yp1TlpDy4nMQEShKHykjwYPcV1zSSe6Y4IkS6wZlnyw6bq9TCv37H0kniAAVPhY0DDGXLlb6DsRiVwuv0eC1BIFOnwp-Lze13h-PR94q3qKeQ69SOq7Rxol5HoQxFbBbSnxdimJon3fwqB0zKhXF7roVpYvhZcTlXDnguMOidWI-pTGxk4VPZaYTzzvTietyj3gzBtuq2ZcL78pedsjP36kOWV5WygolQFADkrzoc5mpguEgAIHZiUE-7RZ0dxUJ9WdAzpmU6GyR3wtsHFbUv79p0lcGyoebi8tBbzC8riSt7nYwZDV-SmOMuD8-xxAdz9PJF_i1sX8yuSvmNdQeDa6VgBIaQVDG1s2TQjNFT6yjIXh2F7S5XvuI9APiXAy7AyVlWbh7D1Oapoc-T0IWHb6VvPDW8UY66QPFhpM6ueR5BvJ_1aTj3JxfDEuJ_vaHKowHfi5wzGAJLqYovjs6ZWrs7BZh08_DohhjiGEOmVCmZzxaKms0uhlsaBSrHDO_6FEySCSLZjgznoIxRyvqKo0V8uyid2MP7bOvxgNHgfE5KpPGC0yPJFdc3MqU-rA__OfPUXcLHLPR6okf44B0ISQB3KlXQEIWx-1nYIZWCLqal7fQfmbUms3ALLcH9yzIZu1a-k73ecwFvjatRmv66gnUZ36wSQ3DsA5GRQ2thm8Ye6lwYpmG8ZQKqPYtX5uhBa2KWm82oe7vpZpTC2ofocp7uuVqHazQqqCNqRnS2l7oMTWPm_5HoOBvxw9TWGc1qNfCWrgXOm2YvrmEboGJrZ9W9dq-kzi6q3f0rt7T--vs75x5reNA1NUoqTK5c2KtcL3UpL7sxipLOwal2PUthVbRv9J0LRIs0NqZyEHX5iDmVG21BwWZaNkM22eitXEZQEjzGCf8JHlEs5QmX3M-X1kKnkczrR3SWOIuT_E_D1xGsafXR1DzIByeJ5nWPrYKhNZ-0N5pbbNWO6xZTePkuNYwDLNl1XVtobUPTMM6bDTN5kmj1TRaVsOoP-ra--Ja47BVa5pm7cQ6Nmsts1E3H_8DovYppA) **to view diagram**
+All source control and CI/CD run inside the **Azure DevOps** ecosystem: Azure Repos project **`EC Website`** (default branch **`master`**) and the pipeline `azure-static-web-apps-gentle-forest-0542aab03.yml`.
 
-The diagram below illustrates traffic flow, the Azure Pipelines CI/CD pipeline, and the relationships between infrastructure components.
+## 2. Architecture Diagram (Mermaid)
 
-flowchart TD  
-subgraph DEV \[" 💻 Development & Source Code "\]  
-A\["Developer"\] -->|"git commit / push"| B\["Azure Repos\\n(Git Repository)"\]  
-B -->|"Husky Hook / Lint"| B  
-end  
-<br/> subgraph CICD \[" ⚙️ CI/CD Pipeline (Azure Pipelines) "\]  
-B -->|"Pipeline Trigger"| C\["Code Quality\\n(ESLint + Prettier)"\]  
-C -->|"Check passed"| D\["Astro Build\\n(npm run build)"\]  
-D -->|"Static Generation"| E\["Build Artifacts\\n(/dist folder)"\]  
-E -->|"AzureStaticWebApp@0 Task"| F{"Branch / PR Check"}  
-F -->|"Pull Request Validation"| G\["Staging / Preview Slot"\]  
-F -->|"Main Branch Merge"| H\["Production Environment"\]  
-end  
-<br/> subgraph EDGE \[" 🌐 Edge & Traffic Delivery "\]  
-U\["User / Browser"\] -->|"HTTPS Request"| DNS\["Azure DNS / Cloudflare"\]  
-DNS -->|"CNAME / Alias"| AFD\["Azure Front Door / CDN\\n(Global Anycast, SSL, DDoS Shield)"\]  
-end  
-<br/> subgraph SWA \[" ☁️ Azure Static Web Apps (Hosting & Serverless) "\]  
-AFD -->|"Cache Miss / Edge Origin"| H  
-H --> SWA_ORIGIN\["Static Web Content Origin\\n(HTML, CSS, JS, Assets)"\]  
-H --> SWA_API\["Managed Azure Functions\\n(Serverless API)"\]
-
-        SWA_ORIGIN --- CONFIG\["staticwebapp.config.json\\n(CSP, Headers, Routes)"\]
+```mermaid
+flowchart TD
+    subgraph DEV["💻 Development & Source Code"]
+        A["Developer workstation"]
+        B["Azure Repos — EC Website<br/>(branch: master)"]
+        A -->|"git commit (Husky + lint-staged:<br/>prettier + eslint --fix)"| B
+        A -->|"git push / PR"| B
     end
 
-<br/> subgraph SEC_MON \[" 🛡️ Security & Observability "\]  
-SWA_ORIGIN -.->|"Telemetry & Logs"| APP_INS\["Azure Application Insights"\]  
-SWA_API -.->|"Function Logs"| LOG_ANALYTICS\["Log Analytics Workspace"\]  
-end  
-<br/> %% Styling  
-classDef devStyle fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;  
-classDef cicdStyle fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100;  
-classDef edgeStyle fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20;  
-classDef swaStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c;  
-classDef secStyle fill:#ffebee,stroke:#d32f2f,stroke-width:2px,color:#b71c1c;  
-<br/> class A,B devStyle;  
-class C,D,E,F,G,H cicdStyle;  
-class U,DNS,AFD edgeStyle;  
-class SWA_ORIGIN,SWA_API,CONFIG swaStyle;  
-class APP_INS,LOG_ANALYTICS secStyle;  
-<br/>
+    subgraph CICD["⚙️ CI/CD — Azure Pipelines"]
+        C["Quality gates<br/>npm run lint · npm run check"]
+        D["Astro build<br/>npm run build"]
+        E["Build output dist/<br/>+ sitemap-index.xml"]
+        F{"Build reason"}
+        G["SWA staging / preview URL"]
+        H["Production SWA<br/>gentle-forest-0542aab03"]
+        B -->|"trigger / pr: master"| C
+        C --> D --> E -->|"AzureStaticWebApp@0"| F
+        F -->|"PullRequest"| G
+        F -->|"IndividualCI / Manual"| H
+    end
 
-**3\. Detailed Architecture Layer Description**
+    subgraph EDGE["🌐 Edge & Traffic Delivery"]
+        U["User / Browser"]
+        DNS["Azure DNS / Cloudflare<br/>www.euro-center.com"]
+        U -->|"HTTPS"| DNS
+        DNS -->|"CNAME → gentle-forest-0542aab03<br/>.azurestaticapps.net"| H
+    end
 
-**3.1. Development & Automation Tier (Azure DevOps CI/CD)**
+    subgraph SWA["☁️ Azure Static Web App"]
+        O["Static content origin<br/>HTML · CSS · JS · /map · /video · /docs · /fonts · /news (PDFs)"]
+        CONFIG["public/staticwebapp.config.json<br/>CSP · cache rules · 404 fallback"]
+        H --> O
+        O --- CONFIG
+    end
 
-- **Development and Code Hygiene**:
-- Local **Husky hooks** intercept commits to run **lint-staged** (Prettier code formatting and ESLint syntax checking).
-- Version control is managed within an enterprise **Azure Repos** Git repository.
-- **Build in Azure Pipelines (azure-pipelines.yml)**:
-- Automated pipelines trigger on commits and Pull Requests.
-- Tasks execute TypeScript validation, code formatting checks, and Astro static compilation (npm run build).
-- Deployment is handled natively via the AzureStaticWebApp@0 pipeline task using a Deployment Token generated from Azure SWA.
-- **Isolated Preview Environments**:
-- Opening a Pull Request in Azure Repos automatically generates a temporary preview URL (Staging Slot) to validate changes before merging into main.
+    subgraph THIRD["🔌 Third-party services (browser-side, CSP-governed)"]
+        GEN["Genesys Cloud<br/>apps/api.mypurecloud.de"]
+        TE["TrueEngage widget<br/>asset.trueengage.com"]
+        MSF["Microsoft Forms<br/>forms.office.com"]
+        GA["GTM / GA4<br/>googletagmanager.com"]
+    end
 
-**3.2. Delivery & Edge Tier**
+    O -.->|"chat pages /chat-*"| GEN
+    O -.->|"chat pages /chat-*"| TE
+    O -.->|"form iframes: /nps-*, /holidays,<br/>/staff-form"| MSF
+    O -.->|"nps pages only"| GA
 
-- **DNS & Routing**: Custom domain binding using Azure DNS or Cloudflare.
-- **SSL/TLS Certificates**: Automatic, free management and rotation of enterprise SSL certificates.
-- **CDN & Azure Front Door**:
-- Global Anycast Content Delivery Network caching static assets at Edge Nodes worldwide for ultra-low latency.
-- DDoS protection and perimeter security.
+    classDef devStyle fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
+    classDef cicdStyle fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100;
+    classDef edgeStyle fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20;
+    classDef swaStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c;
+    classDef thirdStyle fill:#fffde7,stroke:#f9a825,stroke-width:2px,color:#f57f17;
+    class A,B devStyle;
+    class C,D,E,F,G,H cicdStyle;
+    class U,DNS edgeStyle;
+    class O,CONFIG swaStyle;
+    class GEN,TE,MSF,GA thirdStyle;
+```
 
-**3.3. Hosting & Logic Tier (Azure Static Web Apps)**
+## 3. Detailed Architecture Layer Description
 
-- **Static Content Origin**: Stores Astro static assets (dist/). Files are served instantly without server CPU/RAM consumption.
-- **Integrated Managed API (Azure Functions)**:
-- Serverless functions (Node.js / C# / Python) for dynamic workflows (form submission, CRM/database integrations).
-- Automatic, seamless request routing to /api/\*.
-- **Configuration File (staticwebapp.config.json)**:
-- Custom routing rules and redirects (e.g., HTTP ➔ HTTPS).
-- Security header definitions: **Content Security Policy (CSP)**, **X-Frame-Options**, and **Strict-Transport-Security (HSTS)**.
+### 3.1. Development & Automation Tier (Azure DevOps CI/CD)
 
-**3.4. Observability & Security Tier**
+- **Code hygiene (local)**:
+  - **Husky `pre-commit`** hook runs **lint-staged**: `prettier --write` on staged `*.{js,ts,astro,json,css,md}` and `eslint --fix` on staged `*.{js,mjs,cjs,ts,astro}`.
+  - Node version is pinned via `.nvmrc` (`22`) and `engines.node >= 22.12.0` in `package.json`.
+- **Version control**: enterprise **Azure Repos** Git repository `EC Website`, default and only long-lived branch: **`master`**.
+- **Build & deploy pipeline** (`azure-static-web-apps-gentle-forest-0542aab03.yml`):
+  - `trigger` and `pr` both target `master`.
+  - The `AzureStaticWebApp@0` task builds and deploys with `app_location: "/"`, `api_location: ""` (no serverless API), `output_location: "dist"`.
+  - Authentication uses the SWA deployment token stored as secret variable `AZURE_STATIC_WEB_APPS_API_TOKEN_GENTLE_FOREST_0542AAB03` in the **variable group** `Azure-Static-Web-Apps-gentle-forest-0542aab03-variable-group`.
+- **Local quality commands**: `npm run lint` (ESLint incl. `eslint-plugin-astro`), `npm run check` (Astro/TypeScript diagnostics), `npm run build`, `npm run preview`.
+- **Preview environments**: SWA staging URLs are generated automatically for builds; the target model (PR validation + staging verification before production) is described in the _Code-to-Production Deployment Workflow_ document.
 
-- **Reduced Attack Surface**: Unlike traditional CMS solutions (e.g., WordPress), there is no publicly exposed database or application server, eliminating SQL injection and script exploitation vectors.
-- **Azure Application Insights**: Collects performance metrics, tracks client-side JavaScript errors, and provides 24/7 availability monitoring.
+### 3.2. Delivery & Edge Tier
 
-**4\. Disaster Recovery & Rollback Scenarios**
+- **DNS & routing**: custom domain `www.euro-center.com` bound to the SWA default hostname `gentle-forest-0542aab03.azurestaticapps.net` (see the _Define DNS & routing strategy_ document).
+- **SSL/TLS**: free, auto-renewed Azure-managed certificate for the custom domain; HSTS enforced via `staticwebapp.config.json`.
+- **CDN**: SWA includes a built-in global anycast CDN. Static build output under `/_astro/*` is content-hashed and cached for one year (`immutable`); map, video, PDF and font assets carry per-route cache TTLs (see §3.3). A separate Azure Front Door / Cloudflare layer is optional, not currently required.
 
-1. **Instant Rollback (< 1 min)**:
+### 3.3. Hosting & Content Tier (Azure Static Web Apps)
 
-- If an issue is identified in production, the Azure Pipeline can redeploy a previous verified build artifact (dist/) directly without re-running the build steps.
+- **Static content origin** — everything is pre-rendered by `npm run build` into `dist/`:
+  - Pages: `/` (hero slider, services, case studies, interactive map), `/about/`, `/services/`, `/news/`, `/career/`, `/brochures/`, `/help/`, `/privacy/`, plus utility pages `/holidays/`, `/staff-form/`, six chat landing pages (`/chat-023`, `/chat-030`, `/chat-060`, `/chat-081`, `/chat-154`, `/chat-158`), NPS surveys (`/nps-060`, `/nps-100`) and a custom `404`.
+  - `public/` assets: `map/` (interactive office map — JSON data files are the single source of truth, loaded via `fetch()` at runtime), `video/`, `docs/` and `news/` (PDF library), `fonts/`, `images/`.
+  - **Sitemap**: `@astrojs/sitemap` generates `sitemap-index.xml` for `https://www.euro-center.com`, excluding internal pages (`/chat-*`, `/nps-*`, `/staff-form`, `/holidays`).
+- **No serverless API**: `api_location` is empty; there are no Azure Functions. All interactive flows are third-party browser widgets (§1) or static forms.
+- **Configuration file** (`public/staticwebapp.config.json`, copied to the site root at build):
+  - Global security headers (CSP, HSTS, `X-Frame-Options: SAMEORIGIN`, `nosniff`, referrer & permissions policies).
+  - **Route-scoped CSPs**: relaxed policies for `/nps-*` (Microsoft Forms + GTM/GA) and `/chat-*` (Genesys Cloud + TrueEngage).
+  - **Per-route cache rules**: `/_astro/*` → 1 year immutable; `/fonts/*` → 1 year; `/map/assets/*` → 7 days; `/map/js|css/*` → 1 day; `/map/*` (runtime-fetched JSON) → 1 hour; `/video/*`, `/docs/*`, `/news/*` → 7 days; `/favicon*`, `/og-default*` → 7 days.
+  - `navigationFallback` rewrites unknown routes to `/404.html`, excluding asset folders and static file extensions.
 
-1. **Multi-Region Failover**:
+### 3.4. Observability & Security Tier
 
-- In the event of an Azure datacenter outage, Azure Front Door automatically reroutes traffic to a secondary SWA instance in another region.
+- **Reduced attack surface**: no publicly exposed database or application server; static files are read-only at the edge. The full threat model and header specification are in the _Security Model Architecture_ document.
+- **Client-side monitoring (target state)**: Azure Application Insights is not currently integrated. Recommended next step is browser SDK telemetry for JS error tracking and availability checks of `/`, `/about/`, `/services/` and the runtime-fetched `/map/*.json` endpoints.
+
+## 4. Disaster Recovery & Rollback Summary
+
+Full procedures are in the _Deployment Rollback & Disaster Recovery Protocol_ document. In short:
+
+1. **Instant rollback (< 1 min)**: redeploy the last known-good `dist/` artifact (`swa deploy`) or trigger `git revert` on `master`, which re-runs the pipeline.
+2. **Edge resilience**: SWA's global CDN keeps pre-rendered assets serving through localized compute failures; a second SWA origin in a paired region behind Azure Front Door is the documented multi-region failover path.

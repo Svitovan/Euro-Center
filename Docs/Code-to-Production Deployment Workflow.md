@@ -1,215 +1,237 @@
-**ASTRO ON AZURE**
+# Euro-Center Web (Astro on Azure)
 
-Code-to-Production  
-Deployment Workflow
+## Code-to-Production Deployment Workflow
 
 Git branching, CI/CD triggers, staging, approvals, and production deployment in Azure DevOps
 
-_Implementation guide for a three-page Astro website hosted on Azure Static Web Apps_
+_Implementation guide for the Euro-Center website (`ec-astro-web`) hosted on Azure Static Web Apps_
 
-Prepared for project planning and implementation  
-July 2026
+**Current state (as implemented):** Azure Repos project **`EC Website`**, branch **`master`**, pipeline `azure-static-web-apps-gentle-forest-0542aab03.yml` deploying to the production SWA resource `gentle-forest-0542aab03` (https://www.euro-center.com).
 
 # Document Purpose
 
-This guide maps how source code moves from a developer's workstation through pull-request validation, staging, approval, and production. It provides a practical Azure DevOps design for a small Astro website while preserving production-grade controls and traceability.
+This guide maps how source code moves from a developer's workstation through pull-request validation, staging, approval, and production. It provides a practical Azure DevOps design for the Euro-Center Astro website while preserving production-grade controls and traceability.
 
-**Recommended operating model:** Use short-lived feature branches, protect main with pull requests and build validation, build the Astro site once, deploy the same immutable artifact to staging, and promote it to production only after verification and approval.
+**Recommended operating model:** Use short-lived feature branches, protect `master` with pull requests and build validation, build the Astro site once, deploy the same immutable artifact to staging, and promote it to production only after verification and approval.
 
 ## Contents
 
-- 1\. Target Architecture
-- 2\. Azure Resources and Environment Topology
-- 3\. Git Branching Strategy
-- 4\. Developer Workflow
-- 5\. Branch Policies for main
-- 6\. Pipeline Triggers
-- 7\. Azure DevOps Environments
-- 8\. Approvals and Checks
-- 9\. Secrets and Deployment Tokens
-- 10\. Repository Structure
-- 11\. Reference Azure Pipelines YAML
-- 12\. Validation and Testing
-- 13\. Environment-Specific Configuration
-- 14\. Release, Rollback, and Operations
-- 15\. Implementation Checklist
+- 1. Target Architecture
+- 2. Azure Resources and Environment Topology
+- 3. Git Branching Strategy
+- 4. Developer Workflow
+- 5. Branch Policies for master
+- 6. Pipeline Triggers
+- 7. Azure DevOps Environments
+- 8. Approvals and Checks
+- 9. Secrets and Deployment Tokens
+- 10. Repository Structure
+- 11. Reference Azure Pipelines YAML
+- 12. Validation and Testing
+- 13. Environment-Specific Configuration
+- 14. Release, Rollback, and Operations
+- 15. Implementation Checklist
 - Appendix A. Source References
 
-# 1\. Target Architecture
+# 1. Target Architecture
 
-For a small Astro website, the recommended model is a lightweight trunk-based workflow. The main branch is the single long-lived integration branch and should remain deployable at all times. New work is performed in short-lived feature, fix, or hotfix branches and merged through pull requests.
+For this site, the recommended model is a lightweight trunk-based workflow. The `master` branch is the single long-lived integration branch and should remain deployable at all times. New work is performed in short-lived feature, fix, or hotfix branches and merged through pull requests.
 
-Developer workstation  
-| git push feature/\*  
-v  
-Azure Repos  
-| Pull Request -> main  
-v  
-PR validation  
-\- npm ci  
-\- lint / Astro check / tests  
-\- npm run build  
-| approved PR + successful validation  
-v  
-Merge into main  
-|  
-v  
-CI/CD pipeline  
-\- Build Astro once  
-\- Publish dist/ as an immutable artifact  
-\- Deploy artifact to Staging  
-\- Run smoke tests  
-\- Wait for Production approval  
-\- Deploy the same artifact to Production  
-\- Run production smoke tests
+```
+Developer workstation
+|  git push feature/*
+v
+Azure Repos (euro-center / EC Website)
+|  Pull Request -> master
+v
+PR validation
+- npm ci
+- npm run lint (ESLint, eslint-plugin-astro)
+- npm run check (astro check / TypeScript)
+- npm run build
+| approved PR + successful validation
+v
+Merge into master
+|
+v
+CI/CD pipeline
+- Build Astro once
+- Publish dist/ as an immutable artifact
+- Deploy artifact to Staging
+- Run smoke tests
+- Wait for Production approval
+- Deploy the same artifact to Production
+- Run production smoke tests
+```
 
-**Core release principle:** Build once, deploy many. Staging and production should receive the same compiled dist/ artifact. This ensures that the item approved for production is exactly the item tested in staging.
+**Core release principle:** Build once, deploy many. Staging and production should receive the same compiled `dist/` artifact. This ensures that the item approved for production is exactly the item tested in staging.
 
-# 2\. Azure Resources and Environment Topology
+> **Gap vs. current state:** the existing pipeline (`azure-static-web-apps-gentle-forest-0542aab03.yml`) delegates build _and_ deploy to the `AzureStaticWebApp@0` task on every `master` push and PR, with no separate staging verification or approval gate. Sections 7–8 and the reference YAML in section 11 describe the target state that closes this gap.
 
-Create two separate Azure Static Web Apps resources. This gives staging and production independent URLs, deployment tokens, settings, permissions, and deployment histories.
+# 2. Azure Resources and Environment Topology
 
-| **Layer**                | **Staging**                              | **Production**                           |
-| ------------------------ | ---------------------------------------- | ---------------------------------------- |
-| Azure Static Web App     | swa-mywebsite-staging                    | swa-mywebsite-production                 |
-| Azure DevOps environment | website-staging                          | website-production                       |
-| Deployment behavior      | Automatic after merge to main            | After staging checks and manual approval |
-| Domain                   | Azure-generated URL or staging subdomain | Public custom domain                     |
-| Secret                   | SWA_STAGING_TOKEN                        | SWA_PRODUCTION_TOKEN                     |
-| Primary purpose          | Verification and acceptance              | Public customer-facing website           |
+The target model uses two separate Azure Static Web Apps resources, giving staging and production independent URLs, deployment tokens, settings, permissions, and deployment histories.
 
-Example Azure organization:
+| **Layer**                | **Staging**                                | **Production (current)**                                  |
+| ------------------------ | ------------------------------------------ | --------------------------------------------------------- |
+| Azure Static Web App     | `swa-eurocenter-staging`                   | `gentle-forest-0542aab03`                                 |
+| Azure DevOps environment | `website-staging`                          | `website-production`                                      |
+| Deployment behavior      | Automatic after merge to `master`          | After staging checks and manual approval                  |
+| Domain                   | Azure-generated URL or a staging subdomain | `www.euro-center.com`                                     |
+| Secret                   | `SWA_STAGING_TOKEN`                        | `AZURE_STATIC_WEB_APPS_API_TOKEN_GENTLE_FOREST_0542AAB03` |
+| Primary purpose          | Verification and acceptance                | Public customer-facing website                            |
 
-Azure subscription  
-├── Resource Group: rg-website-staging  
-│ └── Static Web App: swa-mywebsite-staging  
-└── Resource Group: rg-website-production  
-└── Static Web App: swa-mywebsite-production
+Example Azure topology:
+
+```
+Azure subscription
+├── Resource Group: rg-eurocenter-staging
+│   └── Static Web App: swa-eurocenter-staging
+└── Resource Group: rg-eurocenter-prod
+    └── Static Web App: gentle-forest-0542aab03 (www.euro-center.com)
+```
 
 Separate resource groups are optional, but they make it easier to apply distinct permissions, budgets, tags, resource locks, and lifecycle policies.
 
-# 3\. Git Branching Strategy
+# 3. Git Branching Strategy
 
-Keep the branch model intentionally small:
+Keep the branch model intentionally small (matching the existing repo conventions on `master`):
 
-main  
-feature/\*  
-fix/\*  
-hotfix/\*
+```
+master
+feature/*
+fix/*
+hotfix/*
+```
 
-| **Branch** | **Purpose**                                    | **Typical lifetime** |
-| ---------- | ---------------------------------------------- | -------------------- |
-| main       | Protected, production-ready integration branch | Permanent            |
-| feature/\* | New content or functionality                   | Hours to a few days  |
-| fix/\*     | Normal defect correction                       | Hours to a few days  |
-| hotfix/\*  | Urgent correction based on main                | As short as possible |
+| **Branch**  | **Purpose**                                    | **Typical lifetime** |
+| ----------- | ---------------------------------------------- | -------------------- |
+| `master`    | Protected, production-ready integration branch | Permanent            |
+| `feature/*` | New content or functionality                   | Hours to a few days  |
+| `fix/*`     | Normal defect correction                       | Hours to a few days  |
+| `hotfix/*`  | Urgent correction based on `master`            | As short as possible |
 
 ## Why a develop Branch Is Usually Unnecessary
 
-A separate develop branch adds another merge boundary and is normally unnecessary for a three-page website. Staging already provides a controlled release buffer between main and production.
+A separate `develop` branch adds another merge boundary and is normally unnecessary for this site. Staging already provides a controlled release buffer between `master` and production.
 
-**Use develop only when necessary:** Consider a develop branch only if the team supports multiple future releases concurrently, has a long QA cycle, uses formal release freezes, or maintains several supported production versions.
+**Use develop only when necessary:** Consider a `develop` branch only if the team supports multiple future releases concurrently, has a long QA cycle, uses formal release freezes, or maintains several supported production versions.
 
-# 4\. Developer Workflow
+# 4. Developer Workflow
 
-1. Update the local main branch.
+1. Update the local `master` branch.
 2. Create a short-lived working branch.
 3. Install dependencies and run the local Astro development server.
-4. Run a production build locally.
-5. Commit with a clear message and push the branch.
-6. Open a pull request into main.
+4. Run local quality checks (`npm run lint`, `npm run check`, `npm run build`, `npm run preview`).
+5. Commit with a clear message (Husky executes `lint-staged`: Prettier + ESLint fix) and push.
+6. Open a pull request into `master`.
 7. Address automated checks and reviewer comments.
 8. Complete the PR only after all policies pass.
 
-git checkout main  
-git pull origin main  
-git checkout -b feature/update-home-page  
-<br/>npm ci  
-npm run dev  
-<br/>\# Before pushing  
-npm run build  
-npm run preview  
-<br/>git add .  
-git commit -m "feat: update home page content"  
-git push -u origin feature/update-home-page
+```sh
+git checkout master
+git pull origin master
+git checkout -b feature/update-services
+
+npm ci
+npm run dev
+
+# Pre-push validation
+npm run lint
+npm run check
+npm run build
+npm run preview
+
+git add .
+git commit -m "feat: update services description"
+git push -u origin feature/update-services
+```
 
 ## Pull Request Description
 
 - A short summary of the change
 - A linked Azure Boards work item, where applicable
 - Screenshots for visual changes
-- Testing instructions
-- Known risks or configuration changes
+- Testing instructions (including verification of any map, chat, or form changes)
+- Known risks or CSP/header modifications in `public/staticwebapp.config.json`
 
-# 5\. Branch Policies for main
+# 5. Branch Policies for master
 
-Configure policies under Repos > Branches > main > Branch policies. The goal is to prevent direct, unvalidated changes to the release branch.
+Configure policies under **Repos > Branches > master > Branch policies**. The goal is to prevent direct, unvalidated changes to the release branch.
 
-| **Policy**                 | **Recommended setting**                     | **Reason**                                       |
-| -------------------------- | ------------------------------------------- | ------------------------------------------------ |
-| Pull requests              | Required                                    | Prevents normal direct pushes to main            |
-| Minimum reviewers          | 1 for a small team; 1-2 for a larger team   | Introduces human review                          |
-| Self-approval              | Disabled where practical                    | Preserves separation of duties                   |
-| Reset votes on new changes | Enabled                                     | Requires reviewers to assess the latest revision |
-| Linked work items          | Required or optional for a personal project | Improves traceability                            |
-| Comment resolution         | Required                                    | Ensures feedback is addressed                    |
-| Build validation           | Required and automatic                      | Blocks broken code from main                     |
-| Merge type                 | Squash merge only                           | Keeps main history concise                       |
-| Force push                 | Denied                                      | Protects auditability and history                |
-| Bypass policies            | Denied for normal contributors              | Avoids uncontrolled releases                     |
+| **Policy**                 | **Recommended setting**                   | **Reason**                                       |
+| -------------------------- | ----------------------------------------- | ------------------------------------------------ |
+| Pull requests              | Required                                  | Prevents normal direct pushes to `master`        |
+| Minimum reviewers          | 1 for a small team; 1-2 for a larger team | Introduces human review                          |
+| Self-approval              | Disabled where practical                  | Preserves separation of duties                   |
+| Reset votes on new changes | Enabled                                   | Requires reviewers to assess the latest revision |
+| Linked work items          | Required or optional                      | Improves traceability                            |
+| Comment resolution         | Required                                  | Ensures feedback is addressed                    |
+| Build validation           | Required and automatic                    | Blocks broken code from `master`                 |
+| Merge type                 | Squash merge only                         | Keeps `master` history concise and linear        |
+| Force push                 | Denied                                    | Protects auditability and history                |
+| Bypass policies            | Denied for normal contributors            | Avoids uncontrolled releases                     |
 
-# 6\. Pipeline Triggers
+# 6. Pipeline Triggers
 
 ## Pull-Request Validation
 
-A PR validation run should start when a pull request targets main and whenever new commits are pushed to the open PR. The validation pipeline installs exact dependencies, performs quality checks, and produces a test build. It must not deploy to production.
+A PR validation run should start when a pull request targets `master` and whenever new commits are pushed to the open PR. The validation pipeline installs exact dependencies (`npm ci`), runs ESLint and `astro check`, and produces a test build. It must not deploy to production.
 
 ## Continuous Integration and Delivery
 
-After the PR is merged, the resulting push to main starts the release pipeline. The pipeline builds the site, publishes the artifact, deploys staging, verifies staging, pauses for approval, and then deploys production.
+After the PR is merged, the resulting push to `master` starts the release pipeline. The pipeline builds the site, publishes the artifact, deploys staging, verifies staging, pauses for approval, and then deploys production.
 
-trigger:  
-branches:  
-include:  
-\- main  
-paths:  
-exclude:  
-\- README.md  
-\- docs/\*  
-<br/>pr:  
-branches:  
-include:  
-\- main
+```yaml
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    exclude:
+      - README.md
+      - Docs/*
+      - add/*
 
-**Azure Repos note:** Use a required Build Validation branch policy for PR enforcement. Do not rely only on the YAML pr declaration for governance.
+pr:
+  branches:
+    include:
+      - master
+```
 
-# 7\. Azure DevOps Environments
+**Azure Repos note:** Use a required **Build Validation** branch policy for PR enforcement. Do not rely only on the YAML `pr` declaration for governance.
 
-Create two logical environments under Pipelines > Environments:
+# 7. Azure DevOps Environments
 
-website-staging  
+Create two logical environments under **Pipelines > Environments**:
+
+```
+website-staging
 website-production
+```
 
 An Azure DevOps environment is a governance and traceability object. It records deployments, commits, work items, and pipeline runs, and it can restrict which pipelines and users may deploy. It is distinct from the physical Azure Static Web Apps resource.
 
-Azure DevOps environment: website-staging  
-| deployment job  
-v  
-Azure resource: swa-mywebsite-staging
+```
+Azure DevOps environment: website-staging
+|  deployment job
+v
+Azure resource: swa-eurocenter-staging
+```
 
-# 8\. Approvals and Checks
+# 8. Approvals and Checks
 
 ## Staging
 
-- Deploy automatically after a successful main build.
+- Deploy automatically after a successful `master` build.
 - Allow deployment only from the designated pipeline.
-- Apply branch control so releases originate from main.
+- Apply branch control so releases originate from `master`.
 - Use an exclusive lock if overlapping deployments are possible.
-- Run automated smoke tests after deployment.
+- Run automated smoke tests after deployment (see section 12).
 
 ## Production
 
-- Branch control: only main is permitted.
+- Branch control: only `master` is permitted.
 - Manual approval by the site owner, technical lead, or release manager.
 - Exclusive lock: only one production deployment at a time.
 - Optional business-hours restriction.
@@ -217,252 +239,279 @@ Azure resource: swa-mywebsite-staging
 
 **Governance advantage:** Approvals and checks are configured on the environment or other protected Azure DevOps resources, not in the YAML file. A code change to the pipeline therefore cannot silently remove the production approval gate.
 
-# 9\. Secrets and Deployment Tokens
+# 9. Secrets and Deployment Tokens
 
 Each Static Web Apps resource has its own deployment token. Store the tokens as protected secrets:
 
-SWA_STAGING_TOKEN  
-SWA_PRODUCTION_TOKEN
+```
+SWA_STAGING_TOKEN
+AZURE_STATIC_WEB_APPS_API_TOKEN_GENTLE_FOREST_0542AAB03   (production)
+```
 
-For a small project, create a Library Variable Group and mark both values as secret. Restrict the variable group to the required pipeline instead of enabling open access. For stronger production controls, store secrets in Azure Key Vault and link them through an Azure DevOps variable group.
+The production token is already stored as a secret in the Azure DevOps **variable group** `Azure-Static-Web-Apps-gentle-forest-0542aab03-variable-group`, referenced by the existing pipeline. Restrict the variable group to the required pipeline instead of enabling open access. For stronger production controls, store secrets in Azure Key Vault and link them through an Azure DevOps variable group.
 
 ## Never Store Tokens In
 
 - Git history
-- azure-pipelines.yml
-- A committed .env file
+- `azure-static-web-apps-*.yml`
+- A committed `.env` file
 - README or internal documentation
 - Unprotected plain pipeline variables
 
-# 10\. Repository Structure
+# 10. Repository Structure
 
-/  
-├── src/  
-│ ├── components/  
-│ ├── layouts/  
-│ └── pages/  
-├── public/  
-├── tests/  
-├── astro.config.mjs  
-├── package.json  
-├── package-lock.json  
-├── staticwebapp.config.json  
-├── azure-pipelines.yml  
-└── README.md
+The actual repository layout this workflow operates on:
 
-A three-page Astro site commonly maps pages as follows:
+```
+/
+├── src/
+│   ├── assets/            # Images/SVGs processed by Astro
+│   ├── components/        # Header, Footer, HeroSlider, InteractiveMap, ...
+│   ├── content/news/      # News content collection (Markdown)
+│   ├── data/              # vacancies.json
+│   ├── layouts/           # Layout.astro (SEO & OpenGraph)
+│   ├── pages/             # index, about, services, news, career, brochures,
+│   │                      # help, privacy, holidays, staff-form, chat-*, nps-*, 404
+│   ├── scripts/           # mobile-nav.js, home-interactive.js
+│   └── styles/            # styles.css + modules/
+├── public/
+│   ├── map/               # Interactive office map (JSON = single source of truth)
+│   ├── video/  docs/  news/  fonts/  images/
+│   ├── robots.txt
+│   └── staticwebapp.config.json
+├── add/                   # Working notes / form snippets (excluded from pipelines)
+├── Docs/                  # Project documentation (excluded from pipeline triggers)
+├── astro.config.mjs       # site: https://www.euro-center.com + sitemap integration
+├── eslint.config.mjs
+├── azure-static-web-apps-gentle-forest-0542aab03.yml
+├── package.json           # scripts: dev, build, preview, lint, format, check
+└── package-lock.json
+```
 
-src/pages/index.astro  
-src/pages/about.astro  
-src/pages/contact.astro
+The normal build output is `dist/`. Azure Static Web Apps should deploy the contents of this folder. `public/staticwebapp.config.json` is copied into `dist/` automatically at build time.
 
-The normal build output is dist/. Azure Static Web Apps should deploy the contents of this folder.
+# 11. Reference Azure Pipelines YAML
 
-# 11\. Reference Azure Pipelines YAML
+The following reference pipeline (target state) validates pull requests and, for `master`, publishes one artifact, deploys staging, runs smoke tests, waits on the production environment approval, deploys the same artifact, and verifies production. It supersedes the current single `build_and_deploy_job` in `azure-static-web-apps-gentle-forest-0542aab03.yml` once the staging SWA exists.
 
-The following reference pipeline validates pull requests and, for main, publishes one artifact, deploys staging, runs smoke tests, waits on the production environment approval, deploys the same artifact, and verifies production.
+```yaml
+trigger:
+  branches:
+    include:
+      - master
+  paths:
+    exclude:
+      - README.md
+      - Docs/*
+      - add/*
 
-trigger:  
-branches:  
-include:  
-\- main  
-paths:  
-exclude:  
-\- README.md  
-\- docs/\*  
-<br/>pr:  
-branches:  
-include:  
-\- main  
-<br/>pool:  
-vmImage: ubuntu-latest  
-<br/>variables:  
-nodeVersion: '22.x'  
-artifactName: 'astro-site'  
-stagingUrl: '<https://your-staging-site.azurestaticapps.net>'  
-productionUrl: '<https://www.example.com>'  
-<br/>stages:  
-\- stage: Validate  
-displayName: Validate and build Astro  
-jobs:  
-\- job: Build  
-steps:  
-\- checkout: self  
-clean: true  
-\- task: NodeTool@0  
-inputs:  
-versionSpec: \$(nodeVersion)  
-\- script: npm ci  
-displayName: Install dependencies  
-\- script: npm run lint  
-displayName: Run lint  
-\- script: npm test  
-displayName: Run tests  
-\- script: npm run build  
-displayName: Build Astro site
+pr:
+  branches:
+    include:
+      - master
 
-\- script: |  
-test -d dist  
-test -f dist/index.html  
-displayName: Validate build output  
-\- task: PublishPipelineArtifact@1  
-condition: and(succeeded(), ne(variables\['Build.Reason'\], 'PullRequest'))  
-inputs:  
-targetPath: \$(System.DefaultWorkingDirectory)/dist  
-artifact: \$(artifactName)  
-publishLocation: pipeline  
-<br/>\- stage: Deploy_Staging  
-dependsOn: Validate  
-condition: |  
-and(  
-succeeded(),  
-ne(variables\['Build.Reason'\], 'PullRequest'),  
-eq(variables\['Build.SourceBranch'\], 'refs/heads/main')  
-)  
-jobs:  
-\- deployment: DeployStaging  
-environment: website-staging  
-strategy:  
-runOnce:  
-deploy:  
-steps:  
-\- checkout: none  
-\- task: DownloadPipelineArtifact@2  
-inputs:  
-artifact: \$(artifactName)  
-path: \$(Pipeline.Workspace)/\$(artifactName)  
-\- task: AzureStaticWebApp@0  
-inputs:  
-app_location: \$(Pipeline.Workspace)/\$(artifactName)  
-output_location: ''  
-skip_app_build: true  
-skip_api_build: true  
-azure_static_web_apps_api_token: \$(SWA_STAGING_TOKEN)  
-<br/>\- stage: Verify_Staging  
-dependsOn: Deploy_Staging  
-condition: succeeded()
+pool:
+  vmImage: ubuntu-latest
 
-jobs:  
-\- job: SmokeTest  
-steps:  
-\- script: |  
-curl --fail --silent --show-error --retry 5 --retry-delay 10 "\$(stagingUrl)/"  
-curl --fail --silent --show-error --retry 5 --retry-delay 10 "\$(stagingUrl)/about/"  
-curl --fail --silent --show-error --retry 5 --retry-delay 10 "\$(stagingUrl)/contact/"  
-displayName: Check staging pages  
-<br/>\- stage: Deploy_Production  
-dependsOn: Verify_Staging  
-condition: and(succeeded(), eq(variables\['Build.SourceBranch'\], 'refs/heads/main'))  
-jobs:  
-\- deployment: DeployProduction  
-environment: website-production  
-strategy:  
-runOnce:  
-deploy:  
-steps:  
-\- checkout: none  
-\- task: DownloadPipelineArtifact@2  
-inputs:  
-artifact: \$(artifactName)  
-path: \$(Pipeline.Workspace)/\$(artifactName)  
-\- task: AzureStaticWebApp@0  
-inputs:  
-app_location: \$(Pipeline.Workspace)/\$(artifactName)  
-output_location: ''  
-skip_app_build: true  
-skip_api_build: true  
-azure_static_web_apps_api_token: \$(SWA_PRODUCTION_TOKEN)  
-<br/>\- stage: Verify_Production  
-dependsOn: Deploy_Production  
-condition: succeeded()  
-jobs:  
-\- job: SmokeTest  
-steps:  
-\- script: |  
-curl --fail --silent --show-error --retry 5 --retry-delay 10 "\$(productionUrl)/"  
-curl --fail --silent --show-error --retry 5 --retry-delay 10 "\$(productionUrl)/about/"  
-curl --fail --silent --show-error --retry 5 --retry-delay 10 "\$(productionUrl)/contact/"
+variables:
+  nodeVersion: "22.x"
+  artifactName: "astro-site"
+  stagingUrl: "https://swa-eurocenter-staging.azurestaticapps.net"
+  productionUrl: "https://www.euro-center.com"
 
-displayName: Check production pages
+stages:
+  - stage: Validate
+    displayName: Validate and build Astro
+    jobs:
+      - job: Build
+        steps:
+          - checkout: self
+            clean: true
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+          - script: npm ci
+            displayName: Install dependencies
+          - script: npm run lint
+            displayName: Run ESLint
+          - script: npm run check
+            displayName: Run astro check
+          - script: npm run build
+            displayName: Build Astro site
+          - script: |
+              test -d dist
+              test -f dist/index.html
+              test -f dist/staticwebapp.config.json
+              test -f dist/sitemap-index.xml
+            displayName: Validate build output
+          - task: PublishPipelineArtifact@1
+            condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/dist
+              artifact: $(artifactName)
+              publishLocation: pipeline
 
-# 12\. Validation and Testing
+  - stage: Deploy_Staging
+    dependsOn: Validate
+    condition: |
+      and(
+        succeeded(),
+        ne(variables['Build.Reason'], 'PullRequest'),
+        eq(variables['Build.SourceBranch'], 'refs/heads/master')
+      )
+    jobs:
+      - deployment: DeployStaging
+        environment: website-staging
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: none
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    artifact: $(artifactName)
+                    path: $(Pipeline.Workspace)/$(artifactName)
+                - task: AzureStaticWebApp@0
+                  inputs:
+                    app_location: $(Pipeline.Workspace)/$(artifactName)
+                    output_location: ""
+                    skip_app_build: true
+                    skip_api_build: true
+                    azure_static_web_apps_api_token: $(SWA_STAGING_TOKEN)
 
-If the project does not yet include lint or test scripts, start with npm ci and npm run build, then add quality gates incrementally. Useful additions include Astro type/content checking, ESLint, formatting checks, unit tests, accessibility testing, broken-link checks, and Playwright end-to-end tests.
+  - stage: Verify_Staging
+    dependsOn: Deploy_Staging
+    condition: succeeded()
+    jobs:
+      - job: SmokeTest
+        steps:
+          - script: |
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(stagingUrl)/"
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(stagingUrl)/about/"
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(stagingUrl)/services/"
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(stagingUrl)/news/"
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(stagingUrl)/map/offices-structured.json"
+            displayName: Check staging pages
 
-npm ci  
-npx astro check  
+  - stage: Deploy_Production
+    dependsOn: Verify_Staging
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
+    jobs:
+      - deployment: DeployProduction
+        environment: website-production
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: none
+                - task: DownloadPipelineArtifact@2
+                  inputs:
+                    artifact: $(artifactName)
+                    path: $(Pipeline.Workspace)/$(artifactName)
+                - task: AzureStaticWebApp@0
+                  inputs:
+                    app_location: $(Pipeline.Workspace)/$(artifactName)
+                    output_location: ""
+                    skip_app_build: true
+                    skip_api_build: true
+                    azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN_GENTLE_FOREST_0542AAB03)
+
+  - stage: Verify_Production
+    dependsOn: Deploy_Production
+    condition: succeeded()
+    jobs:
+      - job: SmokeTest
+        steps:
+          - script: |
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(productionUrl)/"
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(productionUrl)/about/"
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(productionUrl)/services/"
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(productionUrl)/news/"
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(productionUrl)/map/offices-structured.json"
+              curl --fail --silent --show-error --retry 5 --retry-delay 10 "$(productionUrl)/sitemap-index.xml"
+            displayName: Check production pages
+```
+
+# 12. Validation and Testing
+
+The project already ships the quality gates (`npm run lint`, `npm run check`, `npm run build`); add further gates incrementally (formatting checks in CI, accessibility testing, broken-link checks, Playwright end-to-end tests).
+
+```sh
+npm ci
+npm run lint
+npm run check
 npm run build
+```
+
+After map changes specifically: `node --check public/map/js/main.js`, then `npm run build` (see `AGENTS.md` / `README.md`).
 
 ## Minimum Smoke Tests
 
-- GET / returns HTTP 200
-- GET /about/ returns HTTP 200
-- GET /contact/ returns HTTP 200
-- CSS and JavaScript assets load
+- GET `/` returns HTTP 200
+- GET `/about/`, `/services/`, `/news/`, `/career/`, `/brochures/`, `/help/`, `/privacy/` return HTTP 200
+- GET `/map/offices-structured.json` returns HTTP 200 and valid JSON
+- CSS and JavaScript assets load (check a `/_astro/*` bundle)
 - Expected page title is present
-- sitemap and robots files are reachable, if used
+- `/sitemap-index.xml` and `/robots.txt` are reachable
+- Security headers present on `/` (CSP, HSTS — see the Security Model document)
 
-# 13\. Environment-Specific Configuration
+# 13. Environment-Specific Configuration
 
-Astro normally embeds build-time public values into generated HTML and JavaScript. Therefore, one artifact can safely move through staging and production only when the build does not contain environment-specific values such as a staging API URL.
+Astro embeds build-time public values into generated HTML and JavaScript. The site already follows the preferred model: all asset and data URLs are **paths on the same origin** (`/map/...`, `/video/...`, `/docs/...`), and the build contains no environment-specific API endpoints. The third-party services (Genesys Cloud, TrueEngage, Microsoft Forms, GTM/GA) are referenced by absolute URLs that are identical in staging and production, so one artifact can safely move through both environments.
 
-## Preferred Model
+If runtime configuration is ever required, load a public `config.json` per environment. Never place secrets in browser-delivered JavaScript.
 
-Use relative URLs and keep environment-specific or secret data out of the static build. If runtime configuration is required later, load a public config.json per environment. Never place secrets in browser-delivered JavaScript.
+**Important:** If staging and production require different build-time values (e.g., a different chat deployment ID per environment), separate builds may be necessary, but this weakens the build-once promotion model and should be used only when unavoidable.
 
-**Important:** If staging and production require different build-time values, separate builds may be necessary, but this weakens the build-once promotion model and should be used only when unavoidable.
-
-# 14\. Release, Rollback, and Operations
+# 14. Release, Rollback, and Operations
 
 The production release should be an auditable promotion of a verified artifact. Rollback should restore a previously successful artifact or create a git revert, rather than rewriting branch history.
 
 ## Production Release Sequence
 
 1. Developer pushes a feature branch.
-2. PR validation runs.
+2. PR validation runs (lint, astro check, build).
 3. Reviewer approves and policies pass.
-4. PR is squash-merged into main.
-5. The pipeline builds and publishes dist/.
+4. PR is squash-merged into `master`.
+5. The pipeline builds and publishes `dist/`.
 6. The artifact deploys automatically to staging.
 7. Staging smoke tests pass.
 8. An authorized approver reviews staging and approves production.
-9. The same artifact deploys to production.
+9. The same artifact deploys to production (`gentle-forest-0542aab03`).
 10. Production smoke tests pass and deployment history is retained.
 
 ## Rollback
 
 - Redeploy the previous successful pipeline artifact when it is still retained.
-- Otherwise, create git revert for the problematic commit and run the normal release flow.
+- Otherwise, create a `git revert` for the problematic commit on `master` and run the normal release flow.
 - Do not use force push or history rewriting as a routine rollback mechanism.
 
-# 15\. Implementation Checklist
+# 15. Implementation Checklist
 
-Use the following checklist to set up the workflow in a controlled sequence.
+Use the following checklist to move from the current single-SWA setup to the controlled workflow:
 
-- ☐ Create staging and production Static Web Apps resources.
-- ☐ Create website-staging and website-production Azure DevOps environments.
-- ☐ Store two deployment tokens as protected secrets.
-- ☐ Commit azure-pipelines.yml to the repository.
-- ☐ Configure required Build Validation on main.
-- ☐ Configure reviewer, comment-resolution, and merge-type policies.
-- ☐ Deny direct push, force push, and normal bypass permissions.
-- ☐ Add production branch control, manual approval, and exclusive lock.
-- ☐ Replace the example staging and production URLs.
-- ☐ Run a feature-branch PR as an end-to-end test.
-- ☐ Verify staging deployment and smoke tests.
-- ☐ Approve production and verify the public site.
-- ☐ Document rollback ownership and token rotation.
+- [ ] Create a staging Static Web App resource (`swa-eurocenter-staging`).
+- [ ] Create `website-staging` and `website-production` Azure DevOps environments.
+- [ ] Store the staging deployment token as a protected secret (`SWA_STAGING_TOKEN`); keep the production token in its variable group.
+- [ ] Replace the current single-job YAML with the staged reference pipeline in section 11.
+- [ ] Configure required Build Validation on `master`.
+- [ ] Configure reviewer, comment-resolution, and merge-type policies.
+- [ ] Deny direct push, force push, and normal bypass permissions.
+- [ ] Add production branch control, manual approval, and exclusive lock.
+- [ ] Verify staging deployment and smoke tests.
+- [ ] Run a feature-branch PR as an end-to-end test.
+- [ ] Approve production and verify `www.euro-center.com`.
+- [ ] Document rollback ownership and token rotation.
 
 # Appendix A. Source References
 
-The design is based on current Microsoft documentation available during preparation. URLs are included for implementation reference.
-
-- **Azure Repos: Git branching guidance:** <https://learn.microsoft.com/azure/devops/repos/git/git-branching-guidance>
-- **Azure Repos: Branch policies and settings:** <https://learn.microsoft.com/azure/devops/repos/git/branch-policies>
-- **Azure Pipelines: Triggers:** <https://learn.microsoft.com/azure/devops/pipelines/build/triggers>
-- **Azure Pipelines: Stages:** <https://learn.microsoft.com/azure/devops/pipelines/process/stages>
-- **Azure Pipelines: Environments:** <https://learn.microsoft.com/azure/devops/pipelines/process/environments>
-- **Azure Pipelines: Approvals and checks:** <https://learn.microsoft.com/azure/devops/pipelines/process/approvals>
-- **Azure Static Web Apps: Build configuration:** <https://learn.microsoft.com/azure/static-web-apps/build-configuration>
-- **AzureStaticWebApp@0 task reference:** <https://learn.microsoft.com/azure/devops/pipelines/tasks/reference/azure-static-web-app-v0>
-- **Azure Static Web Apps hosting plans:** <https://learn.microsoft.com/azure/static-web-apps/plans>
+- **Azure Repos: Git branching guidance:** https://learn.microsoft.com/azure/devops/repos/git/git-branching-guidance
+- **Azure Repos: Branch policies and settings:** https://learn.microsoft.com/azure/devops/repos/git/branch-policies
+- **Azure Pipelines: Triggers:** https://learn.microsoft.com/azure/devops/pipelines/build/triggers
+- **Azure Pipelines: Stages:** https://learn.microsoft.com/azure/devops/pipelines/process/stages
+- **Azure Pipelines: Environments:** https://learn.microsoft.com/azure/devops/pipelines/process/environments
+- **Azure Pipelines: Approvals and checks:** https://learn.microsoft.com/azure/devops/pipelines/process/approvals
+- **Azure Static Web Apps: Build configuration:** https://learn.microsoft.com/azure/static-web-apps/build-configuration
+- **AzureStaticWebApp@0 task reference:** https://learn.microsoft.com/azure/devops/pipelines/tasks/reference/azure-static-web-app-v0
+- **Azure Static Web Apps hosting plans:** https://learn.microsoft.com/azure/static-web-apps/plans
+- **Astro documentation:** https://docs.astro.build

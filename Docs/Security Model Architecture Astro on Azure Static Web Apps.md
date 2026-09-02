@@ -1,185 +1,227 @@
-# **Security Model Architecture: Astro on Azure Static Web Apps**
+# Security Model Architecture: Euro-Center Web (Astro on Azure Static Web Apps)
 
-## **1\. Executive Summary & Threat Model**
+**Project:** `ec-astro-web` — https://www.euro-center.com  
+**Configuration source of truth:** `public/staticwebapp.config.json` (all headers and CSPs below are live in production)
 
-Transitioning from a dynamic, server-side content management system (e.g., WordPress running in Docker) to an Astro application hosted on Azure Static Web Apps (SWA) fundamentally shifts the platform's security posture.
+## 1. Executive Summary & Threat Model
 
-By moving to a pre-rendered static asset architecture served via a globally distributed Content Delivery Network (CDN), the attack surface is reduced by orders of magnitude. Traditional host-level threats-such as operating system vulnerabilities, database injection attacks, and server-side script execution exploits-are virtually eliminated.
+The Euro-Center website is a pre-rendered **static Astro** application hosted on **Azure Static Web Apps (SWA)**. Moving to a pre-rendered static asset architecture served via a globally distributed CDN reduces the attack surface by orders of magnitude compared to a dynamic, server-side CMS: traditional host-level threats — OS vulnerabilities, database injection, server-side script execution exploits — are eliminated.
 
-+-------------------------------------------------------------------+  
-USER / BROWSER  
-+-------------------------------------------------------------------+  
-|  
-HTTPS / TLS 1.3  
-|  
-v  
-+-------------------------------------------------------------------+  
-AZURE SWA GLOBAL CDN (EDGE SHIELD)  
-\- Edge Security Headers (CSP, HSTS, X-Frame-Options)  
-\- DDOS Protection & Automated SSL Certificate Management  
-\- IP Filtering & Custom Domain Routing  
-+------------------------------------------------------------------+  
-/ \\  
-/ \\  
-v v  
-+-----------------------------+ +------------------------------+  
-| STATIC ASSETS (Astro SSG) | | SERVERLESS API ENDPOINTS |  
-| - Pre-rendered HTML, CSS, JS| | - Azure Functions (Isolated) |  
-| - Read-only Edge Storage | | - RBAC & Token Auth Validation|  
-+-----------------------------+ +-------------------------------+  
-<br/>
+```
++-------------------------------------------------------------------+
+|                      USER / BROWSER                               |
++-------------------------------------------------------------------+
+                              |
+                     HTTPS / TLS 1.2+
+                              v
++-------------------------------------------------------------------+
+|            AZURE SWA GLOBAL CDN (EDGE SHIELD)                     |
+|  - Edge Security Headers (CSP, HSTS, X-Frame-Options, ...)        |
+|  - DDoS Protection & Automated SSL Certificate Management         |
+|  - Custom Domain Routing (www.euro-center.com)                    |
+|  - staticwebapp.config.json route engine (headers, fallbacks)     |
++-------------------------------------------------------------------+
+        |                                       |
+        v                                       v
++-----------------------------+   +------------------------------+
+| STATIC ASSETS (Astro SSG)   |   | THIRD-PARTY SERVICES         |
+| - Pre-rendered HTML/CSS/JS  |   | (browser-embedded, CSP-bound)|
+| - /map JSON via fetch()     |   | - Genesys Cloud (chat)       |
+| - Read-only edge storage    |   | - TrueEngage widget          |
+| - No server, no database    |   | - Microsoft Forms iframes    |
++-----------------------------+   | - GTM / GA4 (nps pages)      |
+                                  +------------------------------+
+```
 
-## **2\. Attack Surface Reduction ("No-Backend" Advantage)**
+Key difference from the generic static-site model: this site has **no serverless API of its own** — all dynamic functionality is delegated to third-party SaaS in the browser, which makes the **Content-Security-Policy** the primary control surface (§4).
 
-### **2.1 Decoupled Static Architecture**
+## 2. Attack Surface Reduction ("No-Backend" Advantage)
 
-- **Pre-rendering at Build Time:** Astro compiles site content, templates, and UI components into immutable static assets (HTML, CSS, JS, images) during CI/CD.
-- **Elimination of Web Servers:** No dynamic application server (e.g., Apache, Nginx, PHP-FPM) listens on public network ports.
-- **Database Abstraction:** There is no exposed SQL or NoSQL database connected to the public web interface, preventing SQL injection (SQLi) and direct database exposure.
+### 2.1 Decoupled Static Architecture
 
-### **2.2 Infrastructure Management & Offloading**
+- **Pre-rendering at Build Time:** Astro compiles all pages (`/`, `/about/`, `/services/`, `/news/`, `/career/`, `/brochures/`, `/help/`, `/privacy/`, plus utility and chat pages) into immutable static assets during CI/CD (`npm run build` → `dist/`).
+- **Elimination of Web Servers:** no dynamic application server (Apache, Nginx, PHP-FPM, Node) listens on public ports; the Azure Pipeline deploys with `api_location: ""` — there are no Azure Functions.
+- **Database Abstraction:** no SQL/NoSQL database is connected to the public site — SQL injection and direct DB exposure are impossible. Content comes from Git-versioned Markdown/JSON at build time.
+- **Runtime data:** the only client-side data loading is `fetch()` of same-origin JSON files under `/map/` (`map-paths.json`, `offices-structured.json`, `countries.json`) — no cross-origin APIs.
 
-- **Managed OS & Runtime:** Microsoft manages the underlying infrastructure, operating system patching, runtime dependencies, and web server software.
-- **Immutability:** Static files served at the edge are read-only. Unauthenticated remote code execution (RCE) cannot alter site files on the server.
+### 2.2 Infrastructure Management & Offloading
 
-### **2.3 Serverless Integration (Azure Functions)**
+- **Managed OS & Runtime:** Microsoft manages the underlying infrastructure, OS patching, runtime dependencies, and edge web server software.
+- **Immutability:** static files served at the edge are read-only; unauthenticated remote code execution cannot alter site files.
 
-- When dynamic functionality (e.g., form submissions, external data retrieval, user search) is required, requests route to Azure Functions.
-- Functions operate in isolated runtime containers with restricted permissions, enforcing stateless execution and explicit IAM roles.
+### 2.3 Third-Party Integration Instead of Serverless
 
-## **3\. Access Control & Network Restrictions**
+Dynamic functionality is provided by external services embedded client-side, each requiring explicit CSP allowances (see §4):
 
-Azure Static Web Apps provides a built-in routing engine that enforces role-based access control (RBAC) and IP restrictions before requests reach application logic.
+| Service         | Purpose                     | Pages                                | Key origins                                                                    |
+| --------------- | --------------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
+| Genesys Cloud   | Live chat                   | `/chat-*`                            | `apps.mypurecloud.de`, `api.mypurecloud.de`, `wss://*.mypurecloud.de`          |
+| TrueEngage      | Chat widget                 | `/chat-*`                            | `asset.trueengage.com`, `*.trueengage.com`                                     |
+| Microsoft Forms | NPS / holiday / staff forms | `/nps-*`, `/holidays`, `/staff-form` | `forms.office.com`                                                             |
+| GTM / GA4       | Analytics on surveys only   | `/nps-*`                             | `www.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com` |
 
-### **3.1 Authentication & Role-Based Access Control (RBAC)**
+Risk controls for third parties: allowlists are as narrow as possible (per-route CSPs rather than global), no third-party scripts run on the core public pages, and WebSocket origins are pinned to the Genesys EU region (`*.mypurecloud.de`).
 
-SWA integrates natively with identity providers including Microsoft Entra ID (formerly Azure Active Directory), GitHub, and custom OpenID Connect (OIDC) providers.
+## 3. Access Control & Network Restrictions
 
-- **Built-in Roles:**
-  - anonymous: Unauthenticated public visitors.
-  - authenticated: Users authenticated through an active identity session.
-- **Custom Roles:** Custom roles (e.g., admin, editor, employee) assigned via serverless functions or claim mappings.
+### 3.1 Public Site Posture
 
-### **3.2 Network Isolation & IP Filtering**
+The site is fully public; there is no login, admin UI, or member area in the codebase (`src/pages` contains only public pages). SWA's built-in `allowedRoles` route rules are therefore **not currently used**. If a restricted section is ever added (e.g., `/internal/*`), enforce it via `routes` entries with `allowedRoles` and SWA authentication (Microsoft Entra ID), for example:
 
-For internal tools, preview environments, or restricted portal sections, network-level access rules can be enforced directly at the edge layer (available on the SWA Standard SKU):
+```json
+{ "route": "/internal/*", "allowedRoles": ["authenticated"] }
+```
 
-- **IP Allowlisting:** Restrict specific route segments or the entire application to designated Corporate IPv4/IPv6 CIDR blocks.
-- **Private Endpoints:** Secure backend API endpoints so data traffic stays strictly within the Azure virtual network backbone.
+### 3.2 Network Isolation (Optional)
 
-## **4\. Edge HTTP Security Headers & Content Security Policy**
+For restricted future sections, SWA Standard SKU supports edge-level **IP allowlisting** (`networking.allowedIpRanges`) and **private endpoints** for backend APIs. The current configuration intentionally leaves the site open to all ranges.
 
-Injecting security headers at the CDN edge guarantees that every response delivered to client browsers enforces modern platform security controls.
+## 4. Edge HTTP Security Headers & Content Security Policy
 
-### **4.1 Global Security Headers Specification**
+All headers are injected at the SWA edge for **every** response via the `globalHeaders` block of `public/staticwebapp.config.json`.
 
-| **Header**                    | **Value / Policy**                                   | **Defensive Function**                                                                                            |
-| ----------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Content-Security-Policy**   | _Detailed below_                                     | Restricts unauthorized script execution, style injection, and cross-origin resource loading (XSS mitigation).     |
-| **Strict-Transport-Security** | max-age=31536000; includeSubDomains; preload         | Forces all connections over HTTPS and registers the domain for browser HSTS preload lists.                        |
-| **X-Content-Type-Options**    | nosniff                                              | Blocks browsers from MIME-sniffing response payloads, preventing non-executable types from running as code.       |
-| **X-Frame-Options**           | DENY                                                 | Prevents Clickjacking attacks by disallowing embedding within &lt;iframe&gt; or &lt;frame&gt; elements.           |
-| **Referrer-Policy**           | strict-origin-when-cross-origin                      | Protects user privacy by stripping paths and query parameters from HTTP Referer headers on cross-origin requests. |
-| **Permissions-Policy**        | camera=(), microphone=(), geolocation=(), payment=() | Disables access to sensitive hardware and browser APIs by default.                                                |
-| **X-XSS-Protection**          | 1; mode=block                                        | Legacy protection filter for older browsers to stop reflected XSS attacks.                                        |
+### 4.1 Global Security Headers (as deployed)
 
-### **4.2 Content Security Policy (CSP) Directives Breakdown**
+| **Header**                    | **Value (current)**                        | **Defensive Function**                                                                                       |
+| ----------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| **Content-Security-Policy**   | see §4.2                                   | Restricts unauthorized script execution, style injection, and cross-origin resource loading (XSS mitigation) |
+| **Strict-Transport-Security** | `max-age=31536000; includeSubDomains`      | Forces all connections over HTTPS for one year                                                               |
+| **X-Content-Type-Options**    | `nosniff`                                  | Blocks MIME-sniffing of response payloads                                                                    |
+| **X-Frame-Options**           | `SAMEORIGIN`                               | Allows framing only by the site's own origin                                                                 |
+| **Referrer-Policy**           | `strict-origin-when-cross-origin`          | Strips paths/query from Referer on cross-origin requests                                                     |
+| **Permissions-Policy**        | `camera=(), microphone=(), geolocation=()` | Disables access to sensitive hardware/browser APIs                                                           |
 
-The Content Security Policy must balance strict enforcement with Astro's build output requirements:
+> **Note on `X-Frame-Options`:** the value `SAMEORIGIN` is deliberately chosen over `DENY` and pairs with `frame-ancestors 'self'` in the CSP. If the site never needs to be framed by itself, both can be tightened to `DENY` / `'none'` — but never to a value that would conflict with embedding flows the site relies on. (Third-party iframes that _we_ embed, e.g. Microsoft Forms, are governed by `frame-src`, not `frame-ancestors`.)
 
-Content-Security-Policy:  
-default-src 'self';  
-script-src 'self' 'unsafe-inline';  
-style-src 'self' 'unsafe-inline';  
-img-src 'self' data: https:;  
-font-src 'self' data:;  
-connect-src 'self' https://*.azurewebsites.net;  
-object-src 'none';  
-frame-ancestors 'none';  
-base-uri 'self';  
-form-action 'self';  
-<br/>
+### 4.2 Global Content-Security-Policy (default for all pages)
 
-#### **Policy Rules Rationale:**
+```
+default-src 'self';
+script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de;
+style-src 'self' 'unsafe-inline';
+img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de;
+media-src 'self';
+font-src 'self' https://apps.mypurecloud.de;
+connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de;
+frame-src https://apps.mypurecloud.de https://forms.office.com;
+worker-src 'self' blob:;
+object-src 'none';
+base-uri 'self';
+form-action 'self';
+frame-ancestors 'self'
+```
 
-1. **default-src 'self'**: Restricts all resource loads (scripts, styles, images, fetches) to the origin domain unless explicitly permitted.
-2. **script-src 'self' 'unsafe-inline'**: Allows scripts hosted on the domain. Astro pre-compiles client-side hydration scripts; if inline scripts are generated without build-time hashes/nonces, 'unsafe-inline' is required.
-3. **style-src 'self' 'unsafe-inline'**: Allows local stylesheets and inline CSS generated during Astro scoped component styling.
-4. **img-src 'self' data: https:**: Permits local images, inline base64 image data URIs, and HTTPS-hosted media assets.
-5. **connect-src 'self' https://\*.azurewebsites.net**: Restricts fetch and XMLHttpRequest calls to the local site and designated Azure API endpoints.
-6. **object-src 'none'**: Disables legacy browser plugins such as Flash or Java Applets.
-7. **frame-ancestors 'none'**: Complements X-Frame-Options: DENY to ensure the site cannot be framed by any external domain.
-8. **base-uri 'self'**: Prevents injection of malicious &lt;base&gt; tags that attempt to hijack relative links.
-9. **form-action 'self'**: Ensures HTML form submissions are sent exclusively to the origin application.
+**Directive rationale:**
 
-## **5\. Production Configuration (staticwebapp.config.json)**
+1. **default-src 'self'** — everything not explicitly allowed must come from the site's own origin.
+2. **script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de** — local scripts plus the Genesys Cloud loader. `unsafe-inline` is retained because Astro-generated inline scripts/JSON-LD are not nonce- or hash-based today; the hardening path is to introduce hashes for all inline scripts.
+3. **style-src / font-src 'self'** — self-hosted fonts in `/fonts/*`; the Genesys style origin is allowed only where the widget needs it.
+4. **img-src 'self' data:** — local images, base64 data URIs, and Genesys widget imagery.
+5. **connect-src 'self' https://\*.mypurecloud.de wss://\*.mypurecloud.de** — same-origin `fetch()` (map JSON) plus Genesys REST and **secure WebSocket** chat channels.
+6. **frame-src** — chat iframe (Genesys) and Microsoft Forms iframes only.
+7. **worker-src 'self' blob:** — service workers/web workers created by widgets from blob URLs.
+8. **object-src 'none'** — no legacy plugins (Flash, applets).
+9. **base-uri 'self' / form-action 'self' / frame-ancestors 'self'** — anti-injection of `<base>` hijacks, form exfiltration to foreign hosts, and third-party framing.
 
-Below is the complete configuration file for Azure Static Web Apps. Place this file in the root directory (or build source root) of the Astro project.
+### 4.3 Route-Scoped CSP Overrides
 
-{  
-"trailingSlash": "auto",  
-"routes": \[  
-{  
-"route": "/admin/\*",  
-"allowedRoles": \["admin"\]  
-},  
-{  
-"route": "/internal/\*",  
-"allowedRoles": \["authenticated"\]  
-},  
-{  
-"route": "/api/private/\*",  
-"allowedRoles": \["authenticated"\]  
-},  
-{  
-"route": "/api/public/\*",  
-"allowedRoles": \["anonymous"\]  
-}  
-\],  
-"responseOverrides": {  
-"401": {  
-"redirect": "/.auth/login/aad",  
-"statusCode": 302  
-},  
-"403": {  
-"rewrite": "/403.html",  
-"statusCode": 403  
-},  
-"404": {  
-"rewrite": "/404.html",  
-"statusCode": 404  
-}  
-},  
-"globalHeaders": {  
-"Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",  
-"X-Content-Type-Options": "nosniff",  
-"X-Frame-Options": "DENY",  
-"X-XSS-Protection": "1; mode=block",  
-"Referrer-Policy": "strict-origin-when-cross-origin",  
-"Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",  
-"Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.azurewebsites.net; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"  
-},  
-"mimeTypes": {  
-".webmanifest": "application/manifest+json"  
-},  
-"networking": {  
-"allowedIpRanges": \[  
-"0.0.0.0/0"  
-\]  
-}  
-}  
-<br/>
+Two route families deliberately **relax** the CSP because their functionality requires additional providers — the relaxation is scoped to those routes only, keeping core pages strict:
 
-## **6\. Secure Deployment & Operations Checklist**
+**`/nps-*` (NPS surveys):** adds Microsoft Forms iframe support and Google Tag Manager / GA4:
 
-### **6.1 CI/CD & Repository Security**
+```
+script-src  'self' 'unsafe-inline' https://www.googletagmanager.com
+img-src     'self' data: https://www.googletagmanager.com https://*.google-analytics.com
+connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com
+frame-src   https://forms.office.com
+```
 
-- \[ \] **Secret Management:** Never commit API credentials, tokens, or connection strings into the codebase. Store deployment tokens in Azure DevOps Pipeline Secrets or GitHub Secrets.
-- \[ \] **Automated Linting & Quality Control:** Enforce pre-commit hooks (Husky) with ESLint and Prettier to verify code quality before commits are created.
-- \[ \] **Build Validation Policies:** Block unreviewed pull requests from merging into the primary branch (main).
+**`/chat-*` (chat landing pages):** adds the TrueEngage widget runtime alongside Genesys:
 
-### **6.2 Application Runtime Verification**
+```
+script-src  ... https://asset.trueengage.com https://cdn.jsdelivr.net https://webrtc.github.io
+style-src   ... https://fonts.googleapis.com https://*.fontshare.com https://asset.trueengage.com https://cdn.jsdelivr.net
+img-src     ... https://*.trueengage.com
+font-src    ... https://fonts.gstatic.com https://*.fontshare.com
+connect-src ... https://*.trueengage.com https://api.ipify.org https://cdn.jsdelivr.net
+```
 
-- \[ \] **Content Security Policy Validation:** Audit the CSP after major releases using browser developer tools or security evaluation tools (e.g., Google CSP Evaluator).
-- \[ \] **HTTPS Enforcement:** Verify that custom domains automatically redirect HTTP traffic to HTTPS with an active TLS certificate managed by Azure.
-- \[ \] **Error Handling Pages:** Confirm custom 403 (Forbidden) and 404 (Not Found) response overrides render gracefully without leaking internal stack traces or system metadata.
+**Maintenance rule:** every new third-party origin must be added to the narrowest applicable CSP block — prefer a route override over widening the global policy. Validate with browser DevTools (console CSP violations) and a CSP evaluator after each change.
+
+## 5. Identity & Access Management (Least Privilege)
+
+Access to the three planes is separated:
+
+### 5.1 Azure DevOps (Code & Pipeline)
+
+- **Project:** `EC Website` — Azure DevOps organization `euro-center`.
+- **Git contributors:** write access granted only to active maintainers; branch `master` protected (see _Code-to-Production Deployment Workflow_ document).
+- **Pipeline service connections:** the pipeline authenticates to the SWA **only** via the deployment-token variable group — no broader Azure RBAC service connection is required for deployment.
+
+### 5.2 Azure Portal (Resource Plane)
+
+Apply Azure RBAC on the Static Web App resource:
+
+| Role                              | Assignee               | Scope                                |
+| --------------------------------- | ---------------------- | ------------------------------------ |
+| Website Contributor / Contributor | Development team       | SWA resource only (not subscription) |
+| Reader                            | Auditors, stakeholders | Resource group                       |
+| Owner                             | Platform admins        | Resource group                       |
+
+- Principle of **least privilege**: no user holds Owner on the subscription purely for site management.
+- Enable **Microsoft Defender for Cloud** and activity logs on the subscription; export audit logs to Log Analytics.
+
+### 5.3 Deployment Tokens (Secret Hygiene)
+
+- The production token (`AZURE_STATIC_WEB_APPS_API_TOKEN_GENTLE_FOREST_0542AAB03`) lives in the protected DevOps variable group `Azure-Static-Web-Apps-gentle-forest-0542aab03-variable-group`.
+- **Never** store tokens in: Git history, `azure-static-web-apps-*.yml`, committed `.env` files, documentation, or plain (non-secret) pipeline variables.
+- Rotate tokens after staff departures and at least annually; regenerate after any suspected leak (also covered in the DR checklist, §5).
+- Grant only the specific pipeline access to the variable group (no "allow access to all pipelines").
+
+## 6. Hardening Rules & Additional Controls
+
+1. **Dependency & Tooling Safety:** lock toolchain versions (Node `22.x` pinned in `.nvmrc`), `npm ci` in CI to respect `package-lock.json`, and periodic `npm audit` review. Add Dependabot/Renovate-style update cadence if not already scheduled.
+2. **Supply-Chain Hygiene:** the site deliberately self-hosts fonts, map assets, and CSS — only Genesys, TrueEngage, Forms, and GTM origins are external. Any new CDN dependency must be reviewed and CSP-listed.
+3. **CI/CD as Gatekeeper:** the only path to production is `master` → `AzureStaticWebApp@0`. There is no manual "publish" of files, so no unreviewed content reaches the CDN. (Introduce staging + approval stages per the Deployment Workflow document.)
+4. **Registry/Repo Isolation:** content and code live only in Azure Repos; no public forks. Configure Azure DevOps security defaults (disable public package feeds, protect pipeline runs).
+5. **Map Data Integrity:** `public/map/*.json` is the single source of truth for the office map, fetched same-origin only (`connect-src 'self'`) — external feeds cannot inject office data.
+6. **Client-side form handling:** forms post to Microsoft Forms / Genesys-hosted endpoints under `form-action 'self'` for site forms and iframe submission for embedded forms; no custom form posts to arbitrary hosts.
+7. **Content Updates:** news content flows through the `src/content/news/` collection with schema validation by Astro's content layer — no runtime CMS write path exists.
+
+## 7. Vulnerability Management & Monitoring
+
+- **Monthly scans:** run `npm audit` and a static dependency scan; triage high/critical findings within 7 days.
+- **CSP reporting (recommended next step):** add a `report-uri`/`report-to` endpoint or log CSP violations through GTM where feasible, then review violations for injection attempts.
+- **Azure monitoring:** enable diagnostic settings on the SWA resource (HTTP logs, application logs) and route to Log Analytics; set alerts on 4xx/5xx spikes and unusual bandwidth.
+- **Third-party status monitoring:** subscribe to status pages for Genesys Cloud, TrueEngage, and Microsoft 365 (forms/chat incidents surface as user reports first).
+- **Secret scanning:** enable push protection/secret scanning in the DevOps organization to catch leaked deployment tokens.
+
+## 8. Compliance & Data Protection
+
+- **GDPR:** the site is informational; personal data handling is limited to third-party processors — chat transcripts (Genesys Cloud, EU region `apps.mypurecloud.de`), survey responses (Microsoft Forms), and analytics (GA4 on NPS pages only). Data-processing agreements and retention settings are managed in those tenants.
+- **Cookies/consent:** no first-party tracking cookies are set by the site itself; GTM is loaded only on `/nps-*` routes (scoped CSP) — keep it that way unless a consent banner is introduced site-wide.
+- **Hosting data residency:** Azure SWA + Genesys EU region keep primary processing in European Azure/Genesys regions.
+
+## 9. Summary: Security Checklist
+
+- [x] Pre-rendered static build; no server-side runtime or database to patch.
+- [x] TLS enforced with HSTS (1 year, includeSubDomains).
+- [x] Global CSP with `default-src 'self'`, anti-framing, MIME-sniffing, referrer, and permissions policies.
+- [x] Route-scoped CSP relaxation limited to `/nps-*` and `/chat-*`.
+- [x] Deployment tokens stored as DevOps secrets only.
+- [x] Branch-protected `master` with quality-gated CI/CD.
+- [ ] Replace `unsafe-inline` with script/style hashes (medium-term hardening).
+- [ ] Add CSP violation reporting and Azure diagnostic logs/alerts.
+- [ ] Add automated dependency-update and `npm audit` cadence.
+- [ ] Document token-rotation schedule and third-party tenant ownership.
+
+## Appendix A. Source References
+
+- **Azure Static Web Apps security concepts:** https://learn.microsoft.com/azure/static-web-apps/security-concepts
+- **Azure Static Web Apps authentication & authorization:** https://learn.microsoft.com/azure/static-web-apps/authentication-authorization
+- **Azure Static Web Apps configuration file (`staticwebapp.config.json`):** https://learn.microsoft.com/azure/static-web-apps/configuration
+- **Content Security Policy (MDN):** https://developer.mozilla.org/docs/Web/HTTP/CSP
+- **CSP evaluator:** https://csp-evaluator.withgoogle.com
+- **OWASP Secure Headers Project:** https://owasp.org/www-project-secure-headers/
+- **Security headers verification:** https://securityheaders.com
+- **Astro documentation:** https://docs.astro.build
