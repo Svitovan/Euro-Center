@@ -73,6 +73,19 @@ body {
   outline: 3px solid var(--accent-lime);
 }
 
+/* Visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 :focus-visible {
   outline: 3px solid var(--accent-blue);
   outline-offset: 3px;
@@ -200,4 +213,12 @@ section {
 
 .dash-list li strong {
   color: var(--primary-navy);
+}
+
+/* Shared separator rule */
+.yellow-separator {
+  width: 60px;
+  height: 4px;
+  background-color: var(--accent-lime);
+  margin-top: 15px;
 }

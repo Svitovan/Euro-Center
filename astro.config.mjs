@@ -5,9 +5,17 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.euro-center.com",
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.includes("/chat-") &&
+        !page.includes("/nps-") &&
+        !page.includes("/staff-form") &&
+        !page.includes("/holidays"),
+    }),
+  ],
   build: {
-    inlineStylesheets: "always",
+    inlineStylesheets: "auto",
   },
   image: {
     layout: "constrained",

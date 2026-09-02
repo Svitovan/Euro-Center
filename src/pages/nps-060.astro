@@ -8,6 +8,7 @@ const formUrl =
 <Layout
   title="NPS průzkum"
   description="Dotazník NPS společnosti Euro-Center (česká verze)."
+  noindex={true}
 >
   <script
     is:inline
@@ -24,6 +25,7 @@ const formUrl =
   </script>
 
   <main id="main-content" class="ms-form-page">
+    <h1 class="sr-only">NPS průzkum</h1>
     <iframe
       class="ms-form-page__frame"
       src={formUrl}

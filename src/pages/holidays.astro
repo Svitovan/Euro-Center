@@ -5,8 +5,13 @@ const formUrl =
   "https://forms.office.com/Pages/ResponsePage.aspx?id=pnttWeOCfki8TQNE2aXTm_L764kNFkxHtVCY70EVdD1UMExSRlZRT0Q5TVVQT04zNVZJS0k2NlJNRCQlQCN0PWcu";
 ---
 
-<Layout title="Holiday Form" description="Euro-Center holiday online form.">
+<Layout
+  title="Holiday Form"
+  description="Euro-Center holiday online form."
+  noindex={true}
+>
   <main id="main-content" class="ms-form-page">
+    <h1 class="sr-only">Holiday Request Form</h1>
     <iframe
       class="ms-form-page__frame"
       src={formUrl}

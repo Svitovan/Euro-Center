@@ -9,6 +9,7 @@ interface Props {
   image?: string;
   type?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   image = "/og-default.jpg",
   type = "website",
   schema,
+  noindex = false,
 } = Astro.props;
 
 const siteName = "Euro-Center";
@@ -120,6 +122,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
 
@@ -133,6 +136,7 @@ const jsonLd = {
     />
 
     <!-- Primary Meta Tags -->
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{formattedTitle}</title>
     <meta name="title" content={formattedTitle} />
     <meta name="description" content={description} />

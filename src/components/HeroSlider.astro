@@ -79,7 +79,11 @@ const slides: Slide[] = [
           >
             <div class="container hero-container">
               <div class="hero-content">
-                <h1 class="hero-title" set:html={slide.title} />
+                {index === 0 ? (
+                  <h1 class="hero-title" set:html={slide.title} />
+                ) : (
+                  <h2 class="hero-title" set:html={slide.title} />
+                )}
                 <p class="hero-subtitle" set:html={slide.subtitle} />
                 <a href={slide.btnLink} class="btn">
                   {slide.btnText}
