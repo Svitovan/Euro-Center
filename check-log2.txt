@@ -1,0 +1,16 @@
+npm notice run ec-astro-web@1.0.0 npx
+npm notice run astro check
+[2m12:24:57[22m [34m[content][39m Syncing content
+[2m12:24:57[22m [34m[content][39m Synced content
+[2m12:24:57[22m [34m[types][39m Generated [2m2.58s[22m
+[2m12:24:57[22m [34m[check][39m Getting diagnostics for Astro files in C:\Users\AYN\CODE\ec-astro-web...
+[96msrc/pages/index.astro[0m:[93m22[0m:[93m20[0m - [93mwarning[0m[90m ts(6133): [0m'media' is declared but its value is never read.
+
+[7m22[0m       onload="this.media='all'"
+[7m  [0m [93m                   ~~~~~[0m
+
+Result (37 files): 
+- 0 errors
+- 0 warnings
+- 1 hint
+

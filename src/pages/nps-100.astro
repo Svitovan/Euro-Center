@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const formUrl =
+  "https://forms.office.com/pages/responsepage.aspx?id=pnttWeOCfki8TQNE2aXTm_L764kNFkxHtVCY70EVdD1UNlJHUzA5TkVaNjRNMEZIRVE0T09IUlVKNSQlQCN0PWcu&route=shorturl";
+---
+
+<Layout
+  title="Encuesta NPS"
+  description="Cuestionario NPS de Euro-Center (versión española)."
+>
+  <script
+    is:inline
+    async
+    slot="head"
+    src="https://www.googletagmanager.com/gtag/js?id=G-C96QW84329"></script>
+  <script is:inline slot="head">
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-C96QW84329");
+  </script>
+
+  <main id="main-content" class="ms-form-page">
+    <iframe
+      class="ms-form-page__frame"
+      src={formUrl}
+      title="Euro-Center encuesta NPS"
+      allow="fullscreen"
+      allowfullscreen
+    >
+    </iframe>
+  </main>
+</Layout>
+
+<style>
+  .ms-form-page {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .ms-form-page__frame {
+    width: 100%;
+    max-width: 1920px;
+    height: max(600px, calc(100vh - 90px - 170px));
+    border: 0;
+  }
+</style>
