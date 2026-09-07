@@ -25,8 +25,8 @@
 }
 
 :root {
-  /*--primary-navy: #254189;*/
   --primary-navy: #0c1e43;
+  --royal-blue: #254189;
   --accent-blue: #0067b8;
   --accent-lime: #cbd61d;
   --bg-light: #f8f9fa;
@@ -100,7 +100,12 @@ select:focus-visible {
 
 h1,
 h2,
-h3,
+h3 {
+  color: var(--royal-blue);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 h4,
 h5,
 h6 {

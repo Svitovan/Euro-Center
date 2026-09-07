@@ -96,7 +96,7 @@
 .hero-title {
   font-size: 3.2rem;
   font-weight: 800;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
   line-height: 1.15;
   margin-bottom: 24px;
 }
@@ -361,7 +361,7 @@
 .slide-subtitle {
   font-size: 1.6rem;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
   position: relative;
   padding-bottom: 15px;
 }

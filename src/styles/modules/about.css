@@ -24,7 +24,7 @@
   font-size: 3.2rem;
   font-weight: 800;
   line-height: 1.15;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
 }
 
 .about-hero-desc {
@@ -112,7 +112,7 @@
 .section-heading {
   font-size: 2.2rem;
   font-weight: 800;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
 }
 
 .text-lead {
@@ -151,7 +151,7 @@
 .why-col h3 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
   margin-bottom: 16px;
   position: relative;
   padding-bottom: 10px;
@@ -239,7 +239,7 @@
 .cr-item h3 {
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
   margin-bottom: 16px;
 }
 

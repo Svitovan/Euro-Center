@@ -89,7 +89,7 @@
 .vacancy-summary__title {
   font-size: 1.45rem;
   font-weight: 800;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
   line-height: 1.25;
   margin: 0;
   transition: var(--transition);
@@ -199,7 +199,7 @@
 .job-section__title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -234,7 +234,7 @@
 .job-apply-box__title {
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
   margin-bottom: 6px;
 }
 
