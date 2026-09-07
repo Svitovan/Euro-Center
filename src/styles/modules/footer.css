@@ -16,20 +16,78 @@
 .footer-left {
   display: flex;
   align-items: center;
-  gap: 24px;
-  max-width: 450px;
+  position: relative;
 }
 
-.footer-trademark {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  margin-bottom: 0;
-  color: rgba(255, 255, 255, 0.7);
+.footer-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.footer-logo-wrap:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 4px;
 }
 
 .footer-seal {
   height: 40px;
-  opacity: 0.8;
+  width: auto;
+  opacity: 0.85;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.footer-logo-wrap:hover .footer-seal {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.footer-trademark-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  width: max-content;
+  max-width: 300px;
+  background: #081530;
+  color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.25s ease;
+  z-index: 100;
+}
+
+.footer-trademark-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 28px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #081530 transparent transparent transparent;
+}
+
+.footer-logo-wrap:hover .footer-trademark-tooltip,
+.footer-logo-wrap:focus .footer-trademark-tooltip,
+.footer-logo-wrap:focus-visible .footer-trademark-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .footer-right {
@@ -46,7 +104,8 @@
   align-items: center;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links .cookie-settings-btn {
   color: #ffffff;
   font-weight: 700;
   font-size: 0.8rem;
@@ -55,7 +114,18 @@
   transition: var(--transition);
 }
 
-.footer-links a:hover {
+.footer-links .cookie-settings-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.footer-links a:hover,
+.footer-links .cookie-settings-btn:hover {
   color: var(--accent-lime);
 }
 

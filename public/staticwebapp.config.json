@@ -6,7 +6,7 @@
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de; media-src 'self'; font-src 'self' https://apps.mypurecloud.de; connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de; frame-src https://apps.mypurecloud.de https://forms.office.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; font-src 'self' https://apps.mypurecloud.de; connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://apps.mypurecloud.de https://forms.office.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   },
   "routes": [
     {
@@ -17,10 +17,10 @@
       }
     },
     {
-      "comment": "Chat pages need a relaxed CSP: TrueEngage widget (asset.trueengage.com + its runtime APIs) alongside the Genesys domains",
+      "comment": "Chat pages need a relaxed CSP: TrueEngage widget (asset.trueengage.com + its runtime APIs) alongside the Genesys domains and Google Analytics",
       "route": "/chat-*",
       "headers": {
-        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de https://asset.trueengage.com https://cdn.jsdelivr.net https://webrtc.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.fontshare.com https://asset.trueengage.com https://cdn.jsdelivr.net; img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de https://*.trueengage.com; media-src 'self' data:; font-src 'self' https://apps.mypurecloud.de https://fonts.gstatic.com https://*.fontshare.com; connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de https://*.trueengage.com https://api.ipify.org https://cdn.jsdelivr.net; frame-src https://apps.mypurecloud.de; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de https://asset.trueengage.com https://cdn.jsdelivr.net https://webrtc.github.io https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.fontshare.com https://asset.trueengage.com https://cdn.jsdelivr.net; img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de https://*.trueengage.com https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' data:; font-src 'self' https://apps.mypurecloud.de https://fonts.gstatic.com https://*.fontshare.com; connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de https://*.trueengage.com https://api.ipify.org https://cdn.jsdelivr.net https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://apps.mypurecloud.de; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
       }
     },
     {

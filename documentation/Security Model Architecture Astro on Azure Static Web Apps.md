@@ -53,14 +53,14 @@ Key difference from the generic static-site model: this site has **no serverless
 
 Dynamic functionality is provided by external services embedded client-side, each requiring explicit CSP allowances (see §4):
 
-| Service         | Purpose                     | Pages                                | Key origins                                                                    |
-| --------------- | --------------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
-| Genesys Cloud   | Live chat                   | `/chat-*`                            | `apps.mypurecloud.de`, `api.mypurecloud.de`, `wss://*.mypurecloud.de`          |
-| TrueEngage      | Chat widget                 | `/chat-*`                            | `asset.trueengage.com`, `*.trueengage.com`                                     |
-| Microsoft Forms | NPS / holiday / staff forms | `/nps-*`, `/holidays`, `/staff-form` | `forms.office.com`                                                             |
-| GTM / GA4       | Analytics on surveys only   | `/nps-*`                             | `www.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com` |
+| Service         | Purpose                                             | Pages                                | Key origins                                                                    |
+| --------------- | --------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
+| Genesys Cloud   | Live chat                                           | `/chat-*`                            | `apps.mypurecloud.de`, `api.mypurecloud.de`, `wss://*.mypurecloud.de`          |
+| TrueEngage      | Chat widget                                         | `/chat-*`                            | `asset.trueengage.com`, `*.trueengage.com`                                     |
+| Microsoft Forms | NPS / holiday / staff forms                         | `/nps-*`, `/holidays`, `/staff-form` | `forms.office.com`                                                             |
+| GTM / GA4       | Site-wide analytics (Consent Mode v2) & NPS surveys | All pages (NPS isolated)             | `www.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com` |
 
-Risk controls for third parties: allowlists are as narrow as possible (per-route CSPs rather than global), no third-party scripts run on the core public pages, and WebSocket origins are pinned to the Genesys EU region (`*.mypurecloud.de`).
+Risk controls for third parties: allowlists are strictly pinned in `staticwebapp.config.json`, analytics executes under Google Consent Mode v2 with user opt-in via a site-wide Cookie Consent Banner, and WebSocket origins are pinned to the Genesys EU region (`*.mypurecloud.de`).
 
 ## 3. Access Control & Network Restrictions
 
@@ -97,12 +97,12 @@ All headers are injected at the SWA edge for **every** response via the `globalH
 
 ```
 default-src 'self';
-script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de;
+script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de https://www.googletagmanager.com;
 style-src 'self' 'unsafe-inline';
-img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de;
+img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de https://www.googletagmanager.com https://*.google-analytics.com;
 media-src 'self';
 font-src 'self' https://apps.mypurecloud.de;
-connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de;
+connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;
 frame-src https://apps.mypurecloud.de https://forms.office.com;
 worker-src 'self' blob:;
 object-src 'none';
@@ -198,8 +198,8 @@ Apply Azure RBAC on the Static Web App resource:
 
 ## 8. Compliance & Data Protection
 
-- **GDPR:** the site is informational; personal data handling is limited to third-party processors — chat transcripts (Genesys Cloud, EU region `apps.mypurecloud.de`), survey responses (Microsoft Forms), and analytics (GA4 on NPS pages only). Data-processing agreements and retention settings are managed in those tenants.
-- **Cookies/consent:** no first-party tracking cookies are set by the site itself; GTM is loaded only on `/nps-*` routes (scoped CSP) — keep it that way unless a consent banner is introduced site-wide.
+- **GDPR:** the site is informational; personal data handling is limited to third-party processors — chat transcripts (Genesys Cloud, EU region `apps.mypurecloud.de`), survey responses (Microsoft Forms), and analytics (GA4 governed by Google Consent Mode v2). Data-processing agreements and retention settings are managed in those tenants.
+- **Cookies/consent:** analytics cookies are managed via a site-wide Cookie Consent Banner adhering to Google Consent Mode v2 (`analytics_storage: denied` until explicit user consent is granted). Users may inspect or revoke consent at any time via the Cookie Settings footer control.
 - **Hosting data residency:** Azure SWA + Genesys EU region keep primary processing in European Azure/Genesys regions.
 
 ## 9. Summary: Security Checklist

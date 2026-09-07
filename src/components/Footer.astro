@@ -6,19 +6,31 @@ import linkedinIcon from "../assets/linkedin.svg";
 <footer class="site-footer">
   <div class="container footer-container">
     <div class="footer-left">
-      <p class="footer-trademark">
-        The EURO-CENTER logo is a registered trademark by EURO-CENTER Holding
-        SE.
-      </p>
-      <img
-        src={footerLogo.src}
-        class="footer-seal"
-        alt="Euro-Center Seal"
-        width={footerLogo.width}
-        height={footerLogo.height}
-        loading="lazy"
-        decoding="async"
-      />
+      <div
+        class="footer-logo-wrap"
+        tabindex="0"
+        role="img"
+        aria-label="Euro-Center Seal"
+        aria-describedby="footer-trademark-tooltip"
+      >
+        <img
+          src={footerLogo.src}
+          class="footer-seal"
+          alt="Euro-Center Seal"
+          width={footerLogo.width}
+          height={footerLogo.height}
+          loading="lazy"
+          decoding="async"
+        />
+        <span
+          id="footer-trademark-tooltip"
+          class="footer-trademark-tooltip"
+          role="tooltip"
+        >
+          The EURO-CENTER logo is a registered trademark by EURO-CENTER Holding
+          SE.
+        </span>
+      </div>
     </div>
     <div class="footer-right">
       <div class="footer-links">
@@ -34,6 +46,14 @@ import linkedinIcon from "../assets/linkedin.svg";
         <a href="/brochures">BROCHURES</a>
         <a href="/career">CAREER</a>
         <a href="/privacy">PRIVACY POLICY</a>
+        <button
+          type="button"
+          class="cookie-settings-btn"
+          id="open-cookie-settings"
+          aria-label="Open Cookie Settings"
+        >
+          COOKIE SETTINGS
+        </button>
         <a
           href="https://www.linkedin.com/company/euro-center/"
           target="_blank"

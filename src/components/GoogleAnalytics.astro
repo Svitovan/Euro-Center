@@ -1,0 +1,51 @@
+---
+interface Props {
+  id?: string;
+  debug?: boolean;
+}
+
+const { id = "G-FNWF4S8JKF", debug = false } = Astro.props;
+
+const isProd = import.meta.env.PROD;
+const shouldRender = (isProd || debug) && Boolean(id);
+---
+
+{
+  shouldRender && (
+    <>
+      <script
+        is:inline
+        set:html={`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+
+          var initialAnalyticsConsent = 'denied';
+          try {
+            if (localStorage.getItem('ec_cookie_consent') === 'granted') {
+              initialAnalyticsConsent = 'granted';
+            }
+          } catch (e) {}
+
+          gtag('consent', 'default', {
+            'analytics_storage': initialAnalyticsConsent,
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+          });
+        `}
+      />
+      <script
+        is:inline
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
+      />
+      <script
+        is:inline
+        set:html={`
+          gtag('js', new Date());
+          gtag('config', '${id}');
+        `}
+      />
+    </>
+  )
+}
