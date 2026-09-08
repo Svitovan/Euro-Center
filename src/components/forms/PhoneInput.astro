@@ -1,0 +1,502 @@
+---
+import countriesData from "../../data/country-dial-codes.json";
+
+interface Props {
+  id: string;
+  name: string;
+  label?: string;
+  required?: boolean;
+  placeholder?: string;
+  defaultDialCode?: string;
+  defaultCountryCode?: string;
+  countryName?: string;
+  countryId?: string;
+  class?: string;
+  searchPlaceholder?: string;
+  popularGroupLabel?: string;
+  allCountriesGroupLabel?: string;
+  title?: string;
+}
+
+const {
+  id,
+  name,
+  label = "Phone number",
+  required = false,
+  placeholder = "Phone number",
+  defaultDialCode = "+420",
+  defaultCountryCode = "CZ",
+  countryName = `${name}-dial-code`,
+  countryId = `${id}-dial-code`,
+  class: className = "",
+  searchPlaceholder = "Search country or code...",
+  popularGroupLabel = "Popular",
+  allCountriesGroupLabel = "All countries",
+  title = "Select country code",
+} = Astro.props;
+
+// Sort: priority countries first, then alphabetical
+const priorityCountries = countriesData.filter((c) => c.priority === 1);
+const otherCountries = countriesData
+  .filter((c) => c.priority !== 1)
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const defaultCountry =
+  countriesData.find((c) => c.code === defaultCountryCode) ||
+  countriesData.find((c) => c.dial_code === defaultDialCode) ||
+  countriesData[0];
+---
+
+<div
+  class:list={["phone-input-component", className]}
+  data-phone-wrapper
+  id={`${id}-wrapper`}
+>
+  {
+    label && (
+      <label for={id} class="form-label">
+        {label}{" "}
+        {required && (
+          <span class="required-star" aria-hidden="true">
+            *
+          </span>
+        )}
+      </label>
+    )
+  }
+
+  <div class="phone-input-group">
+    <!-- Desktop Searchable Combobox Trigger -->
+    <div class="phone-combobox-wrapper">
+      <button
+        type="button"
+        class="phone-combobox-btn"
+        aria-haspopup="listbox"
+        aria-expanded="false"
+        aria-controls={`${id}-popover`}
+        title={title}
+      >
+        <span class="phone-flag" aria-hidden="true">{defaultCountry.flag}</span>
+        <span class="phone-dial-code">{defaultCountry.dial_code}</span>
+        <svg
+          class="phone-chevron"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M1.5 1.75L6 6.25L10.5 1.75"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </button>
+
+      <!-- Desktop Popover -->
+      <div
+        class="phone-popover"
+        id={`${id}-popover`}
+        role="listbox"
+        aria-label="Country calling codes"
+        hidden
+      >
+        <div class="phone-search-box">
+          <svg
+            class="search-icon"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            class="phone-search-input"
+            placeholder={searchPlaceholder}
+            aria-label="Filter country list"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="phone-list-scroll">
+          <div class="phone-list-group-title">{popularGroupLabel}</div>
+          {
+            priorityCountries.map((c) => (
+              <div
+                class:list={[
+                  "phone-option",
+                  { selected: c.code === defaultCountry.code },
+                ]}
+                role="option"
+                aria-selected={
+                  c.code === defaultCountry.code ? "true" : "false"
+                }
+                data-code={c.code}
+                data-dial={c.dial_code}
+                data-flag={c.flag}
+                data-name={c.name}
+                tabindex="0"
+              >
+                <span class="opt-flag">{c.flag}</span>
+                <span class="opt-name">{c.name}</span>
+                <span class="opt-dial">{c.dial_code}</span>
+              </div>
+            ))
+          }
+
+          <div class="phone-list-group-title">{allCountriesGroupLabel}</div>
+          {
+            otherCountries.map((c) => (
+              <div
+                class:list={[
+                  "phone-option",
+                  { selected: c.code === defaultCountry.code },
+                ]}
+                role="option"
+                aria-selected={
+                  c.code === defaultCountry.code ? "true" : "false"
+                }
+                data-code={c.code}
+                data-dial={c.dial_code}
+                data-flag={c.flag}
+                data-name={c.name}
+                tabindex="0"
+              >
+                <span class="opt-flag">{c.flag}</span>
+                <span class="opt-name">{c.name}</span>
+                <span class="opt-dial">{c.dial_code}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Native Fallback Select (Accessible & Native Wheel UI) -->
+    <select
+      class="phone-native-select"
+      id={countryId}
+      name={countryName}
+      aria-label="Country calling code"
+    >
+      <optgroup label={popularGroupLabel}>
+        {
+          priorityCountries.map((c) => (
+            <option
+              value={c.dial_code}
+              selected={c.code === defaultCountry.code}
+              data-code={c.code}
+              data-flag={c.flag}
+            >
+              {c.flag} {c.name} ({c.dial_code})
+            </option>
+          ))
+        }
+      </optgroup>
+      <optgroup label={allCountriesGroupLabel}>
+        {
+          otherCountries.map((c) => (
+            <option
+              value={c.dial_code}
+              selected={c.code === defaultCountry.code}
+              data-code={c.code}
+              data-flag={c.flag}
+            >
+              {c.flag} {c.name} ({c.dial_code})
+            </option>
+          ))
+        }
+      </optgroup>
+    </select>
+
+    <!-- Hidden Input For Syncing Selected ISO Code -->
+    <input
+      type="hidden"
+      name={`${name}-country-iso`}
+      class="phone-iso-hidden"
+      value={defaultCountry.code}
+    />
+
+    <!-- Phone Number Input -->
+    <input
+      type="tel"
+      id={id}
+      name={name}
+      class="form-control phone-number-input"
+      placeholder={placeholder}
+      required={required}
+      aria-required={required ? "true" : undefined}
+      autocomplete="tel-national"
+    />
+  </div>
+</div>
+
+<style>
+  .phone-input-component {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    position: relative;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-navy, #0c1e43);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .required-star {
+    color: #e53e3e;
+    font-weight: 700;
+  }
+
+  .phone-input-group {
+    display: flex;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Combobox trigger & wrapper */
+  .phone-combobox-wrapper {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .phone-combobox-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 48px;
+    padding: 0 12px;
+    background-color: #f8fafc;
+    border: 1px solid var(--border-light, #e2e8f0);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--primary-navy, #0c1e43);
+    cursor: pointer;
+    transition: var(--transition, all 0.2s ease);
+    user-select: none;
+  }
+
+  .phone-combobox-btn:hover {
+    background-color: #f1f5f9;
+    color: var(--accent-blue, #0067b8);
+  }
+
+  .phone-combobox-btn:focus-visible {
+    outline: 2px solid var(--accent-blue, #0067b8);
+    outline-offset: -1px;
+    z-index: 3;
+  }
+
+  .phone-flag {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .phone-dial-code {
+    letter-spacing: 0.02em;
+  }
+
+  .phone-chevron {
+    color: #64748b;
+    transition: transform 0.2s ease;
+  }
+
+  .phone-combobox-btn[aria-expanded="true"] .phone-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Popover */
+  .phone-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 320px;
+    max-width: 90vw;
+    background: #ffffff;
+    border: 1px solid var(--border-light, #e2e8f0);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(12, 30, 67, 0.15);
+    z-index: 100;
+    overflow: hidden;
+    animation: popoverFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes popoverFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .phone-search-box {
+    position: relative;
+    padding: 10px 12px;
+    border-bottom: 1px solid #edf2f7;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 22px;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+
+  .phone-search-input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: #1e293b;
+    background: #ffffff;
+    transition: border-color 0.2s ease;
+  }
+
+  .phone-search-input:focus {
+    outline: none;
+    border-color: var(--accent-blue, #0067b8);
+    box-shadow: 0 0 0 2px rgba(0, 103, 184, 0.15);
+  }
+
+  .phone-list-scroll {
+    max-height: 240px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px 0;
+  }
+
+  .phone-list-group-title {
+    padding: 8px 14px 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+  }
+
+  .phone-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: #334155;
+    transition: background-color 0.15s ease;
+  }
+
+  .phone-option:hover,
+  .phone-option:focus-visible,
+  .phone-option.highlighted {
+    background-color: #f1f5f9;
+    color: var(--primary-navy, #0c1e43);
+    outline: none;
+  }
+
+  .phone-option.selected {
+    background-color: #eff6ff;
+    color: var(--accent-blue, #0067b8);
+    font-weight: 600;
+  }
+
+  .opt-flag {
+    font-size: 1.1rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .opt-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .opt-dial {
+    font-size: 0.82rem;
+    color: #64748b;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .phone-option.selected .opt-dial {
+    color: var(--accent-blue, #0067b8);
+  }
+
+  /* Phone number text input */
+  .phone-number-input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border-light, #e2e8f0);
+    border-radius: 0 8px 8px 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background-color: #ffffff;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .phone-number-input:focus {
+    outline: none;
+    border-color: var(--accent-blue, #0067b8);
+    box-shadow: 0 0 0 3px rgba(0, 103, 184, 0.12);
+    z-index: 2;
+  }
+
+  /* Native Mobile Select: hidden on desktop */
+  .phone-native-select {
+    display: none;
+  }
+
+  /* Mobile screen adaptation (< 640px) */
+  @media (max-width: 640px) {
+    /* Hide desktop popover, enable native select over the button */
+    .phone-popover {
+      display: none !important;
+    }
+
+    .phone-native-select {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 105px;
+      height: 48px;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 4;
+    }
+  }
+</style>

@@ -1,0 +1,762 @@
+/* ==========================================================================
+   Claim Notification Form Styles
+   Euro-Center Design System
+   ========================================================================== */
+
+.claim-page {
+  background-color: #f8fafc;
+  min-height: 100vh;
+  padding: 40px 0 100px;
+}
+
+/* Header section */
+.claim-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+.claim-badge {
+  display: inline-block;
+  background-color: rgba(0, 103, 184, 0.08);
+  color: var(--accent-blue, #0067b8);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+/* Language Switcher */
+.claim-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #ffffff;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light, #e2e8f0);
+  box-shadow: 0 2px 6px rgba(12, 30, 67, 0.04);
+  margin-bottom: 20px;
+}
+
+.lang-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-body, #4a5568);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.lang-switch-btn:hover {
+  color: var(--primary-navy, #0c1e43);
+  background-color: #f1f5f9;
+}
+
+.lang-switch-btn.active {
+  background-color: var(--primary-navy, #0c1e43);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(12, 30, 67, 0.15);
+}
+
+.lang-switch-btn.active .lang-flag {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+/* Thai language font enhancements */
+:lang(th),
+.lang-th {
+  font-family:
+    var(--font-family), "Sarabun", "Noto Sans Thai", "Thonburi", system-ui,
+    sans-serif;
+  line-height: 1.7;
+}
+
+.lang-th .claim-title {
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+.claim-title {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  color: var(--royal-blue, #254189);
+  margin-bottom: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.claim-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-body, #4a5568);
+  line-height: 1.6;
+}
+
+/* Form Container & Layout */
+.claim-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.claim-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Stepper / Quick Navigation Pills */
+.claim-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 24px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 24px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-body, #4a5568);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: var(--transition, all 0.2s ease);
+}
+
+.step-pill:hover,
+.step-pill.active {
+  border-color: var(--accent-blue, #0067b8);
+  color: var(--accent-blue, #0067b8);
+  background-color: #eff6ff;
+}
+
+.step-pill-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.step-pill:hover .step-pill-num,
+.step-pill.active .step-pill-num {
+  background-color: var(--accent-lime, #cbd61d);
+  color: var(--primary-navy, #0c1e43);
+}
+
+/* Card Sections */
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 4px 16px rgba(12, 30, 67, 0.03);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+  position: relative;
+}
+
+.form-card:hover {
+  box-shadow: 0 8px 24px rgba(12, 30, 67, 0.06);
+}
+
+.form-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-badge-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--primary-navy, #0c1e43);
+  color: var(--accent-lime, #cbd61d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.form-card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary-navy, #0c1e43);
+  margin: 0;
+}
+
+/* "Same as Policy Holder" Action Button */
+.btn-copy-same {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #f0f7ff;
+  border: 1px solid #bae0fd;
+  color: var(--accent-blue, #0067b8);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copy-same:hover {
+  background-color: var(--accent-blue, #0067b8);
+  color: #ffffff;
+  border-color: var(--accent-blue, #0067b8);
+  transform: translateY(-1px);
+}
+
+.btn-copy-same:active {
+  transform: translateY(0);
+}
+
+/* Copy notification toast/badge */
+.copy-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: #16a34a;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all 0.2s ease;
+}
+
+.copy-feedback.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Grids */
+.form-grid-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.form-grid-policyholder-row2 {
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr 2.2fr;
+  gap: 20px;
+}
+
+.form-grid-address {
+  display: grid;
+  grid-template-columns: 140px 1fr 1fr;
+  gap: 20px;
+}
+
+.form-row {
+  margin-bottom: 20px;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+/* Form Groups & Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-navy, #0c1e43);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required-star {
+  color: #e53e3e;
+  font-weight: 700;
+}
+
+.form-control {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background-color: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-control:hover {
+  border-color: #cbd5e1;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-blue, #0067b8);
+  box-shadow: 0 0 0 3px rgba(0, 103, 184, 0.12);
+}
+
+.form-control::placeholder {
+  color: #94a3b8;
+}
+
+.form-control.is-invalid {
+  border-color: #dc2626;
+  background-color: #fffaf0;
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.5 1.75L6 6.25L10.5 1.75' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 110px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* Radio Button Tiles / Segmented controls */
+.radio-tile-group {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.radio-tile-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-body, #4a5568);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.radio-tile-label:hover {
+  background-color: #f1f5f9;
+  color: var(--primary-navy, #0c1e43);
+}
+
+.radio-tile-label:has(input:checked) {
+  background-color: #eff6ff;
+  border-color: var(--accent-blue, #0067b8);
+  color: var(--accent-blue, #0067b8);
+  box-shadow: 0 1px 3px rgba(0, 103, 184, 0.1);
+}
+
+.radio-tile-label input[type="radio"] {
+  accent-color: var(--accent-blue, #0067b8);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Acceptance terms card */
+.terms-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 14px;
+  padding: 24px 32px;
+  box-shadow: 0 4px 16px rgba(12, 30, 67, 0.03);
+}
+
+.terms-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--text-body, #4a5568);
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.terms-checkbox-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--accent-blue, #0067b8);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.terms-checkbox-label a {
+  color: var(--accent-blue, #0067b8);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.terms-checkbox-label a:hover {
+  color: var(--primary-navy, #0c1e43);
+}
+
+/* Submit Actions */
+.form-actions-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-submit-claim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--accent-lime, #cbd61d);
+  color: var(--primary-navy, #0c1e43);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 16px 48px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(203, 214, 29, 0.25);
+  transition: all 0.25s ease;
+  min-width: 260px;
+}
+
+.btn-submit-claim:hover:not(:disabled) {
+  background-color: #b3bd18;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(203, 214, 29, 0.35);
+}
+
+.btn-submit-claim:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-submit-claim:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(12, 30, 67, 0.2);
+  border-top-color: var(--primary-navy, #0c1e43);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-security-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   Success Screen Card
+   ========================================================================== */
+.claim-success-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: 16px;
+  padding: 48px 40px;
+  box-shadow: 0 12px 36px rgba(12, 30, 67, 0.08);
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+  animation: successFadeIn 0.35s ease;
+}
+
+@keyframes successFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.success-icon-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #ecfdf5;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.15);
+}
+
+.success-title {
+  font-size: 2rem;
+  color: var(--primary-navy, #0c1e43);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.success-desc {
+  font-size: 1.05rem;
+  color: var(--text-body, #4a5568);
+  max-width: 600px;
+  margin: 0 auto 28px;
+}
+
+.success-ref-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px 24px;
+  margin-bottom: 32px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ref-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ref-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-blue, #0067b8);
+  letter-spacing: 0.04em;
+}
+
+.success-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  text-align: left;
+  background-color: #f8fafc;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 32px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-k {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.summary-v {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-navy, #0c1e43);
+  word-break: break-word;
+}
+
+.success-next-steps {
+  text-align: left;
+  background-color: #f0fdf4;
+  border-left: 4px solid #10b981;
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 36px;
+}
+
+.success-next-steps h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #065f46;
+  margin-bottom: 6px;
+}
+
+.success-next-steps p {
+  font-size: 0.88rem;
+  color: #166534;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.success-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border: 1px solid var(--border-light, #e2e8f0);
+  background-color: #ffffff;
+  color: var(--primary-navy, #0c1e43);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary-link:hover {
+  border-color: var(--accent-blue, #0067b8);
+  color: var(--accent-blue, #0067b8);
+  background-color: #eff6ff;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 900px) {
+  .form-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid-policyholder-row2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-grid-policyholder-row2 .form-group:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .claim-page {
+    padding: 24px 0 60px;
+  }
+
+  .form-card {
+    padding: 20px 16px;
+  }
+
+  .terms-card {
+    padding: 20px 16px;
+  }
+
+  .claim-success-card {
+    padding: 32px 20px;
+  }
+
+  .form-grid-2,
+  .form-grid-3,
+  .form-grid-policyholder-row2,
+  .form-grid-address {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-grid-policyholder-row2 .form-group:last-child {
+    grid-column: span 1;
+  }
+
+  .form-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .btn-copy-same {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-submit-claim {
+    width: 100%;
+  }
+
+  .radio-tile-group {
+    width: 100%;
+  }
+
+  .radio-tile-label {
+    flex: 1;
+    justify-content: center;
+  }
+}

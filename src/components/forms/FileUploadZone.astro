@@ -1,0 +1,254 @@
+---
+interface Props {
+  id?: string;
+  name?: string;
+  maxFiles?: number;
+  maxSizeMb?: number;
+  acceptedTypes?: string;
+  uploadPromptLink?: string;
+  uploadPromptDrag?: string;
+  uploadHint?: string;
+  ariaLabel?: string;
+}
+
+const {
+  id = "claim-file-upload",
+  name = "user-attachment",
+  maxFiles = 3,
+  maxSizeMb = 2,
+  acceptedTypes = ".pdf,.txt,.jpg,.jpeg,.png,.webp,image/*,application/pdf,text/plain",
+  uploadPromptLink = "Click to upload",
+  uploadPromptDrag = "or drag and drop",
+  uploadHint = `PDF, TXT, or images (max ${maxFiles} files, up to ${maxSizeMb} MB each)`,
+  ariaLabel = "Upload documents: drag and drop files here or click to browse",
+} = Astro.props;
+---
+
+<div
+  class="file-upload-component"
+  id={`${id}-component`}
+  data-max-files={maxFiles}
+  data-max-size-mb={maxSizeMb}
+>
+  <div
+    class="file-dropzone"
+    id={`${id}-dropzone`}
+    tabindex="0"
+    role="button"
+    aria-label={ariaLabel}
+  >
+    <div class="dropzone-icon" aria-hidden="true">
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+    </div>
+    <div class="dropzone-text">
+      <p class="dropzone-title">
+        <span class="dropzone-link">{uploadPromptLink}</span>
+        {uploadPromptDrag}
+      </p>
+      <p class="dropzone-hint">{uploadHint}</p>
+    </div>
+    <input
+      type="file"
+      id={id}
+      name={name}
+      class="file-input-hidden"
+      accept={acceptedTypes}
+      multiple
+      aria-describedby={`${id}-hint`}
+    />
+  </div>
+
+  <!-- Validation Error message -->
+  <div class="file-upload-error" id={`${id}-error`} role="alert" hidden></div>
+
+  <!-- Selected Files List -->
+  <div class="file-list" id={`${id}-list`} aria-live="polite"></div>
+</div>
+
+<style>
+  .file-upload-component {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .file-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px 20px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition, all 0.2s ease);
+    position: relative;
+  }
+
+  .file-dropzone:hover,
+  .file-dropzone.dragover {
+    border-color: var(--accent-blue, #0067b8);
+    background-color: #f0f7ff;
+  }
+
+  .file-dropzone:focus-visible {
+    outline: 3px solid var(--accent-blue, #0067b8);
+    outline-offset: 2px;
+  }
+
+  .dropzone-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-blue, #0067b8);
+    box-shadow: 0 2px 8px rgba(12, 30, 67, 0.06);
+    margin-bottom: 12px;
+    transition: transform 0.2s ease;
+  }
+
+  .file-dropzone:hover .dropzone-icon {
+    transform: translateY(-2px);
+    background-color: var(--accent-lime, #cbd61d);
+    color: var(--primary-navy, #0c1e43);
+  }
+
+  .dropzone-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  .dropzone-link {
+    color: var(--accent-blue, #0067b8);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .dropzone-hint {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin: 0;
+  }
+
+  .file-input-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  .file-upload-error {
+    font-size: 0.85rem;
+    color: #dc2626;
+    background-color: #fef2f2;
+    border-left: 3px solid #dc2626;
+    padding: 8px 12px;
+    border-radius: 4px;
+  }
+
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  :global(.file-item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    animation: fileItemFade 0.2s ease;
+  }
+
+  @keyframes fileItemFade {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  :global(.file-item-left) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  :global(.file-item-icon) {
+    color: var(--accent-blue, #0067b8);
+    flex-shrink: 0;
+  }
+
+  :global(.file-item-info) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  :global(.file-item-name) {
+    font-weight: 600;
+    color: var(--primary-navy, #0c1e43);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+  }
+
+  :global(.file-item-size) {
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  :global(.file-remove-btn) {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  :global(.file-remove-btn:hover) {
+    background-color: #fee2e2;
+    color: #dc2626;
+  }
+</style>
