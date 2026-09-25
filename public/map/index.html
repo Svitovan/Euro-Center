@@ -6,7 +6,7 @@
     <title>Euro-Center Standalone SVG Offices Map</title>
 
     <!-- Custom CSS Stylesheet -->
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=15" />
   </head>
 
   <body>
@@ -14,6 +14,7 @@
       class="homepage-map"
       id="callUs"
       data-map-base="."
+      data-map-state="loading"
       aria-label="Euro-Center Global Offices Interactive Map"
     >
       <!-- Map Header: Headline and Toggle Switches -->
@@ -33,6 +34,7 @@
             role="tab"
             aria-selected="true"
             aria-controls="worldMap"
+            disabled
           >
             Euro-Center<br />Network
           </button>
@@ -42,6 +44,7 @@
             role="tab"
             aria-selected="false"
             aria-controls="worldMap"
+            disabled
           >
             Medical<br />Network
           </button>
@@ -148,6 +151,7 @@
 
           <svg
             id="worldMap"
+            aria-busy="true"
             viewBox="0 0 1000 392"
             width="100%"
             height="auto"
@@ -156,11 +160,57 @@
           >
             <!-- SVG country paths and office pins will be generated here -->
           </svg>
+          <div class="interactive-map__status" role="status" aria-atomic="true">
+            <p class="interactive-map__status-message">Loading map…</p>
+            <button type="button" class="interactive-map__retry" hidden>
+              Try again
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Custom Data and Controller Scripts -->
-    <script src="js/main.js?v=14"></script>
+    <!-- Load the standalone map immediately, with a retry if the controller fails. -->
+    <script>
+      (function () {
+        var map = document.querySelector(".homepage-map");
+        var status = map.querySelector(".interactive-map__status");
+        var message = status.querySelector(".interactive-map__status-message");
+        var retry = status.querySelector(".interactive-map__retry");
+        var requesting = false;
+        var controllerLoaded = false;
+
+        function loadController() {
+          if (requesting || controllerLoaded) return;
+          requesting = true;
+          map.setAttribute("data-map-state", "loading");
+          status.setAttribute("role", "status");
+          message.textContent = "Loading map…";
+          retry.hidden = true;
+
+          var script = document.createElement("script");
+          script.src = "js/main.js?v=15";
+          script.onload = function () {
+            requesting = false;
+            controllerLoaded = true;
+          };
+          script.onerror = function () {
+            requesting = false;
+            script.remove();
+            map.setAttribute("data-map-state", "error");
+            status.setAttribute("role", "alert");
+            message.textContent =
+              "The map could not be loaded. Please try again.";
+            retry.hidden = false;
+          };
+          document.body.appendChild(script);
+        }
+
+        retry.addEventListener("click", function () {
+          if (!controllerLoaded) loadController();
+        });
+        loadController();
+      })();
+    </script>
   </body>
 </html>

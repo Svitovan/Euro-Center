@@ -6,6 +6,12 @@ function initInteractiveMap() {
   var activeMapStyle = "grouped"; // "grouped" = Euro-Center Network, "simple" = Medical Network
   var currentZoomScale = 1;
   var mapRoot = document.querySelector(".homepage-map");
+  var statusEl = mapRoot && mapRoot.querySelector(".interactive-map__status");
+  var statusMessage =
+    statusEl && statusEl.querySelector(".interactive-map__status-message");
+  var retryButton =
+    statusEl && statusEl.querySelector(".interactive-map__retry");
+  var loading = false;
   var mapBasePath = mapRoot
     ? mapRoot.getAttribute("data-map-base") || "."
     : ".";
@@ -78,28 +84,71 @@ function initInteractiveMap() {
   }
 
   // --- 1. Async Data Fetching ---
+  if (retryButton) retryButton.addEventListener("click", initData);
   initData();
 
   async function initData() {
+    if (loading) return;
+    loading = true;
+    if (mapRoot) mapRoot.setAttribute("data-map-state", "loading");
+    if (mapSvg) mapSvg.setAttribute("aria-busy", "true");
+    if (statusEl) statusEl.removeAttribute("hidden");
+    if (statusEl) statusEl.setAttribute("role", "status");
+    if (statusMessage) statusMessage.textContent = "Loading map…";
+    if (retryButton) retryButton.hidden = true;
+
     try {
-      // Fetch JSON map data
-      var resPaths = await fetch(getMapUrl("map-paths.json"));
-      var resOffices = await fetch(getMapUrl("offices-structured.json"));
-      var resCountries = await fetch(getMapUrl("countries.json"));
-
-      if (resPaths.ok && resOffices.ok && resCountries.ok) {
-        mapPathsObj = await resPaths.json();
-        offices = await resOffices.json();
-        countries = await resCountries.json();
-      } else {
-        throw new Error("HTTP fetch failed");
+      var data = await Promise.all(
+        ["map-paths.json", "offices-structured.json", "countries.json"].map(
+          async function (file) {
+            var response = await fetch(getMapUrl(file));
+            if (!response.ok) {
+              throw new Error(file + ": HTTP " + response.status);
+            }
+            try {
+              return await response.json();
+            } catch (error) {
+              throw new Error(file + ": invalid JSON", { cause: error });
+            }
+          },
+        ),
+      );
+      if (
+        !data[0] ||
+        typeof data[0] !== "object" ||
+        Array.isArray(data[0]) ||
+        !Object.keys(data[0]).length ||
+        !Array.isArray(data[1]) ||
+        !Array.isArray(data[2])
+      ) {
+        throw new Error("Invalid map data structure");
       }
-    } catch (e) {
-      console.error("Euro-Center map: failed to load map data", e);
-      return;
+      mapPathsObj = data[0];
+      offices = data[1];
+      countries = data[2];
+      renderMap();
+      if (mapRoot) {
+        mapRoot.setAttribute("data-map-state", "ready");
+        mapRoot
+          .querySelectorAll(".homepage-map__switch_buttons button")
+          .forEach(function (button) {
+            button.disabled = false;
+          });
+      }
+      if (mapSvg) mapSvg.setAttribute("aria-busy", "false");
+      if (statusEl) statusEl.hidden = true;
+    } catch (error) {
+      console.error("Euro-Center map: failed to load map data", error);
+      if (mapRoot) mapRoot.setAttribute("data-map-state", "error");
+      if (mapSvg) mapSvg.setAttribute("aria-busy", "false");
+      if (statusEl) statusEl.setAttribute("role", "alert");
+      if (statusMessage)
+        statusMessage.textContent =
+          "The map could not be loaded. Please try again.";
+      if (retryButton) retryButton.hidden = false;
+    } finally {
+      loading = false;
     }
-
-    renderMap();
   }
 
   function renderMap() {

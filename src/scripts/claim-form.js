@@ -369,11 +369,11 @@ function initFileUpload() {
             <polyline points="14 2 14 8 20 8"></polyline>
           </svg>
           <div class="file-item-info">
-            <span class="file-item-name" title="${file.name}">${file.name}</span>
-            <span class="file-item-size">${sizeStr}</span>
+            <span class="file-item-name"></span>
+            <span class="file-item-size"></span>
           </div>
         </div>
-        <button type="button" class="file-remove-btn" data-index="${index}" aria-label="Remove ${file.name}">
+        <button type="button" class="file-remove-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -381,7 +381,15 @@ function initFileUpload() {
         </button>
       `;
 
-      item.querySelector(".file-remove-btn").addEventListener("click", () => {
+      const nameEl = item.querySelector(".file-item-name");
+      nameEl.textContent = file.name;
+      nameEl.title = file.name;
+      item.querySelector(".file-item-size").textContent = sizeStr;
+
+      const removeBtn = item.querySelector(".file-remove-btn");
+      removeBtn.dataset.index = String(index);
+      removeBtn.setAttribute("aria-label", `Remove ${file.name}`);
+      removeBtn.addEventListener("click", () => {
         attachedFiles.splice(index, 1);
         renderFileList();
       });

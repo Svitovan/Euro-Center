@@ -1,5 +1,6 @@
 ---
 import playIcon from "../assets/play-button.svg";
+import "../styles/modules/video.css";
 
 interface VideoSource {
   src: string;
@@ -22,7 +23,7 @@ const { sources, poster, label, class: className } = Astro.props;
     muted
     loop
     playsinline
-    preload="metadata"
+    preload="none"
     poster={poster}
     aria-label={label}
   >

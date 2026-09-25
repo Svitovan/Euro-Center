@@ -1,20 +1,5 @@
-/* Core Design System & Base Utilities */
+/* Global design system and shared layout */
 @import "./modules/base.css";
-
-/* Global Layout Components */
 @import "./modules/header.css";
 @import "./modules/footer.css";
-
-/* Shared Feature Components */
-@import "./modules/video.css";
-
-/* Page & Feature Modules */
-@import "./modules/home.css";
-@import "./modules/about.css";
-@import "./modules/services.css";
-@import "./modules/news.css";
-@import "./modules/career.css";
-@import "./modules/brochures.css";
-@import "./modules/privacy.css";
-@import "./modules/help.css";
-@import "./modules/claim-form.css";
+@import "./modules/common-pages.css";

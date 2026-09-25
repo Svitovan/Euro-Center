@@ -102,6 +102,8 @@ The embedded map is rendered on the homepage and uses static resources from `pub
 
 All offices use `dark-blue.svg` as their default pin. `pin-green.svg` is used only for the currently selected office.
 
+The embedded controller loads when the map approaches the viewport; the standalone page loads it immediately. Map JSON requests run in parallel, and both views offer a retry when loading fails. When changing map JS or CSS, update the `?v=` query on both embedded and standalone URLs so browsers do not reuse the previous version for up to a day.
+
 ### Updating office data
 
 Office data lives in a single source of truth: `public/map/offices-structured.json`. The map loads it (and the other JSON files) via `fetch()` at runtime, so no other data file needs to be kept in sync.
@@ -138,11 +140,12 @@ To maintain code consistency and prevent bad commits, the project enforces autom
 
 ### Code Quality Commands
 
-| Command          | Description                         |
-| ---------------- | ----------------------------------- |
-| `npm run lint`   | Run ESLint checks                   |
-| `npm run format` | Auto-format codebase using Prettier |
-| `npm run check`  | Run Astro TypeScript diagnostics    |
+| Command          | Description                                                    |
+| ---------------- | -------------------------------------------------------------- |
+| `npm run lint`   | Run ESLint checks                                              |
+| `npm run format` | Auto-format codebase using Prettier                            |
+| `npm run check`  | Run Astro TypeScript diagnostics                               |
+| `npm test`       | Build and test analytics consent on the homepage and NPS pages |
 
 ## Documentation
 

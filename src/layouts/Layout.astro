@@ -12,7 +12,6 @@ interface Props {
   type?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
-  disableAnalytics?: boolean;
   gaId?: string;
 }
 
@@ -23,7 +22,6 @@ const {
   type = "website",
   schema,
   noindex = false,
-  disableAnalytics = false,
   gaId,
 } = Astro.props;
 
@@ -174,8 +172,8 @@ const jsonLd = {
       set:html={JSON.stringify(jsonLd)}
     />
 
-    <!-- Google Analytics (GA4) with Consent Mode v2 -->
-    {!disableAnalytics && <GoogleAnalytics id={gaId} />}
+    <!-- Analytics loads only after consent -->
+    <GoogleAnalytics id={gaId} />
 
     <slot name="head" />
   </head>
@@ -186,7 +184,7 @@ const jsonLd = {
     <Header />
     <slot />
     <Footer />
-    {!disableAnalytics && <CookieConsent />}
+    <CookieConsent />
     <script src="../scripts/mobile-nav.js"></script>
   </body>
 </html>

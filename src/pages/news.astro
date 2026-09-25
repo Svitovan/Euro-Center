@@ -2,6 +2,7 @@
 import { getImage, Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import Layout from "../layouts/Layout.astro";
+import "../styles/modules/news.css";
 
 const entries = (await getCollection("news")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),

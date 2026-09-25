@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "check": "astro check",
+    "test": "npm run build && node --test tests/*.test.mjs",
     "prepare": "husky"
   },
   "lint-staged": {

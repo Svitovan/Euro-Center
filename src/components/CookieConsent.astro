@@ -75,11 +75,9 @@
         localStorage.setItem(STORAGE_KEY, status);
       } catch (e) {}
 
-      if (typeof window.gtag === "function") {
-        window.gtag("consent", "update", {
-          analytics_storage: status,
-        });
-      }
+      window.dispatchEvent(
+        new CustomEvent("ec:cookie-consent-change", { detail: status }),
+      );
     }
 
     function showBanner() {
@@ -95,7 +93,9 @@
     // Check if user has already decided
     const currentConsent = getConsent();
     if (!currentConsent) {
-      setTimeout(showBanner, 500);
+      setTimeout(() => {
+        if (!getConsent()) showBanner();
+      }, 500);
     }
 
     const acceptBtn = document.getElementById("cookie-accept-btn");

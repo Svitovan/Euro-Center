@@ -10,42 +10,58 @@ const isProd = import.meta.env.PROD;
 const shouldRender = (isProd || debug) && Boolean(id);
 ---
 
-{
-  shouldRender && (
-    <>
-      <script
-        is:inline
-        set:html={`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
+<script is:inline define:vars={{ id, shouldRender }}>
+  if (shouldRender) {
+    (function () {
+      const measurementId = id;
+      const disableKey = `ga-disable-${measurementId}`;
+      let initialized = false;
+      window[disableKey] = true;
 
-          var initialAnalyticsConsent = 'denied';
-          try {
-            if (localStorage.getItem('ec_cookie_consent') === 'granted') {
-              initialAnalyticsConsent = 'granted';
-            }
-          } catch (e) {}
+      window.addEventListener("ec:cookie-consent-change", function (event) {
+        if (event.detail === "granted") {
+          enableAnalytics();
+        } else {
+          window[disableKey] = true;
+          if (initialized) {
+            gtag("consent", "update", { analytics_storage: "denied" });
+          }
+        }
+      });
 
-          gtag('consent', 'default', {
-            'analytics_storage': initialAnalyticsConsent,
-            'ad_storage': 'denied',
-            'ad_user_data': 'denied',
-            'ad_personalization': 'denied'
-          });
-        `}
-      />
-      <script
-        is:inline
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
-      />
-      <script
-        is:inline
-        set:html={`
-          gtag('js', new Date());
-          gtag('config', '${id}');
-        `}
-      />
-    </>
-  )
-}
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+
+      function enableAnalytics() {
+        window[disableKey] = false;
+        if (initialized) {
+          gtag("consent", "update", { analytics_storage: "granted" });
+          return;
+        }
+
+        initialized = true;
+        window.dataLayer = window.dataLayer || [];
+        gtag("consent", "default", {
+          analytics_storage: "granted",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+        gtag("js", new Date());
+        gtag("config", measurementId);
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+        document.head.appendChild(script);
+      }
+
+      try {
+        if (localStorage.getItem("ec_cookie_consent") === "granted") {
+          enableAnalytics();
+        }
+      } catch (e) {}
+    })();
+  }
+</script>

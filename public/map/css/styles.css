@@ -137,7 +137,8 @@ body {
 #worldMap path.country:focus-visible,
 #worldMap image.pin:focus-visible,
 .btn-reset-selection:focus-visible,
-.interactive-map__zoom-btn:focus-visible {
+.interactive-map__zoom-btn:focus-visible,
+.interactive-map__retry:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -189,6 +190,54 @@ body {
   position: relative;
   overflow: hidden;
   touch-action: pan-x pan-y;
+}
+
+/* Keep loading and error feedback visible instead of an empty SVG. */
+.homepage-map:not([data-map-state="ready"]) .interactive-map__canvas {
+  min-height: 220px;
+}
+
+.homepage-map:not([data-map-state="ready"]) #worldMap {
+  visibility: hidden;
+}
+
+.homepage-map:not([data-map-state="ready"]) .interactive-map__zoom-controls {
+  display: none;
+}
+
+.interactive-map__status {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: #ffffff;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-align: center;
+}
+
+.interactive-map__status[hidden],
+.interactive-map__retry[hidden] {
+  display: none;
+}
+
+.interactive-map__retry {
+  background: var(--color-primary);
+  border: 0;
+  border-radius: 20px;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  padding: 10px 22px;
+}
+
+.interactive-map__retry:hover {
+  background: #254189;
 }
 
 /* Map Zoom Controls */
