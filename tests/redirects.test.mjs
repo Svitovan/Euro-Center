@@ -209,4 +209,51 @@ test("trailingSlash configuration and SEO protections are enforced", () => {
   assert.doesNotMatch(homeHtml, /href="\/privacy"/);
 });
 
+test("staticwebapp.config.json defines valid 301 redirects for legacy language pages (DE, FR, ES)", () => {
+  const configPath = new URL(
+    "../public/staticwebapp.config.json",
+    import.meta.url,
+  );
+  const config = JSON.parse(readFileSync(configPath, "utf8"));
+  const routes = config.routes || [];
+
+  const expectedLanguageRoutes = [
+    { route: "/de/about-us-de*", redirect: "/about/", statusCode: 301 },
+    { route: "/de/our-services-de*", redirect: "/services/", statusCode: 301 },
+    { route: "/de*", redirect: "/", statusCode: 301 },
+    { route: "/fr/about-us-fr*", redirect: "/about/", statusCode: 301 },
+    { route: "/fr/our-services-fr*", redirect: "/services/", statusCode: 301 },
+    { route: "/fr*", redirect: "/", statusCode: 301 },
+    { route: "/about-us-es*", redirect: "/about/", statusCode: 301 },
+    { route: "/homepage-es*", redirect: "/", statusCode: 301 },
+  ];
+
+  for (const expected of expectedLanguageRoutes) {
+    const match = routes.find((r) => r.route === expected.route);
+    assert.ok(match, `Route ${expected.route} must be configured`);
+    assert.strictEqual(match.redirect, expected.redirect);
+    assert.strictEqual(match.statusCode, expected.statusCode);
+  }
+
+  // Ensure more specific routes precede catch-all wildcards
+  const routeIndices = routes.map((r) => r.route);
+  assert.ok(
+    routeIndices.indexOf("/de/about-us-de*") < routeIndices.indexOf("/de*"),
+    "/de/about-us-de* must precede /de*",
+  );
+  assert.ok(
+    routeIndices.indexOf("/de/our-services-de*") < routeIndices.indexOf("/de*"),
+    "/de/our-services-de* must precede /de*",
+  );
+  assert.ok(
+    routeIndices.indexOf("/fr/about-us-fr*") < routeIndices.indexOf("/fr*"),
+    "/fr/about-us-fr* must precede /fr*",
+  );
+  assert.ok(
+    routeIndices.indexOf("/fr/our-services-fr*") < routeIndices.indexOf("/fr*"),
+    "/fr/our-services-fr* must precede /fr*",
+  );
+});
+
+
 
