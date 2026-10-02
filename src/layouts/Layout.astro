@@ -14,6 +14,7 @@ interface Props {
   noindex?: boolean;
   gaId?: string;
   is404?: boolean;
+  lang?: string;
 }
 
 const {
@@ -25,6 +26,7 @@ const {
   noindex = false,
   gaId,
   is404 = false,
+  lang = "en",
 } = Astro.props;
 
 const siteName = "Euro-Center";
@@ -81,7 +83,7 @@ if (!is404) {
     url: canonicalURL.href,
     name: formattedTitle,
     description: description,
-    inLanguage: "en-US",
+    inLanguage: lang === "en" ? "en-US" : lang,
     isPartOf: {
       "@id": "https://www.euro-center.com/#website",
     },
@@ -122,10 +124,18 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": baseSchemaGraph,
 };
+const ogLocales: Record<string, string> = {
+  en: "en_US",
+  th: "th_TH",
+  cs: "cs_CZ",
+  es: "es_ES",
+  bg: "bg_BG",
+};
+const ogLocale = ogLocales[lang] || "en_US";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -160,7 +170,7 @@ const jsonLd = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={formattedTitle} />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale} />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />

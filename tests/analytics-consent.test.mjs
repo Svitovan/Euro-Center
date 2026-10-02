@@ -174,3 +174,34 @@ for (const [page, id] of pages) {
     assert.equal(granted.bannerVisible, false);
   });
 }
+
+test("cookie consent banner provides direct hyperlink to Privacy Policy (GDPR-01)", () => {
+  const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+  assert.match(
+    html,
+    /<a\b[^>]*href="\/privacy\/"[^>]*class="cookie-banner__link"[^>]*>Privacy Policy<\/a>/,
+    "Cookie banner must include a direct link to the Privacy Policy with class cookie-banner__link",
+  );
+});
+
+test("multilingual pages render appropriate html lang attributes (A11Y-01 / WCAG 3.1.1)", () => {
+  const langExpectations = [
+    { page: "index.html", lang: "en" },
+    { page: "new-claim-form-th/index.html", lang: "th" },
+    { page: "nps-060/index.html", lang: "cs" },
+    { page: "nps-100/index.html", lang: "es" },
+    { page: "chat-158/index.html", lang: "bg" },
+  ];
+
+  for (const { page, lang } of langExpectations) {
+    const html = readFileSync(new URL(`../dist/${page}`, import.meta.url), "utf8");
+    const langMatch = html.match(/<html\b[^>]*\blang="([^"]+)"/);
+    assert.ok(langMatch, `${page} must include an html lang attribute`);
+    assert.strictEqual(
+      langMatch[1],
+      lang,
+      `${page} must have lang="${lang}", got "${langMatch[1]}"`,
+    );
+  }
+});
+
