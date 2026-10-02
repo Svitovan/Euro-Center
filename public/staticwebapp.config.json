@@ -42,47 +42,6 @@
       "statusCode": 301
     },
     {
-      "comment": "301 Redirects: Legacy WordPress localized language pages (DE, FR, ES) to English counterparts",
-      "route": "/de/about-us-de*",
-      "redirect": "/about",
-      "statusCode": 301
-    },
-    {
-      "route": "/de/our-services-de*",
-      "redirect": "/services",
-      "statusCode": 301
-    },
-    {
-      "route": "/de*",
-      "redirect": "/",
-      "statusCode": 301
-    },
-    {
-      "route": "/fr/about-us-fr*",
-      "redirect": "/about",
-      "statusCode": 301
-    },
-    {
-      "route": "/fr/our-services-fr*",
-      "redirect": "/services",
-      "statusCode": 301
-    },
-    {
-      "route": "/fr*",
-      "redirect": "/",
-      "statusCode": 301
-    },
-    {
-      "route": "/about-us-es*",
-      "redirect": "/about",
-      "statusCode": 301
-    },
-    {
-      "route": "/homepage-es*",
-      "redirect": "/",
-      "statusCode": 301
-    },
-    {
       "comment": "301 Redirects: Legacy WordPress sitemaps",
       "route": "/wp-sitemap.xml*",
       "redirect": "/sitemap-index.xml",
