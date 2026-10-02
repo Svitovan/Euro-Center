@@ -5,6 +5,7 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.euro-center.com",
+  trailingSlash: "always",
   integrations: [
     sitemap({
       filter: (page) =>

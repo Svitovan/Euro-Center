@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /map/index.html
 
 Sitemap: https://www.euro-center.com/sitemap-index.xml

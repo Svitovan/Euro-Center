@@ -129,3 +129,84 @@ test("staticwebapp.config.json defines HTTP 404 responseOverrides and claim form
   assert.strictEqual(careersRedirect.statusCode, 301);
 });
 
+test("trailingSlash configuration and SEO protections are enforced", () => {
+  const configPath = new URL(
+    "../public/staticwebapp.config.json",
+    import.meta.url,
+  );
+  const config = JSON.parse(readFileSync(configPath, "utf8"));
+  assert.strictEqual(
+    config.trailingSlash,
+    "always",
+    "trailingSlash must be set to 'always' in staticwebapp.config.json",
+  );
+
+  // SEO-02: Standalone map page has noindex meta and robots.txt disallow rule
+  const mapHtml = readFileSync(
+    new URL("../dist/map/index.html", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    mapHtml,
+    /<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*\/?>/i,
+    "dist/map/index.html must include noindex, nofollow meta tag",
+  );
+
+  const robotsTxt = readFileSync(
+    new URL("../dist/robots.txt", import.meta.url),
+    "utf8",
+  );
+  assert.match(
+    robotsTxt,
+    /Disallow:\s*\/map\/index\.html/,
+    "robots.txt must disallow /map/index.html",
+  );
+  assert.doesNotMatch(
+    robotsTxt,
+    /Disallow:\s*\/map\/\s*$/,
+    "robots.txt must NOT disallow the entire /map/ folder to preserve assets for the homepage",
+  );
+
+  // SEO-03: 404 page does not inject canonical tag or BreadcrumbList schema
+  const notFoundHtml = readFileSync(
+    new URL("../dist/404.html", import.meta.url),
+    "utf8",
+  );
+  assert.doesNotMatch(
+    notFoundHtml,
+    /<link\b[^>]*rel="canonical"/i,
+    "dist/404.html must not include a canonical link tag",
+  );
+  assert.doesNotMatch(
+    notFoundHtml,
+    /"BreadcrumbList"/,
+    "dist/404.html must not include BreadcrumbList schema",
+  );
+  assert.doesNotMatch(
+    notFoundHtml,
+    /"@type"\s*:\s*"WebPage"/,
+    "dist/404.html must not include WebPage schema for 404",
+  );
+
+  // SEO-01: Header and footer links must have trailing slashes
+  const homeHtml = readFileSync(
+    new URL("../dist/index.html", import.meta.url),
+    "utf8",
+  );
+  assert.match(homeHtml, /href="\/about\/"/);
+  assert.match(homeHtml, /href="\/services\/"/);
+  assert.match(homeHtml, /href="\/help\/"/);
+  assert.match(homeHtml, /href="\/news\/"/);
+  assert.match(homeHtml, /href="\/brochures\/"/);
+  assert.match(homeHtml, /href="\/career\/"/);
+  assert.match(homeHtml, /href="\/privacy\/"/);
+  assert.doesNotMatch(homeHtml, /href="\/about"/);
+  assert.doesNotMatch(homeHtml, /href="\/services"/);
+  assert.doesNotMatch(homeHtml, /href="\/help"/);
+  assert.doesNotMatch(homeHtml, /href="\/news"/);
+  assert.doesNotMatch(homeHtml, /href="\/brochures"/);
+  assert.doesNotMatch(homeHtml, /href="\/career"/);
+  assert.doesNotMatch(homeHtml, /href="\/privacy"/);
+});
+
+
