@@ -25,6 +25,7 @@ const newsSchema = {
       headline: item.data.title,
       description: item.data.description || item.data.title,
       datePublished: item.data.pubDate.toISOString(),
+      mainEntityOfPage: `https://www.euro-center.com/news/#${item.id}`,
       image: new URL(
         item.image.src,
         Astro.site || "https://www.euro-center.com",
@@ -55,7 +56,7 @@ const newsSchema = {
         <div class="news-list">
           {
             news.map((item) => (
-              <article class="news-card">
+              <article class="news-card" id={item.id}>
                 <div class="news-card__heading">
                   <h2>{item.data.title}</h2>
                   <time datetime={item.data.pubDate.toISOString()}>
