@@ -83,11 +83,6 @@
       "statusCode": 301
     },
     {
-      "route": "/about-us-es*",
-      "redirect": "/about/",
-      "statusCode": 301
-    },
-    {
       "route": "/homepage-es*",
       "redirect": "/",
       "statusCode": 301

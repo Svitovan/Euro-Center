@@ -224,7 +224,6 @@ test("staticwebapp.config.json defines valid 301 redirects for legacy language p
     { route: "/fr/about-us-fr*", redirect: "/about/", statusCode: 301 },
     { route: "/fr/our-services-fr*", redirect: "/services/", statusCode: 301 },
     { route: "/fr*", redirect: "/", statusCode: 301 },
-    { route: "/about-us-es*", redirect: "/about/", statusCode: 301 },
     { route: "/homepage-es*", redirect: "/", statusCode: 301 },
   ];
 
@@ -234,6 +233,11 @@ test("staticwebapp.config.json defines valid 301 redirects for legacy language p
     assert.strictEqual(match.redirect, expected.redirect);
     assert.strictEqual(match.statusCode, expected.statusCode);
   }
+
+  // Verify /about-us* handles /about-us and /about-us-es
+  const aboutMatch = routes.find((r) => r.route === "/about-us*");
+  assert.ok(aboutMatch, "Route /about-us* must be configured");
+  assert.strictEqual(aboutMatch.redirect, "/about/");
 
   // Ensure more specific routes precede catch-all wildcards
   const routeIndices = routes.map((r) => r.route);
@@ -253,6 +257,21 @@ test("staticwebapp.config.json defines valid 301 redirects for legacy language p
     routeIndices.indexOf("/fr/our-services-fr*") < routeIndices.indexOf("/fr*"),
     "/fr/our-services-fr* must precede /fr*",
   );
+
+  // SWA Validation Check: Ensure no subsequent route is covered/shadowed by an earlier wildcard route
+  for (let i = 0; i < routes.length; i++) {
+    const r1 = routes[i];
+    if (!r1.route || !r1.route.endsWith("*")) continue;
+    const prefix = r1.route.slice(0, -1);
+    for (let j = i + 1; j < routes.length; j++) {
+      const r2 = routes[j];
+      if (!r2.route) continue;
+      assert.ok(
+        !r2.route.startsWith(prefix),
+        `Route ${r2.route} at index ${j} is shadowed by earlier wildcard route ${r1.route} at index ${i}`,
+      );
+    }
+  }
 });
 
 
