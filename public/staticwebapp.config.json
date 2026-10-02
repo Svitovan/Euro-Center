@@ -11,7 +11,6 @@
   },
   "routes": [
     {
-      "comment": "301 Redirects: Migrated WordPress pages and changed slugs",
       "route": "/about-us*",
       "redirect": "/about/",
       "statusCode": 301
@@ -52,7 +51,6 @@
       "statusCode": 301
     },
     {
-      "comment": "301 Redirects: Legacy WordPress localized language pages (DE, FR, ES) to English counterparts",
       "route": "/de/about-us-de*",
       "redirect": "/about/",
       "statusCode": 301
@@ -88,7 +86,6 @@
       "statusCode": 301
     },
     {
-      "comment": "301 Redirects: Legacy WordPress sitemaps",
       "route": "/wp-sitemap.xml*",
       "redirect": "/sitemap-index.xml",
       "statusCode": 301
@@ -99,7 +96,6 @@
       "statusCode": 301
     },
     {
-      "comment": "301 Redirects: Legacy WordPress PDF policies and certificates",
       "route": "/wp-content/uploads/2022/10/new_Privacy_Policy_Bangkok.pdf*",
       "redirect": "/docs/privacy-policy/new_Privacy_Policy_Bangkok.pdf",
       "statusCode": 301
@@ -130,7 +126,6 @@
       "statusCode": 301
     },
     {
-      "comment": "301 Redirects: Legacy WordPress news and report PDFs",
       "route": "/wp-content/uploads/2023/04/MMB_Health_Trends_2023.pdf*",
       "redirect": "/news/MMB_Health_Trends_2023.pdf",
       "statusCode": 301
@@ -156,7 +151,6 @@
       "statusCode": 301
     },
     {
-      "comment": "301 Redirects: Legacy WordPress brochures",
       "route": "/wp-content/uploads/Brochures/2026/General-brochures-2026/English/EC_2026_GENERAL_ENG_online.pdf*",
       "redirect": "/docs/brochures/eng/EC_2026_GENERAL_ENG_online.pdf",
       "statusCode": 301
@@ -207,48 +201,41 @@
       "statusCode": 301
     },
     {
-      "comment": "301 Redirects: Catch-all for unmapped legacy WordPress uploads to brochures",
       "route": "/wp-content/uploads/*",
       "redirect": "/brochures/",
       "statusCode": 301
     },
     {
-      "comment": "NPS survey pages need Microsoft Forms iframe and Google Tag Manager / Google Analytics",
       "route": "/nps-*",
       "headers": {
         "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://forms.office.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
       }
     },
     {
-      "comment": "Chat pages need a relaxed CSP: TrueEngage widget (asset.trueengage.com + its runtime APIs) alongside the Genesys domains and Google Analytics",
       "route": "/chat-*",
       "headers": {
         "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de https://asset.trueengage.com https://cdn.jsdelivr.net https://webrtc.github.io https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.fontshare.com https://asset.trueengage.com https://cdn.jsdelivr.net; img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de https://*.trueengage.com https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' data:; font-src 'self' https://apps.mypurecloud.de https://fonts.gstatic.com https://*.fontshare.com; connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de https://*.trueengage.com https://api.ipify.org https://cdn.jsdelivr.net https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://apps.mypurecloud.de; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
       }
     },
     {
-      "comment": "Astro build output is content-hashed, so it can be cached forever",
       "route": "/_astro/*",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
       }
     },
     {
-      "comment": "Self-hosted web fonts - effectively never change",
       "route": "/fonts/*",
       "headers": {
         "Cache-Control": "public, max-age=31536000"
       }
     },
     {
-      "comment": "Map pins/assets rarely change",
       "route": "/map/assets/*",
       "headers": {
         "Cache-Control": "public, max-age=604800"
       }
     },
     {
-      "comment": "Map JS/CSS are not hashed - short TTL so deploy updates propagate within a day",
       "route": "/map/js/*",
       "headers": {
         "Cache-Control": "public, max-age=86400"
@@ -261,35 +248,30 @@
       }
     },
     {
-      "comment": "Map JSON is fetched at runtime and is the single source of truth - keep short TTL. Content-Type for .json is served natively by SWA",
       "route": "/map/*",
       "headers": {
         "Cache-Control": "public, max-age=3600"
       }
     },
     {
-      "comment": "Videos are large static files - cache for a week",
       "route": "/video/*",
       "headers": {
         "Cache-Control": "public, max-age=604800"
       }
     },
     {
-      "comment": "PDF documents - cache for a week",
       "route": "/docs/*",
       "headers": {
         "Cache-Control": "public, max-age=604800"
       }
     },
     {
-      "comment": "News PDF reports - cache for a week",
       "route": "/news/*.pdf",
       "headers": {
         "Cache-Control": "public, max-age=604800"
       }
     },
     {
-      "comment": "Favicons and OG image - cache for a week",
       "route": "/favicon*",
       "headers": {
         "Cache-Control": "public, max-age=604800"
