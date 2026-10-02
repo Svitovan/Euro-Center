@@ -236,7 +236,8 @@
       }
     },
     {
-      "route": "/news/*",
+      "comment": "News PDF reports - cache for a week",
+      "route": "/news/*.pdf",
       "headers": {
         "Cache-Control": "public, max-age=604800"
       }
