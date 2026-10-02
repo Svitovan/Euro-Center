@@ -484,13 +484,25 @@ function initFormSubmission() {
   const submitBtn = document.getElementById("submit-claim-btn");
   const resetBtn = document.getElementById("btn-submit-another-claim");
 
-  if (!form || !successCard) return;
+  if (!form) return;
 
   const isThai =
     document.documentElement.lang === "th" ||
     document.body.classList.contains("lang-th") ||
     window.location.pathname.includes("-th");
-  const originalSubmitHtml = submitBtn ? submitBtn.innerHTML : "";
+
+  // Keep success card hidden unconditionally to prevent false confirmation
+  if (successCard) {
+    successCard.setAttribute("hidden", "");
+    successCard.style.display = "none";
+  }
+
+  // Disable submit button explicitly as a temporary safeguard
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.setAttribute("aria-disabled", "true");
+    submitBtn.classList.add("btn-submit-claim--disabled");
+  }
 
   // Set today's date as maximum for Date of Birth & Trip Start
   const today = new Date().toISOString().split("T")[0];
@@ -509,118 +521,46 @@ function initFormSubmission() {
     });
   }
 
-  form.addEventListener("submit", async (e) => {
+  // Block submission and prevent any simulated success
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
+    e.stopPropagation();
 
-    // Check HTML5 validity
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      const firstInvalid = form.querySelector(":invalid");
-      if (firstInvalid) {
-        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
-        firstInvalid.focus();
+    if (successCard) {
+      successCard.setAttribute("hidden", "");
+      successCard.style.display = "none";
+    }
+
+    const disabledAlert = document.getElementById(
+      "claim-submission-disabled-alert",
+    );
+    if (disabledAlert) {
+      disabledAlert.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (typeof disabledAlert.focus === "function") {
+        disabledAlert.focus();
       }
-      return;
-    }
-
-    // Trip dates logical validation
-    if (
-      tripStartInput &&
-      tripEndInput &&
-      tripStartInput.value &&
-      tripEndInput.value
-    ) {
-      if (new Date(tripEndInput.value) < new Date(tripStartInput.value)) {
-        alert(
-          isThai
-            ? "วันสิ้นสุดการเดินทางต้องไม่อยู่ก่อนวันเริ่มเดินทาง"
-            : "Trip End date cannot be earlier than Trip Start date.",
-        );
-        tripEndInput.focus();
-        return;
-      }
-    }
-
-    // Set loading state
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = `
-        <span class="btn-spinner" aria-hidden="true"></span>
-        <span>${isThai ? "กำลังส่งข้อมูล..." : "Submitting claim..."}</span>
-      `;
-    }
-
-    // Collect data for the summary screen
-    const policyHolderName =
-      `${document.getElementById("policyHolder-name")?.value || ""} ${document.getElementById("policyHolder-surname")?.value || ""}`.trim();
-    const claimantName =
-      `${document.getElementById("claimant-name")?.value || ""} ${document.getElementById("claimant-surname")?.value || ""}`.trim();
-    const insuranceCompany =
-      document.getElementById("insurance-company")?.value ||
-      (isThai ? "ไม่มีข้อมูล" : "N/A");
-    const policyNumber =
-      document.getElementById("policy-number")?.value ||
-      (isThai ? "ไม่มีข้อมูล" : "N/A");
-    const destCountry =
-      document.getElementById("destination-country")?.value ||
-      (isThai ? "ไม่มีข้อมูล" : "N/A");
-
-    // Simulate network delay (Option D: Mock submission)
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-
-    // Generate reference code: EC-CLM-2026-XXXXXX
-    const randomSix = Math.floor(100000 + Math.random() * 900000);
-    const refCode = `EC-CLM-${new Date().getFullYear()}-${randomSix}`;
-
-    // Fill summary fields
-    const refEl = document.getElementById("success-ref-code");
-    if (refEl) refEl.textContent = refCode;
-
-    const sHolder = document.getElementById("summary-policy-holder");
-    if (sHolder)
-      sHolder.textContent =
-        policyHolderName || (isThai ? "ไม่ระบุ" : "Not provided");
-
-    const sClaimant = document.getElementById("summary-claimant");
-    if (sClaimant) sClaimant.textContent = claimantName || policyHolderName;
-
-    const sInsurance = document.getElementById("summary-insurance");
-    if (sInsurance) sInsurance.textContent = insuranceCompany;
-
-    const sPolicy = document.getElementById("summary-policy-num");
-    if (sPolicy) sPolicy.textContent = policyNumber;
-
-    const sDest = document.getElementById("summary-destination");
-    if (sDest) sDest.textContent = destCountry;
-
-    const sTime = document.getElementById("summary-time");
-    if (sTime) {
-      sTime.textContent = new Date().toLocaleString(
-        isThai ? "th-TH" : "en-US",
-        {
-          dateStyle: "medium",
-          timeStyle: "short",
-        },
+    } else {
+      alert(
+        isThai
+          ? "การส่งแบบฟอร์มออนไลน์ถูกระงับชั่วคราว ข้อมูลจะไม่ถูกจัดส่ง กรุณาติดต่อ Euro-Center หรือบริษัทประกันภัยของท่านโดยตรง"
+          : "Online claim submission is temporarily disabled. Claims are not being transmitted. Please contact Euro-Center directly via email or telephone.",
       );
     }
-
-    // Switch view
-    form.style.display = "none";
-    const stepper = document.getElementById("claim-stepper-nav");
-    if (stepper) stepper.style.display = "none";
-    successCard.removeAttribute("hidden");
-    successCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    return false;
   });
 
-  // Reset & submit another
+  // Ensure reset button does not re-enable submission or show success
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       form.reset();
       if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalSubmitHtml;
+        submitBtn.disabled = true;
+        submitBtn.setAttribute("aria-disabled", "true");
       }
-      successCard.setAttribute("hidden", "");
+      if (successCard) {
+        successCard.setAttribute("hidden", "");
+        successCard.style.display = "none";
+      }
       form.style.display = "flex";
       const stepper = document.getElementById("claim-stepper-nav");
       if (stepper) stepper.style.display = "flex";

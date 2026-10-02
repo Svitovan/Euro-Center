@@ -11,7 +11,8 @@ export default defineConfig({
         !page.includes("/chat-") &&
         !page.includes("/nps-") &&
         !page.includes("/staff-form") &&
-        !page.includes("/holidays"),
+        !page.includes("/holidays") &&
+        !page.includes("/new-claim-form"),
     }),
   ],
   build: {
