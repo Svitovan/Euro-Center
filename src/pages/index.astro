@@ -16,7 +16,15 @@ import "../styles/modules/home.css";
   description="Euro-Center is a leading global provider of 24/7 medical assistance, travel assistance, and claims management services with 70,000+ medical facilities worldwide."
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href="/map/css/styles.css?v=15" />
+    <link
+      rel="preload"
+      href="/map/css/styles.css?v=15"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript
+      ><link rel="stylesheet" href="/map/css/styles.css?v=15" /></noscript
+    >
   </Fragment>
 
   <!-- Main Content -->

@@ -15,11 +15,17 @@ interface Vacancy {
   startDate: string;
   email: string;
   statusBadge?: string;
+  isOpenDefault?: boolean;
+  jobLocationAddress?: {
+    streetAddress?: string;
+    addressLocality: string;
+    addressRegion?: string;
+    addressCountry: string;
+  };
   intro: string[];
   highlightsTitle?: string;
   highlights: string[];
   requirements: string[];
-  isOpenDefault?: boolean;
 }
 
 const vacancies: Vacancy[] = rawVacancies;
@@ -46,10 +52,14 @@ const careerSchemas = vacancies.map((job) => ({
     "@type": "Place",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Pier Place, Foreshore",
-      addressLocality: "Cape Town",
-      addressRegion: "Western Cape",
-      addressCountry: "ZA",
+      ...(job.jobLocationAddress?.streetAddress && {
+        streetAddress: job.jobLocationAddress.streetAddress,
+      }),
+      addressLocality: job.jobLocationAddress?.addressLocality || "Cape Town",
+      ...(job.jobLocationAddress?.addressRegion && {
+        addressRegion: job.jobLocationAddress.addressRegion,
+      }),
+      addressCountry: job.jobLocationAddress?.addressCountry || "ZA",
     },
   },
 }));

@@ -5,6 +5,7 @@ interface Props {
   image?: string;
   imageAlt?: string;
   imageWidth?: number;
+  imageHeight?: number;
   description?: string;
   mobileBackground?: string;
 }
@@ -15,9 +16,13 @@ const {
   image,
   imageAlt = "",
   imageWidth,
+  imageHeight,
   description,
   mobileBackground,
 } = Astro.props;
+
+const imgWidth = imageWidth || 160;
+const imgHeight = imageHeight || imageWidth || 160;
 
 const imageStyle = imageWidth ? `width:${imageWidth}px` : undefined;
 ---
@@ -37,6 +42,8 @@ const imageStyle = imageWidth ? `width:${imageWidth}px` : undefined;
           class="chat-landing__image"
           src={image}
           alt={imageAlt}
+          width={imgWidth}
+          height={imgHeight}
           style={imageStyle}
           loading="eager"
         />

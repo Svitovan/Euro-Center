@@ -12,6 +12,12 @@
     "email": "hr.capetown@euro-center.com",
     "statusBadge": "Now Hiring",
     "isOpenDefault": true,
+    "jobLocationAddress": {
+      "streetAddress": "Pier Place, Foreshore",
+      "addressLocality": "Cape Town",
+      "addressRegion": "Western Cape",
+      "addressCountry": "ZA"
+    },
     "intro": [
       "We’re hiring German-speaking Assistance Coordinators at Euro-Center Cape Town! If you’re fluent in German and looking for a role where every day is different, this could be an opportunity worth exploring.",
       "As an <strong>International Assistance Coordinator</strong>, you’ll be at the heart of helping travellers when they need support most — coordinating assistance, communicating with policyholders, hospitals, medical professionals, ambulance services and partners around the world.",
@@ -44,6 +50,12 @@
     "email": "hr.capetown@euro-center.com",
     "statusBadge": "Now Hiring",
     "isOpenDefault": false,
+    "jobLocationAddress": {
+      "streetAddress": "Pier Place, Foreshore",
+      "addressLocality": "Cape Town",
+      "addressRegion": "Western Cape",
+      "addressCountry": "ZA"
+    },
     "intro": [
       "We’re hiring Spanish-speaking Assistance Coordinators at Euro-Center Cape Town! If you’re fluent in Spanish and looking for a role where every day is different, this could be an opportunity worth exploring.",
       "As an <strong>International Assistance Coordinator</strong>, you’ll be at the heart of helping travellers when they need support most — coordinating assistance, communicating with policyholders, hospitals, medical professionals, ambulance services and partners around the world.",
