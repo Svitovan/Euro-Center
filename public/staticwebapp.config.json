@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/staticwebapp.config.json",
   "trailingSlash": "auto",
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
@@ -9,6 +10,203 @@
     "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apps.mypurecloud.de https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://apps.mypurecloud.de https://api.mypurecloud.de https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; font-src 'self' https://apps.mypurecloud.de; connect-src 'self' https://*.mypurecloud.de wss://*.mypurecloud.de https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://apps.mypurecloud.de https://forms.office.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   },
   "routes": [
+    {
+      "comment": "301 Redirects: Migrated WordPress pages and changed slugs",
+      "route": "/about-us*",
+      "redirect": "/about/",
+      "statusCode": 301
+    },
+    {
+      "route": "/our-services*",
+      "redirect": "/services/",
+      "statusCode": 301
+    },
+    {
+      "route": "/general-ec-news*",
+      "redirect": "/news/",
+      "statusCode": 301
+    },
+    {
+      "route": "/videos*",
+      "redirect": "/help/",
+      "statusCode": 301
+    },
+    {
+      "route": "/claim-notification-form*",
+      "redirect": "/new-claim-form/",
+      "statusCode": 301
+    },
+    {
+      "route": "/contact-us*",
+      "redirect": "/#our-offices",
+      "statusCode": 301
+    },
+    {
+      "comment": "301 Redirects: Legacy WordPress localized language pages (DE, FR, ES) to English counterparts",
+      "route": "/de/about-us-de*",
+      "redirect": "/about",
+      "statusCode": 301
+    },
+    {
+      "route": "/de/our-services-de*",
+      "redirect": "/services",
+      "statusCode": 301
+    },
+    {
+      "route": "/de*",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/fr/about-us-fr*",
+      "redirect": "/about",
+      "statusCode": 301
+    },
+    {
+      "route": "/fr/our-services-fr*",
+      "redirect": "/services",
+      "statusCode": 301
+    },
+    {
+      "route": "/fr*",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/about-us-es*",
+      "redirect": "/about",
+      "statusCode": 301
+    },
+    {
+      "route": "/homepage-es*",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "comment": "301 Redirects: Legacy WordPress sitemaps",
+      "route": "/wp-sitemap.xml*",
+      "redirect": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "route": "/sitemap.xml*",
+      "redirect": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
+      "comment": "301 Redirects: Legacy WordPress PDF policies and certificates",
+      "route": "/wp-content/uploads/2022/10/new_Privacy_Policy_Bangkok.pdf*",
+      "redirect": "/docs/privacy-policy/new_Privacy_Policy_Bangkok.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/2022/10/new_Privacy_Policy_Prague.pdf*",
+      "redirect": "/docs/privacy-policy/new_Privacy_Policy_Prague.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/2022/10/new_Privacy_Policy_Sydney.pdf*",
+      "redirect": "/docs/privacy-policy/new_Privacy_Policy_Sydney.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/2022/10/new_Privacy_Polycy_Thailand.pdf*",
+      "redirect": "/docs/privacy-policy/new_Privacy_Polycy_Thailand.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/EC-ISO-9001.pdf*",
+      "redirect": "/docs/EC-ISO-9001.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/2025/04/Environmental-Policy.pdf*",
+      "redirect": "/docs/Environmental-Policy.pdf",
+      "statusCode": 301
+    },
+    {
+      "comment": "301 Redirects: Legacy WordPress news and report PDFs",
+      "route": "/wp-content/uploads/2023/04/MMB_Health_Trends_2023.pdf*",
+      "redirect": "/news/MMB_Health_Trends_2023.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/2023/04/gl-2023-mmb-health-trends-global-report.pdf*",
+      "redirect": "/news/gl-2023-mmb-health-trends-global-report.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/2024/aon-global-medical-trend-rates-report-2024.pdf*",
+      "redirect": "/news/aon-global-medical-trend-rates-report-2024.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/2024/hospitality-business.pdf*",
+      "redirect": "/news/hospitality-business.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/2024/mercer-health-trends-2024-report.pdf*",
+      "redirect": "/news/mercer-health-trends-2024-report.pdf",
+      "statusCode": 301
+    },
+    {
+      "comment": "301 Redirects: Legacy WordPress brochures",
+      "route": "/wp-content/uploads/Brochures/2026/General-brochures-2026/English/EC_2026_GENERAL_ENG_online.pdf*",
+      "redirect": "/docs/brochures/eng/EC_2026_GENERAL_ENG_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/Brochures/2026/General-brochures-2026/German/EC_2026_GENERAL_GERMAN_online.pdf*",
+      "redirect": "/docs/brochures/de/EC_2026_GENERAL_GERMAN_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/Brochures/2026/General-brochures-2026/Spanish/EC_2026_GENERAL_SPANISH_online.pdf*",
+      "redirect": "/docs/brochures/esp/EC_2026_GENERAL_SPANISH_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/Brochures/2026/General-brochures-2026/French/EC_2026_GENERAL_FRENCH_online.pdf*",
+      "redirect": "/docs/brochures/fra/EC_2026_GENERAL_FRENCH_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/Brochures/2026/Network-brochures-2026/English/EC_2026_NETWORK_ENG_online.pdf*",
+      "redirect": "/docs/brochures/eng/EC_2026_NETWORK_ENG_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/Brochures/2026/Network-brochures-2026/German/EC_2026_NETWORK_DE_online.pdf*",
+      "redirect": "/docs/brochures/de/EC_2026_NETWORK_DE_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/Brochures/2026/Network-brochures-2026/Spanish/EC_2026_NETWORK_SPANISH_online.pdf*",
+      "redirect": "/docs/brochures/esp/EC_2026_NETWORK_SPANISH_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/Brochures/2026/Network-brochures-2026/French/EC_2026_NETWORK_FRENCH_online.pdf*",
+      "redirect": "/docs/brochures/fra/EC_2026_NETWORK_FRENCH_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/Brochures/2026/Outsourcing-brochures-2026/EC_BPO_outsourcing_brochure_ENG_online.pdf*",
+      "redirect": "/docs/brochures/eng/EC_BPO_outsourcing_brochure_ENG_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "route": "/wp-content/uploads/Brochures/2026/Outsourcing-brochures-2026/EC_BPO_outsourcing_brochure_GERMAN_online.pdf*",
+      "redirect": "/docs/brochures/de/EC_BPO_outsourcing_brochure_GERMAN_online.pdf",
+      "statusCode": 301
+    },
+    {
+      "comment": "301 Redirects: Catch-all for unmapped legacy WordPress uploads to brochures",
+      "route": "/wp-content/uploads/*",
+      "redirect": "/brochures/",
+      "statusCode": 301
+    },
     {
       "comment": "NPS survey pages need Microsoft Forms iframe and Google Tag Manager / Google Analytics",
       "route": "/nps-*",
@@ -109,5 +307,11 @@
       "/news/*",
       "*.{css,js,json,svg,png,jpg,jpeg,webp,avif,gif,ico,txt,xml,pdf,woff,woff2,mp4,webm}"
     ]
+  },
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/404.html",
+      "statusCode": 404
+    }
   }
 }

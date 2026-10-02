@@ -45,3 +45,5 @@ test("content pages retain shared styles and only their own feature styles", () 
   assert.match(claim, /\.claim-page/);
   assert.doesNotMatch(claim, /\.hero-slide|\.news-card/);
 });
+
+
