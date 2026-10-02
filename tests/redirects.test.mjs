@@ -116,4 +116,16 @@ test("staticwebapp.config.json defines HTTP 404 responseOverrides and claim form
   assert.ok(claimRedirect, "Redirect rule for /claim-notification-form* must exist");
   assert.strictEqual(claimRedirect.redirect, "/new-claim-form/");
   assert.strictEqual(claimRedirect.statusCode, 301);
+
+  // Verify legacy /privacy-policy and /careers redirects
+  const privacyRedirect = routes.find((r) => r.route === "/privacy-policy*");
+  assert.ok(privacyRedirect, "Redirect rule for /privacy-policy* must exist");
+  assert.strictEqual(privacyRedirect.redirect, "/privacy/");
+  assert.strictEqual(privacyRedirect.statusCode, 301);
+
+  const careersRedirect = routes.find((r) => r.route === "/careers*");
+  assert.ok(careersRedirect, "Redirect rule for /careers* must exist");
+  assert.strictEqual(careersRedirect.redirect, "/career/");
+  assert.strictEqual(careersRedirect.statusCode, 301);
 });
+
