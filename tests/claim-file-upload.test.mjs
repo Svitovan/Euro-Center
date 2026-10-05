@@ -95,7 +95,7 @@ function setupFileUpload() {
 
 test("file names render as text and attributes, never as HTML", () => {
   const { items, fileInput, dropzone } = setupFileUpload();
-  const filename = '\"><img src=x onerror=alert(1)>.png';
+  const filename = '"><img src=x onerror=alert(1)>.png';
   fileInput.files = [{ name: filename, size: 1024, type: "image/png" }];
   fileInput.change();
 

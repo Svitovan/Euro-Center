@@ -61,7 +61,9 @@ const shouldRender = (isProd || debug) && Boolean(id);
         if (localStorage.getItem("ec_cookie_consent") === "granted") {
           enableAnalytics();
         }
-      } catch (e) {}
+      } catch {
+        // Ignore storage access errors
+      }
     })();
   }
 </script>

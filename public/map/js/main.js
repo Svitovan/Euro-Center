@@ -4,6 +4,7 @@ function initInteractiveMap() {
   var mapPathsObj = {};
 
   var activeMapStyle = "grouped"; // "grouped" = Euro-Center Network, "simple" = Medical Network
+  var _activeOfficeId = null;
   var currentZoomScale = 1;
   var mapRoot = document.querySelector(".homepage-map");
   var statusEl = mapRoot && mapRoot.querySelector(".interactive-map__status");
@@ -303,7 +304,7 @@ function initInteractiveMap() {
   }
 
   function handlePinClick(officeId, clickedImg) {
-    activeOfficeId = officeId;
+    _activeOfficeId = officeId;
 
     // Reset pins to the shared dark-blue icon
     var allPins = document.querySelectorAll("#map-pins image.pin");
@@ -598,7 +599,7 @@ function initInteractiveMap() {
       btnClearSelection.classList.add("is-hidden");
       btnClearSelection.classList.remove("is-visible");
     }
-    activeOfficeId = null;
+    _activeOfficeId = null;
   }
 
   // --- 5. HTML Column Template Builder for offices info display ---

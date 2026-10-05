@@ -142,13 +142,13 @@
   <!-- Load the controller only when the embedded map approaches the viewport. -->
   <script is:inline>
     (function () {
-      var section = document.getElementById("our-offices");
-      var map = section.querySelector(".homepage-map");
-      var status = map.querySelector(".interactive-map__status");
-      var message = status.querySelector(".interactive-map__status-message");
-      var retry = status.querySelector(".interactive-map__retry");
-      var requesting = false;
-      var controllerLoaded = false;
+      const section = document.getElementById("our-offices");
+      const map = section.querySelector(".homepage-map");
+      const status = map.querySelector(".interactive-map__status");
+      const message = status.querySelector(".interactive-map__status-message");
+      const retry = status.querySelector(".interactive-map__retry");
+      let requesting = false;
+      let controllerLoaded = false;
 
       function loadController() {
         if (requesting || controllerLoaded) return;
@@ -158,7 +158,7 @@
         message.textContent = "Loading map…";
         retry.hidden = true;
 
-        var script = document.createElement("script");
+        const script = document.createElement("script");
         script.src = "/map/js/main.js?v=15";
         script.onload = function () {
           requesting = false;
@@ -181,7 +181,7 @@
       });
 
       if (typeof IntersectionObserver === "function") {
-        var observer = new IntersectionObserver(
+        const observer = new IntersectionObserver(
           function (entries) {
             if (
               entries.some(function (entry) {

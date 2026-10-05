@@ -85,7 +85,7 @@
           }
         }
         return val;
-      } catch (e) {
+      } catch {
         return null;
       }
     }
@@ -95,7 +95,9 @@
         localStorage.setItem(STORAGE_KEY, status);
         localStorage.setItem(STORAGE_KEY + "_date", Date.now().toString());
         localStorage.setItem(STORAGE_KEY + "_version", CURRENT_VERSION);
-      } catch (e) {}
+      } catch {
+        // Ignore localStorage quota or storage restriction errors
+      }
 
       window.dispatchEvent(
         new CustomEvent("ec:cookie-consent-change", { detail: status }),
