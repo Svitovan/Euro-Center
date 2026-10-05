@@ -1,31 +1,82 @@
 name: Azure Static Web Apps CI/CD
 
-pr:
-  branches:
-    include:
-      - master
 trigger:
   branches:
     include:
       - master
+  paths:
+    exclude:
+      - README.md
+      - documentation/*
+      - add/*
+
+pr:
+  branches:
+    include:
+      - master
+  paths:
+    exclude:
+      - README.md
+      - documentation/*
+      - add/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: Azure-Static-Web-Apps-gentle-forest-0542aab03-variable-group
+  - name: nodeVersion
+    value: "22.x"
 
 jobs:
   - job: build_and_deploy_job
-    displayName: Build and Deploy Job
-    condition: or(eq(variables['Build.Reason'], 'Manual'),or(eq(variables['Build.Reason'], 'PullRequest'),eq(variables['Build.Reason'], 'IndividualCI')))
-    pool:
-      vmImage: ubuntu-latest
-    variables:
-      - group: Azure-Static-Web-Apps-gentle-forest-0542aab03-variable-group
+    displayName: "Verify, Build and Deploy"
+    condition: or(eq(variables['Build.Reason'], 'Manual'), or(eq(variables['Build.Reason'], 'PullRequest'), eq(variables['Build.Reason'], 'IndividualCI')))
     steps:
       - checkout: self
         submodules: true
+        clean: true
+
+      # 1. Use Node.js matching engines specification (>=22.12.0)
+      - task: NodeTool@0
+        displayName: "Use Node.js $(nodeVersion)"
+        inputs:
+          versionSpec: $(nodeVersion)
+
+      # 2. Reproducible clean dependency install
+      - script: npm ci
+        displayName: "Install dependencies (npm ci)"
+
+      # 3. Quality & Security Gates
+      - script: npm run lint
+        displayName: "Code Quality: ESLint"
+
+      - script: npm run check
+        displayName: "Type Check: astro check"
+
+      - script: npm test
+        displayName: "Build & Regression Tests"
+
+      - script: npm audit --audit-level=high
+        displayName: "Security: npm audit check"
+
+      # 4. Verify distribution artifacts
+      - script: |
+          test -d dist
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/staticwebapp.config.json
+          test -f dist/sitemap-index.xml
+        displayName: "Verify dist/ artifacts"
+
+      # 5. Deploy verified build artifact to Azure Static Web Apps
       - task: AzureStaticWebApp@0
+        displayName: "Deploy to Azure Static Web Apps"
         inputs:
           azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN_GENTLE_FOREST_0542AAB03)
-          ###### Repository/Build Configurations - These values can be configured to match your app requirements. ######
-          # For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
-          app_location: "/" # App source code path
-          api_location: "" # Api source code path - optional
-          output_location: "dist" # Built app content directory - optional
-###### End of Repository/Build Configurations ######
+          app_location: "/dist"
+          api_location: ""
+          output_location: ""
+          skip_app_build: true
+          skip_api_build: true
+          production_branch: "master"
