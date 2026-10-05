@@ -214,6 +214,23 @@ test("trailingSlash configuration and SEO protections are enforced", () => {
   assert.doesNotMatch(homeHtml, /href="\/brochures"/);
   assert.doesNotMatch(homeHtml, /href="\/career"/);
   assert.doesNotMatch(homeHtml, /href="\/privacy"/);
+
+  // L02: Open Graph dimensions must accurately reflect og-default.jpg (1000x705)
+  assert.match(
+    homeHtml,
+    /<meta\s+property="og:image:width"\s+content="1000"\s*\/?>/,
+    "Home page must declare og:image:width as 1000",
+  );
+  assert.match(
+    homeHtml,
+    /<meta\s+property="og:image:height"\s+content="705"\s*\/?>/,
+    "Home page must declare og:image:height as 705",
+  );
+  assert.doesNotMatch(
+    homeHtml,
+    /<meta\s+property="og:image:width"\s+content="1200"\s*\/?>/,
+    "Home page must not declare obsolete og:image:width 1200",
+  );
 });
 
 test("staticwebapp.config.json defines valid 301 redirects for legacy language pages (DE, FR, ES)", () => {

@@ -9,6 +9,8 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   type?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
@@ -21,6 +23,8 @@ const {
   title,
   description = "Euro-Center is one of the world's leading providers in medical assistance, travel assistance, and claims management services worldwide.",
   image = "/og-default.jpg",
+  imageWidth = 1000,
+  imageHeight = 705,
   type = "website",
   schema,
   noindex = false,
@@ -166,8 +170,8 @@ const ogLocale = ogLocales[lang] || "en_US";
     <meta property="og:title" content={formattedTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
     <meta property="og:image:alt" content={formattedTitle} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content={ogLocale} />
