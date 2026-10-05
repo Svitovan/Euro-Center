@@ -4,53 +4,55 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Euro-Center Standalone SVG Offices Map</title>
+    <meta name="description" content="Euro-Center global offices and assistance network interactive map." />
     <meta name="robots" content="noindex, nofollow" />
 
     <!-- Custom CSS Stylesheet -->
-    <link rel="stylesheet" href="css/styles.css?v=15" />
+    <link rel="stylesheet" href="/map/css/styles.css?v=15" />
   </head>
 
   <body>
-    <section
-      class="homepage-map"
-      id="callUs"
-      data-map-base="."
-      data-map-state="loading"
-      aria-label="Euro-Center Global Offices Interactive Map"
-    >
-      <!-- Map Header: Headline and Toggle Switches -->
-      <div class="interactive-map__header">
-        <h3 class="homepage-map__headline" id="map-headline">
-          Euro-Center network
-        </h3>
-        <div
-          class="homepage-map__switch_buttons"
-          role="tablist"
-          aria-label="Map Mode Selector"
-        >
-          <button
-            type="button"
-            class="active"
-            id="map_grouped"
-            role="tab"
-            aria-selected="true"
-            aria-controls="worldMap"
-            disabled
+    <main id="main-content">
+      <section
+        class="homepage-map"
+        id="callUs"
+        data-map-base="."
+        data-map-state="loading"
+        aria-label="Euro-Center Global Offices Interactive Map"
+      >
+        <!-- Map Header: Headline and Toggle Switches -->
+        <div class="interactive-map__header">
+          <h1 class="homepage-map__headline" id="map-headline">
+            Euro-Center network
+          </h1>
+          <div
+            class="homepage-map__switch_buttons"
+            role="tablist"
+            aria-label="Map Mode Selector"
           >
-            Euro-Center<br />Network
-          </button>
-          <button
-            type="button"
-            id="map_simple"
-            role="tab"
-            aria-selected="false"
-            aria-controls="worldMap"
-            disabled
-          >
-            Medical<br />Network
-          </button>
+            <button
+              type="button"
+              class="active"
+              id="map_grouped"
+              role="tab"
+              aria-selected="true"
+              aria-controls="worldMap"
+              disabled
+            >
+              Euro-Center<br />Network
+            </button>
+            <button
+              type="button"
+              id="map_simple"
+              role="tab"
+              aria-selected="false"
+              aria-controls="worldMap"
+              disabled
+            >
+              Medical<br />Network
+            </button>
+          </div>
         </div>
-      </div>
 
       <!-- Main Map Container & Sidebar wrapper -->
       <div class="interactive-map__layout">
@@ -170,6 +172,7 @@
         </div>
       </div>
     </section>
+  </main>
 
     <!-- Load the standalone map immediately, with a retry if the controller fails. -->
     <script>

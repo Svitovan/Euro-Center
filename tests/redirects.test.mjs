@@ -148,7 +148,7 @@ test("trailingSlash configuration and SEO protections are enforced", () => {
     "trailingSlash must be set to 'always' in staticwebapp.config.json",
   );
 
-  // SEO-02: Standalone map page has noindex meta and robots.txt disallow rule
+  // SEO-02 / L06: Standalone map page metadata, stylesheet path, landmarks, and robots.txt rule
   const mapHtml = readFileSync(
     new URL("../dist/map/index.html", import.meta.url),
     "utf8",
@@ -157,6 +157,26 @@ test("trailingSlash configuration and SEO protections are enforced", () => {
     mapHtml,
     /<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*\/?>/i,
     "dist/map/index.html must include noindex, nofollow meta tag",
+  );
+  assert.match(
+    mapHtml,
+    /<meta\s+name="description"\s+content="[^"]+"\s*\/?>/i,
+    "dist/map/index.html must include meta description",
+  );
+  assert.match(
+    mapHtml,
+    /<link\s+rel="stylesheet"\s+href="\/map\/css\/styles\.css(\?v=\d+)?"\s*\/?>/i,
+    "dist/map/index.html must load stylesheet from absolute path /map/css/styles.css",
+  );
+  assert.match(
+    mapHtml,
+    /<main\b[^>]*>/i,
+    "dist/map/index.html must wrap primary content in <main> landmark",
+  );
+  assert.match(
+    mapHtml,
+    /<h1\b[^>]*class="homepage-map__headline"/i,
+    "dist/map/index.html must use <h1> for primary map headline",
   );
 
   const robotsTxt = readFileSync(
