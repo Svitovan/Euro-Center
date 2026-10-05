@@ -318,5 +318,47 @@ test("staticwebapp.config.json defines valid 301 redirects for legacy language p
   }
 });
 
+test("heading accessibility: stable page-level h1 on homepage outside slider and consistent claim success hierarchy (L04)", () => {
+  const homeHtmlPath = new URL("../dist/index.html", import.meta.url);
+  assert.ok(existsSync(homeHtmlPath), "dist/index.html must exist");
+  const homeHtml = readFileSync(homeHtmlPath, "utf8");
+
+  // 1. Must have stable h1.sr-only outside the rotating slides
+  assert.match(
+    homeHtml,
+    /<h1\b[^>]*class="[^"]*\bsr-only\b[^"]*"[^>]*>Euro-Center\s*—\s*Local Assistance Worldwide<\/h1>/i,
+    "Homepage must have a stable, screen-reader accessible <h1> outside rotating panels",
+  );
+
+  // 2. All hero slides must use <h2> for slide titles to maintain clean hierarchy without losing <h1>
+  const heroSlideTitleMatches = [...homeHtml.matchAll(/<h([1-6])\b[^>]*class="[^"]*hero-title[^"]*"/gi)];
+  assert.ok(
+    heroSlideTitleMatches.length >= 3,
+    "Homepage hero slider must have at least 3 slide titles",
+  );
+  for (const match of heroSlideTitleMatches) {
+    assert.strictEqual(
+      match[1],
+      "2",
+      `Hero slide titles must use <h2>, found <h${match[1]}>`,
+    );
+  }
+
+  // 3. Verify claim success screens do not have an <h4> directly beneath <h2>
+  for (const page of ["new-claim-form/index.html", "new-claim-form-th/index.html"]) {
+    const claimHtmlPath = new URL(`../dist/${page}`, import.meta.url);
+    if (!existsSync(claimHtmlPath)) continue;
+    const claimHtml = readFileSync(claimHtmlPath, "utf8");
+    const successCardMatch = claimHtml.match(/<div\b[^>]*class="[^"]*claim-success-card[^"]*"[\s\S]*?<\/div>\s*<\/div>\s*<\/main>/i);
+    if (successCardMatch) {
+      assert.doesNotMatch(
+        successCardMatch[0],
+        /<h4\b/i,
+        `${page} success card must not skip to <h4> heading level`,
+      );
+    }
+  }
+});
+
 
 
