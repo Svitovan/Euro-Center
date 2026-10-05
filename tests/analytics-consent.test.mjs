@@ -50,10 +50,16 @@ function setup(page, storedConsent) {
 
   const window = {
     addEventListener(type, listener) {
-      eventListeners.set(type, listener);
+      if (!eventListeners.has(type)) {
+        eventListeners.set(type, []);
+      }
+      eventListeners.get(type).push(listener);
     },
     dispatchEvent(event) {
-      eventListeners.get(event.type)?.(event);
+      const listeners = eventListeners.get(event.type) || [];
+      for (const listener of listeners) {
+        listener(event);
+      }
     },
   };
   const document = {
@@ -203,5 +209,78 @@ test("multilingual pages render appropriate html lang attributes (A11Y-01 / WCAG
       `${page} must have lang="${lang}", got "${langMatch[1]}"`,
     );
   }
+});
+
+test("cookie consent banner provides provider, retention, and storage duration (M05 / GDPR)", () => {
+  const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+  assert.match(
+    html,
+    /Google\s+Analytics/i,
+    "Cookie banner must explicitly name Google Analytics as the analytics provider",
+  );
+  assert.match(
+    html,
+    /14\s+months/i,
+    "Cookie banner must state the 14 months retention period",
+  );
+  assert.match(
+    html,
+    /6\s+months/i,
+    "Cookie banner must state the 6 months consent preference duration",
+  );
+});
+
+test("privacy page documents cookies, retention periods, and preference management (M05)", () => {
+  const html = readFileSync(new URL("../dist/privacy/index.html", import.meta.url), "utf8");
+  assert.match(
+    html,
+    /ec_cookie_consent/,
+    "Privacy page must document the ec_cookie_consent storage key",
+  );
+  assert.match(
+    html,
+    /Google\s+Analytics\s+4/i,
+    "Privacy page must document Google Analytics 4",
+  );
+  assert.match(
+    html,
+    /id="open-cookie-settings"/,
+    "Privacy page must include an interactive button to reopen cookie settings",
+  );
+  assert.match(
+    html,
+    /data-open-cookie-settings/,
+    "Privacy page must include data-open-cookie-settings attribute",
+  );
+});
+
+test("cookie consent banner synchronizes across tabs via storage event and handles expiration (M05)", () => {
+  const state = setup("index.html");
+  assert.equal(state.bannerVisible, true, "Banner should be visible initially without consent");
+
+  // Simulate user accepting in another tab
+  state.storage.set("ec_cookie_consent", "granted");
+  state.storage.set("ec_cookie_consent_date", Date.now().toString());
+  state.storage.set("ec_cookie_consent_version", "1.0");
+  state.window.dispatchEvent({ type: "storage", key: "ec_cookie_consent" });
+
+  assert.equal(state.bannerVisible, false, "Banner should hide after granted storage event");
+  assert.equal(state.window["ga-disable-G-FNWF4S8JKF"], false, "GA disable flag should be false");
+
+  // Simulate user revoking consent in another tab
+  state.storage.set("ec_cookie_consent", "denied");
+  state.storage.set("ec_cookie_consent_date", Date.now().toString());
+  state.window.dispatchEvent({ type: "storage", key: "ec_cookie_consent" });
+
+  assert.equal(state.bannerVisible, false, "Banner remains hidden after denial");
+  assert.equal(state.window["ga-disable-G-FNWF4S8JKF"], true, "GA disable flag should be true after denial");
+
+  // Simulate expired consent (older than 180 days)
+  const expiredDate = Date.now() - (181 * 24 * 60 * 60 * 1000);
+  state.storage.set("ec_cookie_consent", "granted");
+  state.storage.set("ec_cookie_consent_date", expiredDate.toString());
+  state.window.dispatchEvent({ type: "storage", key: "ec_cookie_consent" });
+
+  assert.equal(state.bannerVisible, true, "Banner should re-appear when consent expires after 180 days");
 });
 

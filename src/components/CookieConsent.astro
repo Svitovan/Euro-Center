@@ -35,9 +35,9 @@
     <p class="cookie-banner__text">
       We use cookies to analyze website traffic and improve your browsing
       experience. By clicking &ldquo;Accept All&rdquo;, you consent to our use
-      of analytics cookies. Read our <a
-        href="/privacy/"
-        class="cookie-banner__link">Privacy Policy</a
+      of Google Analytics cookies (retained up to 14 months; preferences stored
+      for 6 months). Read our <a href="/privacy/" class="cookie-banner__link"
+        >Privacy Policy</a
       >.
     </p>
     <div class="cookie-banner__actions">
@@ -62,12 +62,29 @@
 <script is:inline>
   (function () {
     const STORAGE_KEY = "ec_cookie_consent";
+    const CURRENT_VERSION = "1.0";
+    const MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000; // 180 days (6 months)
     const banner = document.getElementById("cookie-consent-banner");
     if (!banner) return;
 
     function getConsent() {
       try {
-        return localStorage.getItem(STORAGE_KEY);
+        const val = localStorage.getItem(STORAGE_KEY);
+        if (!val) return null;
+
+        const version = localStorage.getItem(STORAGE_KEY + "_version");
+        if (version && version !== CURRENT_VERSION) {
+          return null;
+        }
+
+        const dateStr = localStorage.getItem(STORAGE_KEY + "_date");
+        if (dateStr) {
+          const timestamp = parseInt(dateStr, 10);
+          if (!isNaN(timestamp) && Date.now() - timestamp > MAX_AGE_MS) {
+            return null;
+          }
+        }
+        return val;
       } catch (e) {
         return null;
       }
@@ -76,6 +93,8 @@
     function setConsent(status) {
       try {
         localStorage.setItem(STORAGE_KEY, status);
+        localStorage.setItem(STORAGE_KEY + "_date", Date.now().toString());
+        localStorage.setItem(STORAGE_KEY + "_version", CURRENT_VERSION);
       } catch (e) {}
 
       window.dispatchEvent(
@@ -117,6 +136,21 @@
         hideBanner();
       });
     }
+
+    // Cross-tab synchronization via storage event
+    window.addEventListener("storage", function (e) {
+      if (e.key === STORAGE_KEY) {
+        const newConsent = getConsent();
+        if (newConsent) {
+          hideBanner();
+          window.dispatchEvent(
+            new CustomEvent("ec:cookie-consent-change", { detail: newConsent }),
+          );
+        } else {
+          showBanner();
+        }
+      }
+    });
 
     // Allow re-opening banner via custom event or button click
     window.addEventListener("open-cookie-settings", function () {

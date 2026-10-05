@@ -141,6 +141,86 @@ const policies: PolicyDocument[] = [
             }
           </div>
         </article>
+
+        <section
+          class="privacy-cookies-section"
+          id="cookie-policy"
+          aria-labelledby="cookies-heading"
+        >
+          <h2 class="privacy-section-heading" id="cookies-heading">
+            Website Cookies & Analytics
+          </h2>
+          <div
+            class="yellow-separator yellow-separator--small"
+            aria-hidden="true"
+          >
+          </div>
+          <p class="privacy-text">
+            Euro-Center uses necessary local storage to remember your privacy
+            choices and, with your consent, Google Analytics to measure website
+            performance and improve user experience. We do not use advertising
+            or profiling cookies.
+          </p>
+
+          <div class="privacy-table-wrapper">
+            <table class="cookie-table">
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Provider</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">Retention</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>ec_cookie_consent</code></td>
+                  <td>Strictly Necessary</td>
+                  <td>Euro-Center (First-party)</td>
+                  <td>Stores your cookie consent choice (granted or denied).</td
+                  >
+                  <td>6 months (180 days)</td>
+                </tr>
+                <tr>
+                  <td><code>_ga</code>, <code>_ga_*</code></td>
+                  <td>Analytics (Optional)</td>
+                  <td>Google LLC (Google Analytics 4)</td>
+                  <td>
+                    Measures website traffic and user engagement in aggregate.
+                    Advertising features and cross-site tracking are disabled.
+                  </td>
+                  <td>Up to 14 months</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="privacy-services-info">
+            <h3 class="privacy-subheading">
+              Third-Party Customer Service Widgets
+            </h3>
+            <p class="privacy-text">
+              When accessing specific customer service tools (such as live
+              assistance chat via Genesys Cloud or TrueEngage, or feedback
+              questionnaires via Microsoft Forms), these enterprise services
+              load operational scripts strictly to deliver the requested
+              communication session. Data processed within these channels is
+              governed by the respective regional data protection policy.
+            </p>
+          </div>
+
+          <div class="privacy-actions">
+            <button
+              type="button"
+              id="open-cookie-settings"
+              data-open-cookie-settings
+              class="btn-cookie-settings"
+            >
+              Manage Cookie Preferences
+            </button>
+          </div>
+        </section>
       </div>
     </section>
   </main>
