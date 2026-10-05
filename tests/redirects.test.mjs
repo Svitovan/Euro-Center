@@ -96,6 +96,13 @@ test("staticwebapp.config.json defines HTTP 404 responseOverrides and claim form
   assert.strictEqual(config.responseOverrides["404"].statusCode, 404);
   assert.strictEqual(config.responseOverrides["404"].rewrite, "/404.html");
 
+  // Verify navigationFallback is omitted to prevent SPA soft-404 returning HTTP 200 on missing pages
+  assert.strictEqual(
+    config.navigationFallback,
+    undefined,
+    "navigationFallback must not be defined to prevent soft 404s (HTTP 200) on static Astro sites",
+  );
+
   // Verify dist/404.html exists
   assert.ok(
     existsSync(new URL("../dist/404.html", import.meta.url)),

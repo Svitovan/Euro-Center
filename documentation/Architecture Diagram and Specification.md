@@ -111,7 +111,7 @@ flowchart TD
   - Global security headers (CSP, HSTS, `X-Frame-Options: SAMEORIGIN`, `nosniff`, referrer & permissions policies).
   - **Route-scoped CSPs**: relaxed policies for `/nps-*` (Microsoft Forms + GTM/GA) and `/chat-*` (Genesys Cloud + TrueEngage).
   - **Per-route cache rules**: `/_astro/*` → 1 year immutable; `/fonts/*` → 1 year; `/map/assets/*` → 7 days; `/map/js|css/*` → 1 day; `/map/*` (runtime-fetched JSON) → 1 hour; `/video/*`, `/docs/*`, `/news/*` → 7 days; `/favicon*`, `/og-default*` → 7 days.
-  - `navigationFallback` rewrites unknown routes to `/404.html`, excluding asset folders and static file extensions.
+  - `responseOverrides`: custom 404 handler returns `/404.html` with HTTP 404 status (no SPA soft-404 `navigationFallback`).
 
 ### 3.4. Observability & Security Tier
 

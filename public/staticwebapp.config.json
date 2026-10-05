@@ -284,18 +284,6 @@
       }
     }
   ],
-  "navigationFallback": {
-    "rewrite": "/404.html",
-    "exclude": [
-      "/_astro/*",
-      "/fonts/*",
-      "/map/*",
-      "/video/*",
-      "/docs/*",
-      "/news/*",
-      "*.{css,js,json,svg,png,jpg,jpeg,webp,avif,gif,ico,txt,xml,pdf,woff,woff2,mp4,webm}"
-    ]
-  },
   "responseOverrides": {
     "404": {
       "rewrite": "/404.html",
