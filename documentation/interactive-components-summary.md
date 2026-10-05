@@ -17,19 +17,19 @@ To maintain top-tier performance (100/100 Lighthouse scores), strict Content Sec
 
 ## 2. Quick Reference Table
 
-| Component                         | Category / Island Strategy           | Primary Files                                                            | Status |
-| --------------------------------- | ------------------------------------ | ------------------------------------------------------------------------ | ------ |
-| **Office & Medical Network Map**  | Client script (`defer`)              | `src/components/InteractiveMap.astro`, `public/map/js/main.js`           | Ready  |
-| **International Phone Combobox**  | Scoped client module                 | `src/components/forms/PhoneInput.astro`, `src/scripts/claim-form.js`     | Ready  |
-| **Document Upload Dropzone**      | Scoped client module                 | `src/components/forms/FileUploadZone.astro`, `src/scripts/claim-form.js` | Ready  |
-| **Claim Form Logic & Sync**       | Scoped client module                 | `src/pages/new-claim-form.astro`, `src/pages/new-claim-form-th.astro`    | Ready  |
-| **Hero Gallery Slideshow**        | Scoped client module                 | `src/components/HeroSlider.astro`, `src/scripts/home-interactive.js`     | Ready  |
-| **Case Studies Carousel**         | Scoped client module                 | `src/components/CaseStudies.astro`, `src/scripts/home-interactive.js`    | Ready  |
-| **Statistics Counter**            | Lazy island (`IntersectionObserver`) | `src/components/StatsCounter.astro`, `src/scripts/home-interactive.js`   | Ready  |
-| **Mobile Drawer Navigation**      | Scoped client module                 | `src/components/Header.astro`, `src/scripts/mobile-nav.js`               | Ready  |
-| **GDPR Cookie Consent Banner**    | Inlined client script                | `src/components/CookieConsent.astro`                                     | Ready  |
-| **Custom Video Player**           | Scoped client script                 | `src/components/VideoPlayer.astro`                                       | Ready  |
-| **Live Chat & Form Integrations** | Embedded SDK / Sandboxed iframe      | `src/components/chats/GenesysChat.astro`, `ChatLanding.astro`            | Ready  |
+| Component                         | Category / Island Strategy           | Primary Files                                                            | Status                                     |
+| --------------------------------- | ------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------ |
+| **Office & Medical Network Map**  | Client script (`defer`)              | `src/components/InteractiveMap.astro`, `public/map/js/main.js`           | Ready                                      |
+| **International Phone Combobox**  | Scoped client module                 | `src/components/forms/PhoneInput.astro`, `src/scripts/claim-form.js`     | Ready                                      |
+| **Document Upload Dropzone**      | Scoped client module                 | `src/components/forms/FileUploadZone.astro`, `src/scripts/claim-form.js` | Ready                                      |
+| **Claim Form Logic & Sync**       | Scoped client module                 | `src/pages/new-claim-form.astro`, `src/pages/new-claim-form-th.astro`    | Submission Gated (Direct Contact Fallback) |
+| **Hero Gallery Slideshow**        | Scoped client module                 | `src/components/HeroSlider.astro`, `src/scripts/home-interactive.js`     | Ready                                      |
+| **Case Studies Carousel**         | Scoped client module                 | `src/components/CaseStudies.astro`, `src/scripts/home-interactive.js`    | Ready                                      |
+| **Statistics Counter**            | Lazy island (`IntersectionObserver`) | `src/components/StatsCounter.astro`, `src/scripts/home-interactive.js`   | Ready                                      |
+| **Mobile Drawer Navigation**      | Scoped client module                 | `src/components/Header.astro`, `src/scripts/mobile-nav.js`               | Ready                                      |
+| **GDPR Cookie Consent Banner**    | Inlined client script                | `src/components/CookieConsent.astro`                                     | Ready                                      |
+| **Custom Video Player**           | Scoped client script                 | `src/components/VideoPlayer.astro`                                       | Ready                                      |
+| **Live Chat & Form Integrations** | Embedded SDK / Sandboxed iframe      | `src/components/chats/GenesysChat.astro`, `ChatLanding.astro`            | Ready                                      |
 
 ---
 
@@ -70,8 +70,8 @@ To maintain top-tier performance (100/100 Lighthouse scores), strict Content Sec
 - **Features:**
   - **"Same as Policy Holder" data sync:** Instant one-click replication of personal and contact information into Claimant and Contact Person blocks with visual badge feedback (`✓ Copied` / `✓ คัดลอกแล้ว`).
   - Dynamic cross-field date validation: Verifies departure date precedes return date; validates date of birth against current date.
-  - Form submission feedback with animated button loading spinner and smooth transition to a confirmation reference card.
   - Full multi-language support (English and Thai versions).
+  - **Operational Posture (Gated):** Form submission is temporarily disabled (`action="#"`, submit button disabled) with an guidance banner directing users to verified direct email (`help@euro-center.com`) and office contacts, preventing unauthenticated transmission of personal health and insurance data. Reactivation requires an authenticated, durable backend.
 
 ### 5. Hero Gallery Slideshow
 

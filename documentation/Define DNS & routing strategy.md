@@ -4,8 +4,8 @@
 
 The Euro-Center website (`ec-astro-web`) is a **pure static Astro site** (SSG, no SSR adapter), which makes **Azure Static Web Apps** the ideal hosting choice:
 
-- **Azure Static Web Apps (current setup):** Includes a built-in global CDN (Anycast network), free SSL, and automated CI/CD via Azure Pipelines out of the box. The current production resource is `gentle-forest-0542aab03` with default URL `https://gentle-forest-0542aab03.azurestaticapps.net`.
-- **Azure App Service / Container Apps:** Not required — there is no Node.js SSR server, no persistent process, and no background tasks. The only dynamic behavior lives in browser-side third-party widgets (Genesys Cloud chat, TrueEngage, Microsoft Forms, GTM/GA).
+- **Azure Static Web Apps (current setup):** Includes a built-in global CDN (Anycast network), free SSL, and automated CI/CD via Azure Pipelines out of the box. The target production resource is `gentle-forest-0542aab03` with default URL `https://gentle-forest-0542aab03.azurestaticapps.net`. Target production domain `www.euro-center.com` is currently served by legacy WordPress pending DNS cutover; pre-production verification is actively live on Azure Static Web Apps staging slot 7 (`https://gentle-forest-0542aab03.7.azurestaticapps.net/`).
+- **Azure App Service / Container Apps:** Not required — there is no Node.js SSR server, no persistent process, and no background tasks. The only dynamic behavior lives in browser-side third-party widgets (Genesys Cloud chat, TrueEngage, Microsoft Forms, GTM/GA). Client claim forms are temporarily gated with direct email/office fallbacks.
 
 If SSR (e.g., personalization) is ever introduced, Azure Static Web Apps can host it via its managed Functions model; a move to App Service/Container Apps would only be needed for a full Node.js server.
 
@@ -23,7 +23,7 @@ Optional (target, for advanced WAF/routing): insert **Azure Front Door** or **Cl
 
 ## 2. Configuring Custom Domains
 
-The site's public hostname is **`www.euro-center.com`**, bound to the SWA default hostname `gentle-forest-0542aab03.azurestaticapps.net`.
+The site's target public hostname is **`www.euro-center.com`**, to be bound to the SWA default hostname `gentle-forest-0542aab03.azurestaticapps.net` upon DNS cutover from legacy WordPress.
 
 ### For the `www` subdomain (current configuration)
 

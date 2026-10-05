@@ -44,14 +44,51 @@ The site is available at `http://localhost:4321`.
 | `npm run astro -- dev stop`         | Stop the background development server          |
 | `npm run build`                     | Build the static production site in `dist/`     |
 | `npm run preview`                   | Preview the production build locally            |
+| `npm test`                          | Build site and run Node automated test suite    |
+| `npm run check`                     | Run Astro and TypeScript diagnostic type checks |
+| `npm run lint`                      | Run ESLint with recommended JS/TS/Astro rules   |
 | `npm run astro -- --help`           | Show Astro CLI help                             |
 
-## Routes
+## Environments & Deployment Status
 
-- `/` — homepage with hero slider, services, case studies and interactive map
+- **Target Production Host:** `https://www.euro-center.com` (currently served by legacy WordPress; DNS cutover to Azure Static Web Apps is pending final release sign-off).
+- **Active Pre-Production Staging:** Azure Static Web Apps staging slot 7 at `https://gentle-forest-0542aab03.7.azurestaticapps.net/`.
+- **CI/CD Quality Gates:** Managed in Azure DevOps via `azure-static-web-apps-gentle-forest-0542aab03.yml` (enforcing clean install, lint, check, tests, and npm audit gates before deployment).
+- **Claim Handling Posture:** Client-side claim form submission is temporarily gated (`action="#"`, submit button disabled) directing users to verified direct email (`help@euro-center.com`) and local assistance offices, pending secure backend integration.
+
+## Route Inventory (22 Surfaces)
+
+### Core Content Pages
+
+- `/` — Homepage with hero slider, services, case studies and interactive map
 - `/about/` — About Us page
 - `/services/` — Services page
-- `/map/index.html` — standalone map document
+- `/brochures/` — PDF Brochures library
+- `/news/` — News & publications list
+- `/career/` — Career vacancies
+- `/help/` — Help center & video tutorials
+- `/privacy/` — Privacy Policy & cookie disclosure
+- `/404/` (`/404.html`) — Custom 404 Not Found page
+
+### Claim Notification Pages
+
+- `/new-claim-form/` — English claim notification form (direct contact fallback enabled)
+- `/new-claim-form-th/` — Thai claim notification form (direct contact fallback enabled)
+
+### Insurer Live Chats (Genesys Cloud / TrueEngage)
+
+- `/chat-023/`, `/chat-030/`, `/chat-060/`, `/chat-081/`, `/chat-154/`, `/chat-158/`
+
+### Feedback & Internal Operations Forms (Microsoft Forms)
+
+- `/nps-060/` — NPS Czech feedback questionnaire
+- `/nps-100/` — NPS Spanish feedback questionnaire
+- `/staff-form/` — Internal employee form
+- `/holidays/` — Holiday schedule form
+
+### Standalone Assets
+
+- `/map/` (`/map/index.html`) — Standalone SVG offices map document
 
 ## Project Structure
 

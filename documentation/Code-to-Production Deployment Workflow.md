@@ -6,7 +6,11 @@ Git branching, CI/CD triggers, staging, approvals, and production deployment in 
 
 _Implementation guide for the Euro-Center website (`ec-astro-web`) hosted on Azure Static Web Apps_
 
-**Current state (as implemented):** Azure Repos project **`EC Website`**, branch **`master`**, pipeline `azure-static-web-apps-gentle-forest-0542aab03.yml` deploying to the production SWA resource `gentle-forest-0542aab03` (https://www.euro-center.com).
+**Current state (as implemented):** Azure Repos project **`EC Website`**, branch **`master`**, pipeline `azure-static-web-apps-gentle-forest-0542aab03.yml`.
+
+- **Target Production Host:** `https://www.euro-center.com` (currently served by legacy WordPress; DNS cutover to Azure Static Web Apps is scheduled upon final release sign-off).
+- **Active Pre-Production Staging:** Azure Static Web Apps staging slot 7 (`https://gentle-forest-0542aab03.7.azurestaticapps.net/`).
+- **Pipeline Implementation:** Enforces Node 22.x, clean `npm ci`, ESLint, `astro check`, regression test suite (`npm test`), and security audit (`npm audit --audit-level=high`). Builds once to `dist/`, validates emitted distribution artifacts, and deploys using `app_location: "/dist"`, `skip_app_build: true`, `skip_api_build: true`, and explicit `production_branch: "master"`.
 
 # Document Purpose
 
@@ -66,20 +70,23 @@ CI/CD pipeline
 
 **Core release principle:** Build once, deploy many. Staging and production should receive the same compiled `dist/` artifact. This ensures that the item approved for production is exactly the item tested in staging.
 
-> **Gap vs. current state:** the existing pipeline (`azure-static-web-apps-gentle-forest-0542aab03.yml`) delegates build _and_ deploy to the `AzureStaticWebApp@0` task on every `master` push and PR, with no separate staging verification or approval gate. Sections 7–8 and the reference YAML in section 11 describe the target state that closes this gap.
+> **Current Pipeline Implementation & Multi-Environment Target:**
+>
+> - **Implemented in Repository (Task H07 remediation):** The existing pipeline (`azure-static-web-apps-gentle-forest-0542aab03.yml`) already implements the "build once" paradigm in CI: clean installation (`npm ci`), comprehensive code and security gates (`npm run lint`, `npm run check`, `npm test`, `npm audit --audit-level=high`), artifact integrity validation on `dist/`, and deployment via `AzureStaticWebApp@0` with `app_location: "/dist"`, `skip_app_build: true`, `skip_api_build: true`, and explicit `production_branch: "master"`.
+> - **Target Multi-Environment Gap:** The current repository targets a single Azure SWA resource (`gentle-forest-0542aab03`), with isolated preview environments generated per pull-request/slot (such as staging slot 7). Sections 7–8 and the multi-stage reference YAML in section 11 describe the advanced enterprise state utilizing two physically separate Azure Static Web App resources (`swa-eurocenter-staging` vs `gentle-forest-0542aab03`) decoupled with Azure DevOps environment approval gates.
 
 # 2. Azure Resources and Environment Topology
 
 The target model uses two separate Azure Static Web Apps resources, giving staging and production independent URLs, deployment tokens, settings, permissions, and deployment histories.
 
-| **Layer**                | **Staging**                                | **Production (current)**                                  |
-| ------------------------ | ------------------------------------------ | --------------------------------------------------------- |
-| Azure Static Web App     | `swa-eurocenter-staging`                   | `gentle-forest-0542aab03`                                 |
-| Azure DevOps environment | `website-staging`                          | `website-production`                                      |
-| Deployment behavior      | Automatic after merge to `master`          | After staging checks and manual approval                  |
-| Domain                   | Azure-generated URL or a staging subdomain | `www.euro-center.com`                                     |
-| Secret                   | `SWA_STAGING_TOKEN`                        | `AZURE_STATIC_WEB_APPS_API_TOKEN_GENTLE_FOREST_0542AAB03` |
-| Primary purpose          | Verification and acceptance                | Public customer-facing website                            |
+| **Layer**                | **Pre-Production Staging (active)**             | **Target Production (current SWA resource)**              |
+| ------------------------ | ----------------------------------------------- | --------------------------------------------------------- |
+| Azure Static Web App     | `gentle-forest-0542aab03` (Slot 7)              | `gentle-forest-0542aab03` (Production slot)               |
+| Azure DevOps environment | Active verification slot                        | Target production release                                 |
+| Deployment behavior      | Automated CI/CD via Azure Pipelines             | Automated on `master` branch with quality gates           |
+| Domain                   | `gentle-forest-0542aab03.7.azurestaticapps.net` | `www.euro-center.com` (pending DNS cutover from WP)       |
+| Secret                   | Variable group reference                        | `AZURE_STATIC_WEB_APPS_API_TOKEN_GENTLE_FOREST_0542AAB03` |
+| Primary purpose          | Pre-production edge verification & QA           | Public customer-facing website                            |
 
 Example Azure topology:
 
@@ -190,13 +197,18 @@ trigger:
   paths:
     exclude:
       - README.md
-      - Docs/*
+      - documentation/*
       - add/*
 
 pr:
   branches:
     include:
       - master
+  paths:
+    exclude:
+      - README.md
+      - documentation/*
+      - add/*
 ```
 
 **Azure Repos note:** Use a required **Build Validation** branch policy for PR enforcement. Do not rely only on the YAML `pr` declaration for governance.
@@ -268,11 +280,12 @@ The actual repository layout this workflow operates on:
 │   ├── assets/            # Images/SVGs processed by Astro
 │   ├── components/        # Header, Footer, HeroSlider, InteractiveMap, ...
 │   ├── content/news/      # News content collection (Markdown)
-│   ├── data/              # vacancies.json
+│   ├── data/              # vacancies.json, country-dial-codes.json
 │   ├── layouts/           # Layout.astro (SEO & OpenGraph)
 │   ├── pages/             # index, about, services, news, career, brochures,
-│   │                      # help, privacy, holidays, staff-form, chat-*, nps-*, 404
-│   ├── scripts/           # mobile-nav.js, home-interactive.js
+│   │                      # help, privacy, holidays, staff-form, chat-*, nps-*,
+│   │                      # new-claim-form, new-claim-form-th, 404
+│   ├── scripts/           # mobile-nav.js, home-interactive.js, claim-form.js
 │   └── styles/            # styles.css + modules/
 ├── public/
 │   ├── map/               # Interactive office map (JSON = single source of truth)
@@ -280,11 +293,11 @@ The actual repository layout this workflow operates on:
 │   ├── robots.txt
 │   └── staticwebapp.config.json
 ├── add/                   # Working notes / form snippets (excluded from pipelines)
-├── Docs/                  # Project documentation (excluded from pipeline triggers)
+├── documentation/         # Architecture & operational documentation (excluded from pipeline triggers)
 ├── astro.config.mjs       # site: https://www.euro-center.com + sitemap integration
 ├── eslint.config.mjs
 ├── azure-static-web-apps-gentle-forest-0542aab03.yml
-├── package.json           # scripts: dev, build, preview, lint, format, check
+├── package.json           # scripts: dev, build, preview, lint, format, check, test
 └── package-lock.json
 ```
 
@@ -302,7 +315,7 @@ trigger:
   paths:
     exclude:
       - README.md
-      - Docs/*
+      - documentation/*
       - add/*
 
 pr:
@@ -434,13 +447,14 @@ stages:
 
 # 12. Validation and Testing
 
-The project already ships the quality gates (`npm run lint`, `npm run check`, `npm run build`); add further gates incrementally (formatting checks in CI, accessibility testing, broken-link checks, Playwright end-to-end tests).
+The project already ships the quality gates (`npm run lint`, `npm run check`, `npm test`, `npm audit --audit-level=high`); add further gates incrementally (formatting checks in CI, accessibility testing, broken-link checks, Playwright end-to-end tests).
 
 ```sh
 npm ci
 npm run lint
 npm run check
-npm run build
+npm test
+npm audit --audit-level=high
 ```
 
 After map changes specifically: `node --check public/map/js/main.js`, then `npm run build` (see `AGENTS.md` / `README.md`).

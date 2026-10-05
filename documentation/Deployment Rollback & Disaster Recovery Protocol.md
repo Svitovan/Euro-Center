@@ -1,7 +1,9 @@
 # Deployment Rollback & Disaster Recovery Protocol
 
 **Project:** Euro-Center website (`ec-astro-web`) — Astro Framework on Azure Static Web Apps (SWA)  
-**Production resource:** `gentle-forest-0542aab03` · https://www.euro-center.com  
+**Target Production Domain:** `https://www.euro-center.com` (currently served by legacy WordPress; DNS cutover to Azure Static Web Apps is pending final sign-off)  
+**Active Verification Environment:** Azure Static Web Apps staging slot 7 (`https://gentle-forest-0542aab03.7.azurestaticapps.net/`)  
+**Production SWA resource:** `gentle-forest-0542aab03`  
 **Pipeline:** `azure-static-web-apps-gentle-forest-0542aab03.yml` (Azure DevOps, project `EC Website`, branch `master`)  
 **Document Version:** 2.0  
 **Classification:** Operational Procedures & Infrastructure Standard
@@ -10,7 +12,7 @@
 
 The Euro-Center website is a **pure static Astro build** (no server-side runtime, no database, no Azure Functions). This fundamentally alters the Disaster Recovery (DR) and rollback profile compared to a traditional dynamic CMS:
 
-- **No Database Schema Lock-in:** Astro pre-renders content into static HTML, CSS, and client JS bundles during the build phase. Rolling back does not require database migration rollbacks or table state restores. Dynamic content sources are Git-versioned Markdown (`src/content/news/`), JSON (`src/data/vacancies.json`, `public/map/offices-structured.json`), and third-party SaaS (Genesys Cloud, Microsoft Forms).
+- **No Database Schema Lock-in:** Astro pre-renders content into static HTML, CSS, and client JS bundles during the build phase. Rolling back does not require database migration rollbacks or table state restores. Dynamic content sources are Git-versioned Markdown (`src/content/news/`), JSON (`src/data/vacancies.json`, `public/map/offices-structured.json`), and third-party SaaS (Genesys Cloud, Microsoft Forms). Client-side claim notification forms (`/new-claim-form/`, `/new-claim-form-th/`) are intentionally gated (`action="#"`, submit button disabled) with fallback contact info to prevent unverified transmission of health/travel data.
 - **Global Edge Distribution:** Content is distributed across Microsoft's global Anycast edge network. Localized datacenter compute failures do not take pre-cached static assets offline.
 - **Stateless Operations:** System recovery centers on version-controlled source code (Azure Repos `EC Website`), cached build artifacts (`dist/`), and Infrastructure-as-Code (IaC) templates.
 - **Third-party isolation:** Chat (Genesys Cloud / TrueEngage) and forms (Microsoft Forms) failures are SaaS-side incidents — mitigation is provider status escalation, not site rollback. Their endpoints and required CSP entries are documented in the _Security Model Architecture_ document.
@@ -69,8 +71,9 @@ git push origin master
 
 2. **Automated Pipeline:**
    1. The push event triggers `azure-static-web-apps-gentle-forest-0542aab03.yml` (trigger: `master`).
-   2. Local pre-commit quality gates (Husky → lint-staged: Prettier, ESLint) have already validated the original changes; the pipeline rebuilds clean static assets from the reverted source.
-   3. `AzureStaticWebApp@0` compiles (`app_location: "/"`) and publishes to the production SWA (`output_location: "dist"`).
+   2. Automated CI quality and security gates run in sequence (`npm ci`, `npm run lint`, `npm run check`, `npm test`, `npm audit --audit-level=high`).
+   3. The pipeline verifies generated static distribution assets in `dist/` (`index.html`, `404.html`, `staticwebapp.config.json`, `sitemap-index.xml`).
+   4. `AzureStaticWebApp@0` publishes the verified `dist/` artifact (`app_location: "/dist"`, `skip_app_build: true`, `production_branch: "master"`).
 
 ### Strategy C: Preview Environment Validation & Traffic Switching
 
@@ -79,7 +82,7 @@ Azure Static Web Apps uses **preview environments** (pull-request/staging builds
 - **Pre-Deployment Gate:** every PR build produces an isolated staging URL for QA before merging into `master` — use this to validate CSP-sensitive pages (`/chat-*`, `/nps-*`) and the interactive map before release.
 - **Origin Switching via Azure Front Door / Cloudflare:** if an enterprise CDN layer fronts the SWA, production traffic can be switched to a secondary staging instance while investigating a broken release on the primary origin (see the _Define DNS & routing strategy_ document).
 
-**Config-file-specific note:** errors in `public/staticwebapp.config.json` (bad CSP breaking the Genesys/Forms widgets, wrong `navigationFallback`) are the most likely production incident for this site. Verify changes in a preview URL first; roll back by reverting the commit (Strategy B) since header changes take effect immediately on deploy.
+**Config-file-specific note:** errors in `public/staticwebapp.config.json` (bad CSP breaking the Genesys/Forms widgets, misconfigured response overrides) are the most likely production incident for this site. Note that `navigationFallback` was intentionally removed under H05 remediation to prevent soft-404 code 200 responses. Verify changes in a preview URL first; roll back by reverting the commit (Strategy B) since header and routing changes take effect immediately on deploy.
 
 ## 3. Disaster Recovery (DR) Protocol: Regional Outages
 

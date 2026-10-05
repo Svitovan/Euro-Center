@@ -1,7 +1,9 @@
 # Security Model Architecture: Euro-Center Web (Astro on Azure Static Web Apps)
 
-**Project:** `ec-astro-web` — https://www.euro-center.com  
-**Configuration source of truth:** `public/staticwebapp.config.json` (all headers and CSPs below are live in production)
+**Project:** `ec-astro-web`  
+**Target Production:** `https://www.euro-center.com` (currently served by legacy WordPress; DNS cutover to Azure Static Web Apps is scheduled post-audit)  
+**Active Verification Environment:** Azure Static Web Apps staging slot 7 (`https://gentle-forest-0542aab03.7.azurestaticapps.net/`)  
+**Configuration source of truth:** `public/staticwebapp.config.json` (all security headers and CSP rules are verified live on Azure SWA edge)
 
 ## 1. Executive Summary & Threat Model
 
@@ -18,7 +20,7 @@ The Euro-Center website is a pre-rendered **static Astro** application hosted on
 |            AZURE SWA GLOBAL CDN (EDGE SHIELD)                     |
 |  - Edge Security Headers (CSP, HSTS, X-Frame-Options, ...)        |
 |  - DDoS Protection & Automated SSL Certificate Management         |
-|  - Custom Domain Routing (www.euro-center.com)                    |
+|  - Custom Domain Routing (www.euro-center.com / staging slot)     |
 |  - staticwebapp.config.json route engine (headers, fallbacks)     |
 +-------------------------------------------------------------------+
         |                                       |
@@ -29,17 +31,17 @@ The Euro-Center website is a pre-rendered **static Astro** application hosted on
 | - /map JSON via fetch()     |   | - Genesys Cloud (chat)       |
 | - Read-only edge storage    |   | - TrueEngage widget          |
 | - No server, no database    |   | - Microsoft Forms iframes    |
-+-----------------------------+   | - GTM / GA4 (nps pages)      |
++-----------------------------+   | - GTM / GA4 (with Consent)   |
                                   +------------------------------+
 ```
 
-Key difference from the generic static-site model: this site has **no serverless API of its own** — all dynamic functionality is delegated to third-party SaaS in the browser, which makes the **Content-Security-Policy** the primary control surface (§4).
+Key difference from the generic static-site model: this site has **no serverless API of its own** — all dynamic customer interaction is either delegated to third-party SaaS in the browser or gated, which makes the **Content-Security-Policy** the primary control surface (§4).
 
 ## 2. Attack Surface Reduction ("No-Backend" Advantage)
 
 ### 2.1 Decoupled Static Architecture
 
-- **Pre-rendering at Build Time:** Astro compiles all pages (`/`, `/about/`, `/services/`, `/news/`, `/career/`, `/brochures/`, `/help/`, `/privacy/`, plus utility and chat pages) into immutable static assets during CI/CD (`npm run build` → `dist/`).
+- **Pre-rendering at Build Time:** Astro compiles all pages (`/`, `/about/`, `/services/`, `/news/`, `/career/`, `/help/`, `/privacy/`, plus utility and chat pages) into immutable static assets during CI/CD (`npm run build` → `dist/`).
 - **Elimination of Web Servers:** no dynamic application server (Apache, Nginx, PHP-FPM, Node) listens on public ports; the Azure Pipeline deploys with `api_location: ""` — there are no Azure Functions.
 - **Database Abstraction:** no SQL/NoSQL database is connected to the public site — SQL injection and direct DB exposure are impossible. Content comes from Git-versioned Markdown/JSON at build time.
 - **Runtime data:** the only client-side data loading is `fetch()` of same-origin JSON files under `/map/` (`map-paths.json`, `offices-structured.json`, `countries.json`) — no cross-origin APIs.
@@ -61,6 +63,13 @@ Dynamic functionality is provided by external services embedded client-side, eac
 | GTM / GA4       | Site-wide analytics (Consent Mode v2) & NPS surveys | All pages (NPS isolated)             | `www.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com` |
 
 Risk controls for third parties: allowlists are strictly pinned in `staticwebapp.config.json`, analytics executes under Google Consent Mode v2 with user opt-in via a site-wide Cookie Consent Banner, and WebSocket origins are pinned to the Genesys EU region (`*.mypurecloud.de`).
+
+### 2.4 Personal Data Handling & Claim Notification Posture
+
+The website includes in-page claim notification forms (`/new-claim-form/`, `/new-claim-form-th/`):
+
+- **Current Operational Posture:** Client-side form submissions are intentionally gated (`action="#"`, submit button disabled) with prominent banners directing users to verified direct email (`help@euro-center.com`) and local assistance offices. These routes are marked `noindex, nofollow` and excluded from the sitemap. This eliminates any risk of unauthenticated or unencrypted transmission of sensitive health/travel insurance data over unverified endpoints.
+- **Future Integration Requirements:** If in-browser form transmission is reactivated, it must target an authenticated, encrypted, and rate-limited backend (e.g. Azure Functions with managed identity) following GDPR and EDPB data minimization guidelines.
 
 ## 3. Access Control & Network Restrictions
 
