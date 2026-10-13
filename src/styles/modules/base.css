@@ -160,6 +160,15 @@ section {
   margin-bottom: 40px;
 }
 
+/* Color helpers */
+.text-blue {
+  color: var(--accent-blue);
+}
+
+.text-royal {
+  color: var(--royal-blue);
+}
+
 /* Reusable Button */
 .btn {
   display: inline-flex;
@@ -200,7 +209,8 @@ section {
   position: relative;
   padding-left: 24px;
   margin-bottom: 14px;
-  color: var(--text-body);
+  color: var(--primary-navy);
+  font-weight: 700;
   font-size: 0.95rem;
 }
 
@@ -218,6 +228,11 @@ section {
 
 .dash-list li strong {
   color: var(--primary-navy);
+}
+
+.dash-list--regular li {
+  font-weight: 400;
+  color: var(--text-body);
 }
 
 /* Shared separator rule */
