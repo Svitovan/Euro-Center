@@ -1,0 +1,211 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/modules/career.css";
+
+const vacancies = (await getCollection("vacancies")).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+
+const careerSchema = {
+  "@type": "ItemList",
+  name: "Euro-Center Career Opportunities",
+  description:
+    "Current job openings in medical and travel assistance operations worldwide.",
+  numberOfItems: vacancies.length,
+  itemListElement: vacancies.map((job, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "JobPosting",
+      title: job.data.title,
+      description: `${job.data.title} at ${job.data.office}. ${job.data.languages}. Location: ${job.data.location}.`,
+      identifier: {
+        "@type": "PropertyValue",
+        name: "Euro-Center",
+        value: job.id,
+      },
+      datePosted: job.data.datePosted.toISOString().split("T")[0],
+      ...(job.data.validThrough && {
+        validThrough: job.data.validThrough.toISOString().split("T")[0],
+      }),
+      employmentType: "FULL_TIME",
+      url: new URL(
+        `/career/${job.id}/`,
+        Astro.site || "https://www.euro-center.com",
+      ).href,
+      hiringOrganization: {
+        "@type": "Organization",
+        name: "Euro-Center",
+        sameAs: "https://www.euro-center.com",
+        logo: "https://www.euro-center.com/favicon.png",
+      },
+      jobLocation: {
+        "@type": "Place",
+        address: {
+          "@type": "PostalAddress",
+          ...(job.data.jobLocationAddress?.streetAddress && {
+            streetAddress: job.data.jobLocationAddress.streetAddress,
+          }),
+          addressLocality:
+            job.data.jobLocationAddress?.addressLocality || "Cape Town",
+          ...(job.data.jobLocationAddress?.addressRegion && {
+            addressRegion: job.data.jobLocationAddress.addressRegion,
+          }),
+          addressCountry: job.data.jobLocationAddress?.addressCountry || "ZA",
+        },
+      },
+    },
+  })),
+};
+---
+
+<Layout
+  title="Career Opportunities"
+  description="Build an international career with purpose at Euro-Center. Explore our current job openings in medical and travel assistance operations."
+  schema={careerSchema}
+>
+  <main id="main-content" class="content-page career-page">
+    <section class="content-page__section">
+      <div class="container content-page__container">
+        <header class="content-page__header">
+          <h1 class="section-heading mb-10">Career Opportunities</h1>
+          <div class="yellow-separator" aria-hidden="true"></div>
+          <p class="career-lead">
+            Take your career further with Euro-Center. Explore our current
+            openings below and join our global network of medical and travel
+            assistance professionals.
+          </p>
+        </header>
+
+        <div class="content-page__body career-body">
+          <div class="vacancies-list">
+            {
+              vacancies.map((job) => (
+                <article class="vacancy-card" id={job.id}>
+                  <div class="vacancy-card__header">
+                    <div class="vacancy-card__badges">
+                      {job.data.statusBadge && (
+                        <span class="job-badge job-badge--active">
+                          {job.data.statusBadge}
+                        </span>
+                      )}
+                      <span class="job-badge">{job.data.office}</span>
+                      <span class="job-badge job-badge--department">
+                        {job.data.department}
+                      </span>
+                    </div>
+                    <span class="vacancy-card__date">
+                      Start: {job.data.startDate}
+                    </span>
+                  </div>
+
+                  <h2 class="vacancy-card__title">
+                    <a href={`/career/${job.id}/`}>{job.data.title}</a>
+                  </h2>
+
+                  <div class="vacancy-card__meta">
+                    <div class="vacancy-card__meta-item">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <span>
+                        <strong>Location:</strong> {job.data.location}
+                      </span>
+                    </div>
+
+                    <div class="vacancy-card__meta-item">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="2"
+                          y="7"
+                          width="20"
+                          height="14"
+                          rx="2"
+                          ry="2"
+                        />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                      </svg>
+                      <span>
+                        <strong>Type:</strong> {job.data.employmentType}
+                      </span>
+                    </div>
+
+                    <div class="vacancy-card__meta-item">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                      </svg>
+                      <span>
+                        <strong>Languages:</strong> {job.data.languages}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="vacancy-card__footer">
+                    <span class="job-meta-item__value">
+                      Shift work: {job.data.shifts}
+                    </span>
+                    <a
+                      href={`/career/${job.id}/`}
+                      class="vacancy-card__cta"
+                      aria-label={`View full details and apply for ${job.data.title}`}
+                    >
+                      View Role &amp; Apply
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </a>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -44,6 +44,17 @@ test("content pages retain shared styles and only their own feature styles", () 
   const claim = pageStyles("new-claim-form/index.html");
   assert.match(claim, /\.claim-page/);
   assert.doesNotMatch(claim, /\.hero-slide|\.news-card/);
+
+  const career = pageStyles("career/index.html");
+  assert.match(career, /\.content-page__body/);
+  assert.match(career, /\.vacancy-card/);
+  assert.doesNotMatch(career, /\.hero-slide|\.claim-page/);
+
+  const vacancy = pageStyles(
+    "career/german-speaking-coordinator-capetown/index.html",
+  );
+  assert.match(vacancy, /\.content-page__body/);
+  assert.match(vacancy, /\.job-meta-grid/);
+  assert.match(vacancy, /\.job-apply-box/);
+  assert.doesNotMatch(vacancy, /\.hero-slide|\.claim-page/);
 });
-
-

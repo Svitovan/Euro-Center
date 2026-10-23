@@ -1,0 +1,250 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/modules/career.css";
+
+export async function getStaticPaths() {
+  const vacancies = await getCollection("vacancies");
+  return vacancies.map((vacancy) => ({
+    params: { id: vacancy.id },
+    props: { vacancy },
+  }));
+}
+
+const { vacancy } = Astro.props;
+const { Content } = await render(vacancy);
+
+const allVacancies = await getCollection("vacancies");
+const otherVacancies = allVacancies
+  .filter((v) => v.id !== vacancy.id)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const currentUrl = new URL(
+  Astro.url.pathname,
+  Astro.site || "https://www.euro-center.com",
+).href;
+
+const jobSchema = {
+  "@type": "JobPosting",
+  title: vacancy.data.title,
+  description: `${vacancy.data.title} at ${vacancy.data.office}. ${vacancy.data.languages}. Location: ${vacancy.data.location}.`,
+  identifier: {
+    "@type": "PropertyValue",
+    name: "Euro-Center",
+    value: vacancy.id,
+  },
+  datePosted: vacancy.data.datePosted.toISOString().split("T")[0],
+  ...(vacancy.data.validThrough && {
+    validThrough: vacancy.data.validThrough.toISOString().split("T")[0],
+  }),
+  employmentType: "FULL_TIME",
+  url: currentUrl,
+  hiringOrganization: {
+    "@type": "Organization",
+    name: "Euro-Center",
+    sameAs: "https://www.euro-center.com",
+    logo: "https://www.euro-center.com/favicon.png",
+  },
+  jobLocation: {
+    "@type": "Place",
+    address: {
+      "@type": "PostalAddress",
+      ...(vacancy.data.jobLocationAddress?.streetAddress && {
+        streetAddress: vacancy.data.jobLocationAddress.streetAddress,
+      }),
+      addressLocality:
+        vacancy.data.jobLocationAddress?.addressLocality || "Cape Town",
+      ...(vacancy.data.jobLocationAddress?.addressRegion && {
+        addressRegion: vacancy.data.jobLocationAddress.addressRegion,
+      }),
+      addressCountry: vacancy.data.jobLocationAddress?.addressCountry || "ZA",
+    },
+  },
+};
+---
+
+<Layout
+  title={`${vacancy.data.title} | Career`}
+  description={`Apply for ${vacancy.data.title} at ${vacancy.data.office}. International medical and travel assistance career opportunity.`}
+  schema={jobSchema}
+>
+  <main id="main-content" class="content-page career-detail-page">
+    <section class="content-page__section">
+      <div class="container content-page__container">
+        <nav class="career-back-nav" aria-label="Back to career opportunities">
+          <a href="/career/" class="career-back-link">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to all opportunities
+          </a>
+        </nav>
+
+        <article class="content-page__body career-body">
+          <header class="vacancy-detail-hero">
+            <div class="vacancy-detail-hero__badges">
+              {
+                vacancy.data.statusBadge && (
+                  <span class="job-badge job-badge--active">
+                    {vacancy.data.statusBadge}
+                  </span>
+                )
+              }
+              <span class="job-badge">{vacancy.data.office}</span>
+              <span class="job-badge job-badge--department">
+                {vacancy.data.department}
+              </span>
+            </div>
+
+            <h1 class="vacancy-detail-hero__title">{vacancy.data.title}</h1>
+            <p class="vacancy-detail-hero__subtitle">
+              <span>{vacancy.data.office}</span>
+              <span class="meta-dot">·</span>
+              <span>{vacancy.data.location}</span>
+            </p>
+          </header>
+
+          <div class="job-meta-grid">
+            <div class="job-meta-item">
+              <span class="job-meta-item__label">Location</span>
+              <span class="job-meta-item__value">{vacancy.data.location}</span>
+            </div>
+            <div class="job-meta-item">
+              <span class="job-meta-item__label">Employment Type</span>
+              <span class="job-meta-item__value">
+                {vacancy.data.employmentType}
+              </span>
+            </div>
+            <div class="job-meta-item">
+              <span class="job-meta-item__label">Languages Required</span>
+              <span class="job-meta-item__value">{vacancy.data.languages}</span>
+            </div>
+            <div class="job-meta-item">
+              <span class="job-meta-item__label">Shifts</span>
+              <span class="job-meta-item__value">{vacancy.data.shifts}</span>
+            </div>
+            <div class="job-meta-item">
+              <span class="job-meta-item__label">Start Date</span>
+              <span class="job-meta-item__value">{vacancy.data.startDate}</span>
+            </div>
+            <div class="job-meta-item">
+              <span class="job-meta-item__label">Department</span>
+              <span class="job-meta-item__value">
+                {vacancy.data.department}
+              </span>
+            </div>
+          </div>
+
+          <div class="job-article">
+            <Content />
+
+            {
+              vacancy.data.highlights && vacancy.data.highlights.length > 0 && (
+                <div class="job-highlights-card">
+                  <h2 class="job-highlights-card__title">
+                    {vacancy.data.highlightsTitle ||
+                      "What Makes the Role Exciting?"}
+                  </h2>
+                  <ul class="job-highlights-list">
+                    {vacancy.data.highlights.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            }
+          </div>
+
+          <div class="job-apply-box" id="apply">
+            <div class="job-apply-box__content">
+              <h2 class="job-apply-box__title">Ready to Apply?</h2>
+              <p class="job-apply-box__desc">
+                If you’re ready to turn your language skills into an
+                international career with purpose, send your updated CV directly
+                to our HR team.
+              </p>
+              <div class="job-apply-box__actions">
+                <a
+                  href={`mailto:${vacancy.data.email}?subject=Application%20-%20${encodeURIComponent(vacancy.data.title)}`}
+                  class="btn--apply"
+                >
+                  Apply via Email
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    ></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </a>
+                <span class="job-apply-box__email">
+                  Send your CV to:{" "}
+                  <a href={`mailto:${vacancy.data.email}`}>
+                    {vacancy.data.email}
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div class="job-apply-box__share">
+              <p>
+                Know someone who would thrive in this role? Share this
+                opportunity with them!
+              </p>
+            </div>
+          </div>
+
+          {
+            otherVacancies.length > 0 && (
+              <section class="other-vacancies">
+                <h2 class="other-vacancies__title">Other Open Opportunities</h2>
+                <div class="other-vacancies__grid">
+                  {otherVacancies.map((other) => (
+                    <a
+                      href={`/career/${other.id}/`}
+                      class="other-vacancies__card"
+                    >
+                      <div class="vacancy-card__badges">
+                        {other.data.statusBadge && (
+                          <span class="job-badge job-badge--active">
+                            {other.data.statusBadge}
+                          </span>
+                        )}
+                        <span class="job-badge">{other.data.office}</span>
+                      </div>
+                      <h3 class="other-vacancies__card-title">
+                        {other.data.title}
+                      </h3>
+                      <p class="other-vacancies__card-meta">
+                        {other.data.department} · {other.data.employmentType}
+                      </p>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+        </article>
+      </div>
+    </section>
+  </main>
+</Layout>
