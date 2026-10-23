@@ -278,6 +278,24 @@
       }
     },
     {
+      "route": "/apple-touch-icon*",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      }
+    },
+    {
+      "route": "/icon-*",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      }
+    },
+    {
+      "route": "/site.webmanifest",
+      "headers": {
+        "Cache-Control": "public, max-age=604800"
+      }
+    },
+    {
       "route": "/og-default*",
       "headers": {
         "Cache-Control": "public, max-age=604800"
