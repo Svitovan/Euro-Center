@@ -1,6 +1,6 @@
 # Euro-Center Web
 
-Astro-based website for Euro-Center global assistance services. The project contains the public homepage, About Us and Services pages, shared layout components, and an interactive global office map.
+Official Astro-based production website for Euro-Center global assistance services, live at [euro-center.com](https://www.euro-center.com). The project contains public company pages, services, career vacancies, legal notices, insurer live chats, feedback questionnaires, claim notification forms, and an interactive global office map.
 
 ## Requirements
 
@@ -47,28 +47,31 @@ The site is available at `http://localhost:4321`.
 | `npm test`                          | Build site and run Node automated test suite    |
 | `npm run check`                     | Run Astro and TypeScript diagnostic type checks |
 | `npm run lint`                      | Run ESLint with recommended JS/TS/Astro rules   |
+| `npm run format`                    | Auto-format codebase using Prettier             |
 | `npm run astro -- --help`           | Show Astro CLI help                             |
 
 ## Environments & Deployment Status
 
-- **Target Production Host:** `https://www.euro-center.com` (currently served by legacy WordPress; DNS cutover to Azure Static Web Apps is pending final release sign-off).
-- **Active Pre-Production Staging:** Azure Static Web Apps staging slot 7 at `https://gentle-forest-0542aab03.7.azurestaticapps.net/`.
-- **CI/CD Quality Gates:** Managed in Azure DevOps via `azure-static-web-apps-gentle-forest-0542aab03.yml` (enforcing clean install, lint, check, tests, and npm audit gates before deployment).
-- **Claim Handling Posture:** Client-side claim form submission is temporarily gated (`action="#"`, submit button disabled) directing users to verified direct email (`help@euro-center.com`) and local assistance offices, pending secure backend integration.
+- **Production Host:** `https://www.euro-center.com` (and `https://euro-center.com`), live in production on Azure Static Web Apps (replacing legacy WordPress).
+- **Staging / Preview Environments:** Azure Static Web Apps preview environments generated per PR/deployment branch (e.g. `https://gentle-forest-0542aab03.7.azurestaticapps.net/`).
+- **CI/CD Pipeline:** Managed in Azure DevOps via `azure-static-web-apps-gentle-forest-0542aab03.yml`. Pushes to `master` automatically run quality gates (`npm ci`, `npm run lint`, `npm run check`, `npm test`, `npm audit --audit-level=high`, artifact checks) and deploy directly to Azure Static Web Apps production.
+- **Claim Notification Handling:** Client-side claim notification form submission (`/new-claim-form/`, `/new-claim-form-th/`) is gated with client-side validation and file attachment security, directing users to verified direct assistance email (`help@euro-center.com`) and local assistance offices pending secure backend API integration.
 
-## Route Inventory (22 Surfaces)
+## Route Inventory (24 Surfaces)
 
 ### Core Content Pages
 
-- `/` — Homepage with hero slider, services, case studies and interactive map
+- `/` — Homepage with hero slider, services, case studies, animated counters, and interactive map
 - `/about/` — About Us page
 - `/services/` — Services page
 - `/brochures/` — PDF Brochures library
-- `/news/` — News & publications list
-- `/career/` — Career vacancies
+- `/news/` — News & publications list (content collection `news`)
+- `/career/` — Career vacancies overview
+- `/career/[id]/` — Dedicated job vacancy detail pages (content collection `vacancies`, e.g. `/career/german-speaking-coordinator-capetown/`)
 - `/help/` — Help center & video tutorials
-- `/privacy/` — Privacy Policy & cookie disclosure
-- `/404/` (`/404.html`) — Custom 404 Not Found page
+- `/privacy/` — Privacy Policy & cookie disclosure (GDPR compliance)
+- `/imprint/` — Legal notice & company registration information (Imprint / Impressum)
+- `/404/` (`/404.html`) — Custom 404 Not Found page (configured with Azure SWA HTTP 404 responseOverrides)
 
 ### Claim Notification Pages
 
@@ -95,32 +98,51 @@ The site is available at `http://localhost:4321`.
 ```text
 /
 ├── public/
+│   ├── download/                   # Customer guides, activation video and PDFs
 │   ├── map/
 │   │   ├── assets/                 # Map SVG assets and office pins
 │   │   ├── css/styles.css          # Map-specific stylesheet
 │   │   ├── js/                     # Map controller and fallback data
 │   │   ├── *.json                  # Map paths, offices and country data
 │   │   └── index.html               # Standalone map document
-│   └── video/                      # Public video assets
+│   ├── outlook/                    # Email signatures, logos and holiday banners
+│   ├── video/                      # Public video assets
+│   ├── staticwebapp.config.json    # Azure SWA routing, 301 redirects & security headers
+│   └── robots.txt
 ├── src/
-│   ├── assets/                     # Images and SVGs processed by Astro
+│   ├── assets/                     # Images and SVGs processed and optimized by Astro
 │   ├── components/
+│   │   ├── chats/                  # Insurer live chat widget embed components
+│   │   ├── forms/                  # Microsoft Forms embeds
 │   │   ├── Header.astro            # Global navigation header
 │   │   ├── Footer.astro            # Global footer
 │   │   ├── HeroSlider.astro        # Homepage hero feature slider
 │   │   ├── StatsCounter.astro      # Homepage animated stats counters
 │   │   ├── ServiceRows.astro       # Homepage service segment rows
 │   │   ├── InteractiveMap.astro    # Embedded interactive world map
-│   │   └── CaseStudies.astro       # Homepage case studies carousel
-│   ├── content/                    # News & media content collections
+│   │   ├── CaseStudies.astro       # Homepage case studies carousel
+│   │   ├── CookieConsent.astro     # GDPR-compliant cookie consent banner
+│   │   ├── GoogleAnalytics.astro   # Consent-gated Google Analytics 4 integration
+│   │   └── VideoPlayer.astro       # Accessible video player component
+│   ├── content/                    # Content collections
+│   │   ├── news/                   # News and press releases Markdown files
+│   │   └── vacancies/              # Job vacancies Markdown files
 │   ├── layouts/
 │   │   └── Layout.astro            # Base HTML layout with SEO & OpenGraph
-│   ├── pages/                      # Static routes (index, about, services, etc.)
+│   ├── pages/                      # Static routes (index, about, services, career, imprint, etc.)
 │   ├── scripts/
+│   │   ├── claim-form.js           # Claim notification form logic & file attachments
 │   │   ├── mobile-nav.js           # Global mobile navigation handler
 │   │   └── home-interactive.js     # Homepage animations & sliders
 │   └── styles/
-│       └── styles.css              # Consolidated site stylesheet
+│       ├── styles.css              # Main stylesheet entry point
+│       └── modules/                # Modular CSS (base, header, footer, page-specific modules)
+├── tests/                          # Automated Node.js test suite
+│   ├── analytics-consent.test.mjs  # GA4 consent gating and GDPR verification
+│   ├── claim-file-upload.test.mjs  # File upload validation & security
+│   ├── map-loading.test.mjs        # Map resource loading, retry and error handling
+│   ├── page-styles.test.mjs        # CSS modularization & scope isolation tests
+│   └── redirects.test.mjs          # Azure SWA 301 redirects and 404 responseOverrides
 ├── AGENTS.md
 ├── package.json
 └── README.md
@@ -168,21 +190,22 @@ The JSON files should also be valid JSON and the map resources should be reachab
 
 ## Code Quality & Tooling
 
-To maintain code consistency and prevent bad commits, the project enforces automated checks:
+To maintain code consistency and prevent regressions, the project enforces automated checks:
 
 - **ESLint**: Static code analysis for JS/TS and `.astro` files via `eslint-plugin-astro`.
 - **Prettier**: Code formatting using `prettier-plugin-astro`.
-- **TypeScript**: Static type checking for components and scripts.
+- **TypeScript & Astro Check**: Static type checking and diagnostic checks via `astro check`.
 - **Husky & lint-staged**: Intercepts `git commit` to automatically format and lint staged files before committing.
+- **Automated Test Suite**: Node.js test runner (`npm test`) covering analytics consent, claim form file handling, map loading resilience, scoped page stylesheet isolation, and SWA redirect mappings.
 
 ### Code Quality Commands
 
-| Command          | Description                                                    |
-| ---------------- | -------------------------------------------------------------- |
-| `npm run lint`   | Run ESLint checks                                              |
-| `npm run format` | Auto-format codebase using Prettier                            |
-| `npm run check`  | Run Astro TypeScript diagnostics                               |
-| `npm test`       | Build and test analytics consent on the homepage and NPS pages |
+| Command          | Description                                                  |
+| ---------------- | ------------------------------------------------------------ |
+| `npm run lint`   | Run ESLint checks                                            |
+| `npm run format` | Auto-format codebase using Prettier                          |
+| `npm run check`  | Run Astro TypeScript diagnostics                             |
+| `npm test`       | Build site and run automated test suite (`tests/*.test.mjs`) |
 
 ## Documentation
 
