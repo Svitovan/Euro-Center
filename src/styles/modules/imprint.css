@@ -1,0 +1,216 @@
+/* Imprint Page Styles */
+.imprint-lead {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.imprint-body {
+  padding: 40px;
+}
+
+/* ==========================================================================
+   Operator & Contact Cards
+   ========================================================================== */
+
+.imprint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.imprint-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.imprint-card:hover {
+  border-color: var(--accent-blue);
+  box-shadow: 0 8px 24px rgba(12, 30, 67, 0.06);
+}
+
+.imprint-card__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.imprint-card__icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: var(--accent-blue);
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+}
+
+.imprint-card__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin: 0;
+}
+
+.imprint-card__company {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--royal-blue);
+  margin-bottom: 8px;
+}
+
+.imprint-card__address {
+  font-style: normal;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-body);
+  margin-bottom: 16px;
+}
+
+.imprint-meta-box {
+  margin-top: auto;
+  padding: 14px 16px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+}
+
+.imprint-meta-text {
+  font-size: 0.85rem;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.imprint-id-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.imprint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary-navy);
+  background-color: var(--bg-light);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+}
+
+.imprint-badge strong {
+  color: var(--royal-blue);
+}
+
+/* Contact Person specific styles */
+.imprint-contact-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin-bottom: 14px;
+}
+
+.imprint-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.imprint-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.imprint-contact-item svg {
+  flex-shrink: 0;
+  color: var(--accent-blue);
+}
+
+.imprint-link {
+  color: var(--royal-blue);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+  word-break: break-word;
+}
+
+.imprint-link:hover {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Legal Disclaimers (Liability & Copyright)
+   ========================================================================== */
+
+.imprint-legal-section {
+  padding-top: 32px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.imprint-legal-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.imprint-section-heading {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin-bottom: 8px;
+}
+
+.imprint-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-body);
+  margin-bottom: 12px;
+}
+
+.imprint-text:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .imprint-body {
+    padding: 24px 16px;
+  }
+
+  .imprint-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .imprint-card {
+    padding: 20px;
+  }
+
+  .imprint-legal-section {
+    padding-top: 24px;
+    gap: 22px;
+  }
+}

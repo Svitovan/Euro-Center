@@ -57,4 +57,10 @@ test("content pages retain shared styles and only their own feature styles", () 
   assert.match(vacancy, /\.job-meta-grid/);
   assert.match(vacancy, /\.job-apply-box/);
   assert.doesNotMatch(vacancy, /\.hero-slide|\.claim-page/);
+
+  const imprint = pageStyles("imprint/index.html");
+  assert.match(imprint, /\.content-page__body/);
+  assert.match(imprint, /\.imprint-body/);
+  assert.match(imprint, /\.imprint-card/);
+  assert.doesNotMatch(imprint, /\.hero-slide|\.claim-page/);
 });
