@@ -68,18 +68,19 @@ const newsSchema = {
                   </time>
                 </div>
                 <div class="news-card__content">
+                  <Image
+                    src={item.data.image}
+                    alt={item.data.imageAlt}
+                    class="news-card__image"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div class="news-card__text">
                     {item.data.description && <p>{item.data.description}</p>}
                     <div class="news-card__markdown">
                       <item.Content />
                     </div>
                   </div>
-                  <Image
-                    src={item.data.image}
-                    alt={item.data.imageAlt}
-                    loading="lazy"
-                    decoding="async"
-                  />
                 </div>
               </article>
             ))
