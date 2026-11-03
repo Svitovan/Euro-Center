@@ -1,4 +1,4 @@
-# Euro-Center Web
+# Euro-Center Web 1
 
 Official Astro-based production website for Euro-Center global assistance services, live at [euro-center.com](https://www.euro-center.com). The project contains public company pages, services, career vacancies, legal notices, insurer live chats, feedback questionnaires, claim notification forms, and an interactive global office map.
 
