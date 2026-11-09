@@ -59,7 +59,7 @@
 .imprint-card__title {
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
   margin: 0;
 }
 
@@ -120,7 +120,7 @@
 .imprint-contact-name {
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--primary-navy);
+  color: var(--royal-blue);
   margin-bottom: 14px;
 }
 
@@ -173,6 +173,7 @@
 .imprint-legal-block {
   display: flex;
   flex-direction: column;
+  padding: 0;
 }
 
 .imprint-section-heading {
