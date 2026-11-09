@@ -6,12 +6,12 @@ location: "Pier Place, Foreshore, Cape Town, South Africa"
 employmentType: "Permanent"
 languages: "German (C1/C2 or Native) & English (Fluent)"
 shifts: "Yes, including evenings, nights and weekends"
-startDate: "21 September 2026"
+startDate: "4 January 2027"
 email: "hr.capetown@euro-center.com"
 statusBadge: "Now Hiring"
 order: 1
 datePosted: 2026-08-01
-validThrough: 2026-12-31
+validThrough: 2027-01-21
 jobLocationAddress:
   streetAddress: "Pier Place, Foreshore"
   addressLocality: "Cape Town"
