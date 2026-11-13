@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatLanding from "../components/chats/ChatLanding.astro";
+---
+
+<Layout
+  title="ERGO Reiseversicherung"
+  description="Willkommen bei der Notrufzentrale der ERGO Reiseversicherung – powered by Euro-Center. Hier organisieren unsere Assistance-Experten weltweit Hilfe in medizinischen Fragen – 24 Stunden am Tag."
+  noindex={true}
+>
+  <main id="main-content">
+    <ChatLanding
+      heading="ERGO Reiseversicherung"
+      image="/images/chat/ecbot.png"
+      imageAlt="Euro-Center chat assistant"
+      description="Willkommen bei der Notrufzentrale der ERGO Reiseversicherung – powered by Euro-Center. Hier organisieren unsere Assistance-Experten weltweit Hilfe in medizinischen Fragen – 24 Stunden am Tag.
+      Bitte klicken Sie auf das Icon unten Rechts um den Dialog
+      zum Chat oder zur Internettelefonie zu öffnen. Über Chat und Internettelefonie
+      können Sie uns erreichen, ohne dass Telefoniekosten anfallen
+      – einfach über WiFi oder eine andere Datenverbindung."
+    />
+    <script
+      is:inline
+      async
+      src="https://asset.trueengage.com/accounts/44f75570-2954-4e69-9afd-ded4e567fe3a/widget.js"
+    ></script>
+  </main>
+</Layout>
