@@ -1,0 +1,154 @@
+{
+  "hero": {
+    "heading": "Euro-Center — Assistance locale dans le monde entier",
+    "galleryLabel": "Galerie des fonctionnalités principales",
+    "navigationLabel": "Navigation de la galerie principale",
+    "slideLabel": "Diapositive {number}",
+    "pause": "Mettre en pause le diaporama",
+    "resume": "Lire le diaporama",
+    "slides": [
+      {
+        "title": "Nous avons mis en place un réseau de 70 000 établissements médicaux.<br /><span class=\"text-blue\">Dans le monde entier.</span>",
+        "subtitle": "Nous avons mis en place un réseau mondial sans égal pour les solutions d'assistance sans espèces.<br /><strong>Mondial. Etendu. Fiable. Connecté.</strong>",
+        "btnText": "À PROPOS DE NOUS",
+        "imageAlt": "Partenaires éprouvés dans le monde entier"
+      },
+      {
+        "title": "Nous travaillons uniquement avec des partenaires qui ont fait leurs preuves.<br /><span class=\"text-blue\">Dans le monde entier.</span>",
+        "subtitle": "Nous avons mis en place un réseau mondial sans égal pour les solutions d'assistance sans espèces.<br /><strong>Mondial. Etendu. Fiable. Connecté.</strong>",
+        "btnText": "À PROPOS DE NOUS",
+        "imageAlt": "Réseau de partenaires éprouvés"
+      },
+      {
+        "title": "Depuis plus de 50 ans, nous avons traité avec fiabilité des milliers de dossiers.<br /><span class=\"text-blue\">Dans le monde entier.</span>",
+        "subtitle": "Nous avons mis en place un réseau mondial sans égal pour les solutions d'assistance sans espèces.<br /><strong>Mondial. Etendu. Fiable. Connecté.</strong>",
+        "btnText": "À PROPOS DE NOUS",
+        "imageAlt": "Plus de 50 ans d'expérience"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "target": 55,
+      "label": "années d'expérience"
+    },
+    {
+      "target": 100,
+      "hasPlus": true,
+      "label": "clients B2B pleinement satisfaits"
+    },
+    {
+      "target": 12,
+      "label": "centres d’assistance dans le monde entier"
+    }
+  ],
+  "services": [
+    {
+      "imageAlt": "Solutions d'assurance voyage et expatriés",
+      "title": "Compagnies d'assurance voyage et expatriés",
+      "description": "Euro-Center fournit des services à ses sociétés actionnaires d'assurance expatriés et de voyages depuis 1971. De nombreuses sociétés du groupe Munich Re, qui comptent plusieurs compagnies d'assurance tierces du monde entier, ont depuis bénéficié de nos services. Parmi nos clients du secteur des assurances figurent des acteurs mondiaux, ainsi que des entreprises plus petites. En fonction de leurs besoins spécifiques <strong>, nous fournissons une assistance d'urgence via nos centres d'assistance disponibles 24h/24 et 7j/7 et nos plateformes linguistiques choisies, une assistance voyage, la gestion des sinistres, des services spécialisés pour expatriés et des services associés.</strong>",
+      "items": [
+        "Assistance et conseils aux voyageurs",
+        "Plateformes multilingues",
+        "Gestion des sinistres et maîtrise des coûts",
+        "Solutions d'externalisation du service client et de la gestion des sinistres",
+        "Rapports par pays",
+        "Services associés : soutien psychologique et solutions de sécurité"
+      ],
+      "btnText": "TOUS NOS SERVICES"
+    },
+    {
+      "imageAlt": "réseaux d'entreprises d'assistance",
+      "title": "Sociétés d'assistance",
+      "description": "Les sociétés d'assistance disposant de leurs propres centres d'appels ouverts 24h/24 et 7j/7 bénéficient <strong>d'un accès direct à nos 12 Euro-Centers couvrant toutes les régions du monde et apportent un savoir-faire spécialisé et une connaissance approfondie du contexte local.</strong> Au lieu de collaborer avec plusieurs tiers administrateurs à travers le monde, elles bénéficient <strong>d'une solution unique et intégrée couvrant l'assistance et le réseau dans tous les pays et territoires.</strong> Parmi nos clients en matière d'assistance figurent des entreprises du top 5 mondial, ainsi que des structures plus petites et spécialisées.",
+      "items": [
+        "Conseils et savoir-faire locaux",
+        "Trouver les meilleurs prestataires en termes de qualité et de coût",
+        "Soutien à la gestion des cas",
+        "Compétences linguistiques locales",
+        "Devis d'ambulance aérienne",
+        "Accès en temps réel à une interface du système de gestion des dossiers Euro-Centers"
+      ],
+      "btnText": "TOUS NOS SERVICES"
+    },
+    {
+      "imageAlt": "Assistance et soutien aux entreprises",
+      "title": "Entreprises",
+      "description": "Les entreprises qui sont auto-assurées ou partiellement auto-assurées bénéficient d'une aide.<strong> Assistance médicale complète 24h/24 et 7j/7, accès au réseau local, services sans espèces, conseils et solutions d'évacuation. Divers services de sécurité, des solutions de personnel médical à distance sur site et des services de santé au travail peuvent être choisis en option.</strong>",
+      "items": [
+        "Solutions d'assistance d'urgence",
+        "Solution d'application de réseau de fournisseurs",
+        "Élaboration de plans d'intervention d'urgence médicale (MERP)",
+        "Services associés : solutions de soutien et de sécurité en surface",
+        "Assistance et conseils aux employés expatriés et locaux",
+        "Services de santé au travail"
+      ],
+      "btnText": "TOUS NOS SERVICES"
+    }
+  ],
+  "cases": {
+    "heading": "Études de cas",
+    "carouselLabel": "Carrousel des études de cas",
+    "previous": "Diapositive précédente de l'étude de cas",
+    "next": "Diapositive suivante de l'étude de cas",
+    "paginationLabel": "Pagination des études de cas",
+    "slideLabel": "Étude de cas {number}",
+    "studies": [
+      {
+        "title": "Choisir le bon prestataire à Singapour",
+        "col1": "Un expatrié à Singapour, bénéficiant d'une assurance expatrié européenne, a informé Euro-Center Bangkok que son médecin lui avait recommandé de subir une opération de la colonne lombaire, une intervention très délicate. L'équipe d'assistance de Bangkok a recommandé un deuxième avis médical en raison de la complexité de l'intervention chirurgicale. Il a été signalé que le coût pouvait être extrêmement élevé dans certains centres médicaux de Singapour, sans pour autant garantir un traitement de qualité supérieure.",
+        "col2": "L'expatrié avait besoin de l'intervention chirurgicale et a donc été admis dans un établissement médical partenaire d'Euro-Center. Outre une gestion du dossier sans accroc, cela a permis de réaliser des économies de 20 000 euros sur les frais médicaux par rapport au devis initial obtenu par l’expatrié auprès d’un prestataire extérieur au réseau d’Euro-Center."
+      },
+      {
+        "title": "Transport de vaccins vers l'Éthiopie",
+        "col1": "Un vaccin spécifique, indisponible en Éthiopie, était nécessaire de toute urgence pour une famille expatriée. La famille a demandé des vols commerciaux pour le Kenya afin d'obtenir les vaccins. Euro-Center Le Cap a organisé l'importation du vaccin en Éthiopie via l'un de ses prestataires de services médicaux à Addis-Abeba.",
+        "col2": "Le vaccin était légalement enregistré et stocké chez l'un des prestataires médicaux agréés d'Euro-Center. Euro-Center Le Cap a organisé la vaccination de la famille par l'intermédiaire d'une infirmière locale agréée. La famille a ainsi évité un vol contraignant pour Nairobi, et la compagnie d'assurance a économisé 5 200 euros."
+      },
+      {
+        "title": "Deuxième avis médical pour un enfant en vacances en Turquie",
+        "col1": "Un garçon de 9 ans, en vacances avec sa famille en Turquie, a été admis dans un hôpital local d'Izmir pour des douleurs abdominales. Le rapport médical obtenu auprès de l'Euro-Center d'Istanbul a révélé un diagnostic d'appendicite aiguë. L'équipe médicale d'Euro-Center a examiné le rapport et n'a trouvé aucune preuve de cela. L'Euro-Center Istanbul a immédiatement transféré l'enfant dans un autre hôpital d'Izmir, faisant partie du réseau de prestataires de l'Euro-Center.",
+        "col2": "Cet hôpital a diagnostiqué chez le garçon une lymphangite abdominale, qui a été traitée avec succès. L'enfant a pu quitter l'hôpital le lendemain de son traitement. Économies totales : 10 000 euros et, plus important encore, un garçon de 9 ans a évité une intervention chirurgicale inutile."
+      },
+      {
+        "title": "Soutien sécuritaire suite au séisme en Indonésie",
+        "col1": "Lorsqu'un important séisme a frappé l'île indonésienne de Sulawesi en janvier 2021, les ressources locales ont été mises à rude épreuve et les établissements médicaux des environs ont été débordés. Un touriste tchèque a été blessé lors du tremblement de terre. Il a contacté l'équipe d'assistance d'urgence d'Euro-Center à Prague. L'équipe médicale a évalué ses blessures par liaison vidéo et a confirmé qu'il était en assez bonne santé pour être transporté par vol commercial. L'extraction de la zone posait toutefois problème.",
+        "col2": "Le partenaire de sécurité d'Euro-Center a été activé par l'équipe d'urgence de Prague, même s'il était évident qu'un soutien local était nécessaire. L'Asie étant sous la responsabilité d'Euro-Center Bangkok, ils ont fait appel à un consultant en sécurité local possédant des compétences linguistiques et des contacts locaux. Le consultant local en sécurité a organisé le transport aérien jusqu'à la ville de Balikpapan, où le touriste tchèque pourrait recevoir des soins avant de rentrer chez lui."
+      },
+      {
+        "title": "Retards de bagages et annulations de vols en Europe",
+        "col1": "En raison de la hausse inattendue du trafic aérien suite à la pandémie de COVID-19, de nombreux vols ont été retardés ou annulés. Cela a entraîné un nombre sans précédent de demandes d'assistance pour l'hébergement d'urgence. Euro-Center Majorque, Euro-Center Chypre et Euro-Center Prague sont responsables des destinations touristiques à fort volume en Europe.",
+        "col2": "Chaque bureau a travaillé sans relâche pour répondre aux demandes d'assistance suite aux retards ou annulations de vols. En élargissant le rayon d'action du réseau local d'hôtels et de maisons d'hôtes, des zones éloignées des zones touristiques surbookées, des villes et des aéroports ont été trouvées afin de garantir l'hébergement des nombreux touristes bloqués."
+      },
+      {
+        "title": "Consultation médicale spécialisée par télémédecine pour un assuré vivant à distance",
+        "col1": "Un assuré aux Tonga a subi une lacération au poignet gauche à la suite d'un accident de machette. Le diagnostic suspecté était une rupture du tendon. En raison du manque de soins médicaux spécialisés aux Tonga, Euro-Center Sydney a organisé une téléconsultation avec un spécialiste des membres supérieurs à Brisbane, en Australie.",
+        "col2": "Euro-Center Sydney a également apporté son soutien au titulaire de la police en obtenant un visa médical et en organisant son voyage jusqu'à Brisbane, plutôt qu'en Nouvelle-Zélande, ce qui était plus pratique pour le titulaire et a permis à l'assurance d'économiser 3 900 euros."
+      },
+      {
+        "title": "Évacuation médicale de Mogadiscio à Nairobi puis à Manille via trois agences locales d'Euro-Center",
+        "col1": "L'équipe d'intervention d'Euro-Center a été contactée par un client corporatif des Émirats arabes unis après qu'un consultant philippin de 38 ans, basé à Mogadiscio, en Somalie, ait été gravement malade du COVID-19. Souffrant de fièvre, de maux de tête, de nausées et d'une chute rapide de son taux d'oxygène, il nécessitait des soins spécialisés urgents qui n'étaient pas disponibles localement. Euro-Center Le Cap s'est coordonné avec l'équipe médicale disponible 24h/24 et 7j/7 à Prague, qui a organisé une évacuation par ambulance aérienne vers Nairobi, au Kenya. Dans les 24 heures, le patient a été transféré en toute sécurité et admis dans une unité de soins intensifs d'un hôpital privé.",
+        "col2": "Après deux mois de traitement, il a pu quitter l'hôpital et est resté à Nairobi pour un suivi médical, son hébergement et son transport étant organisés par Euro-Center. Une fois apte à voyager, il s'est envolé pour les Philippines, où Euro-Center Bangkok a géré sa quarantaine, son transport ultérieur et sa réadaptation, y compris ses rendez-vous de physiothérapie et de pneumologie. Plusieurs mois plus tard, le consultant s'est complètement rétabli et est retourné travailler en Somalie."
+      },
+      {
+        "title": "Évacuation par bateau d'une île grecque",
+        "col1": "Un assuré a été victime d'un grave accident de moto sur une petite île grecque, qui ne dispose que d'un seul centre médical public aux capacités limitées. Le titulaire de la police d'assurance devait être transféré vers l'île la plus proche disposant de capacités médicales adéquates pour un examen IRM et un éventuel traitement. L'île ne disposait pas de piste d'atterrissage, le titulaire de la police d'assurance ne pouvait donc pas être transporté par ambulance aérienne, la distance étant trop importante pour un transfert par hélicoptère. Le seul moyen de transport officiel pour quitter l'île était le ferry. Malheureusement, il n'était pas garanti que le titulaire de la police puisse effectuer ce trajet allongé à plat, ce qui était médicalement essentiel.",
+        "col2": "Par conséquent, Euro-Center Chypre a affrété un hors-bord privé qui a rapidement transporté l'assuré jusqu'à l'île appropriée la plus proche. Le trajet n'était pas particulièrement confortable, mais il n'a duré que 30 minutes. Une ambulance terrestre a été dépêchée pour venir chercher l'assuré au quai. Il a ensuite été conduit dans un centre médical partenaire du réseau de prestataires d'Euro-Center. Une IRM a été réalisée, le titulaire de la police d'assurance a été admis pour traitement. Euro-Center Chypre a réservé un hôtel à proximité pour son épouse. Après quelques jours de traitement, le titulaire de la police d'assurance a été rapatrié dans son pays d'origine par avion sanitaire."
+      },
+      {
+        "title": "Prestataires de soins de santé sur liste noire",
+        "col1": "Euro-Center Sydney a été sollicité pour organiser une prise en charge sans avance de frais pour un assuré auprès d'un médecin d'un centre médical d'Adélaïde. Le titulaire de la police avait déjà pris rendez-vous avec le médecin. Le prestataire ne faisait pas partie du réseau Euro-Center. Le rendez-vous étant déjà confirmé, Euro-Center Sydney a vérifié les références du prestataire, à savoir sa licence, son assurance et son inscription. L’objectif étant que, si le prestataire était de bonne qualité, il puisse être contacté pour devenir membre du réseau Euro-Center et proposer des services sans espèces.",
+        "col2": "Lors de la vérification de l'inscription du prestataire, Euro-Center Sydney a constaté que le médecin que l'assuré allait consulter était soumis à neuf restrictions différentes dans l'exercice de la médecine ; c'est un signal d'alarme. Le fournisseur a donc été ajouté à la base de données du réseau en tant que « liste noire ». Lorsque le titulaire de la police a été informé, il a exprimé sa gratitude et a accepté de déplacer son rendez-vous chez un autre prestataire médical du réseau de prestataires privilégiés d'Euro-Center Sydney en Australie-Méridionale."
+      },
+      {
+        "title": "Réductions hors réseau EC",
+        "col1": "Une femme assurée s'est cognée la tête sur le fond marin en tombant d'un bateau dans les eaux peu profondes au large de Cancún, au Mexique. L'assurance de la titulaire venait d'expirer, mais l'assureur a accepté de couvrir l'accident à titre gracieux en raison de son état critique. Avant qu'Euro-Center ne soit contacté, la titulaire de la police d'assurance a été conduite dans un hôpital touristique de Cancún, réputé pour ses factures médicales excessivement élevées. Euro-Center n'oriente généralement pas ses assurés vers cet établissement ; il existe d'autres hôpitaux d'excellente qualité et à prix raisonnables dans les environs, au sein du réseau Euro-Center.",
+        "col2": "La titulaire de la police d'assurance nécessitait une intervention chirurgicale et des soins postopératoires très complexes. L'assureur a demandé à Euro-Center São Paulo de gérer soigneusement le dossier afin de minimiser la facture totale, étant donné l'absence d'assurance réelle. Euro-Center São Paulo et l'équipe médicale mondiale d'Euro-Center sont restés en contact étroit avec la titulaire de la police d'assurance, les compagnons de voyage et les médecins traitants. Des audits médicaux ont été réalisés tout au long de l'affaire. La facture finale s'élevait à près de 500 000 USD, Euro-Center São Paulo a négocié une remise de 18 %. L'hôpital était situé en dehors du réseau d'Euro-Center ; cependant, la réputation locale d'Euro-Center et son professionnalisme dans le secteur, associés à un paiement rapide, ont permis d'obtenir cette réduction."
+      }
+    ]
+  },
+  "banner": {
+    "title": "Réseau mondial de solutions d'assistance globale",
+    "description": "Rapprocher les gens. Dans le monde entier. Nous rendons les voyages plus sûrs. Cela signifie plus de voyages, plus de rencontres personnelles, une meilleure compréhension mutuelle et, au final, un monde meilleur.",
+    "imageAlt": "Secouriste d'Euro-Center"
+  }
+}

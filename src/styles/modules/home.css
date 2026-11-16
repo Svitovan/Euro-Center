@@ -483,6 +483,18 @@
     width: 100%;
   }
 
+  .service-row-content {
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .slide-subtitle {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
   .slide-grid {
     grid-template-columns: 1fr;
     gap: 20px;

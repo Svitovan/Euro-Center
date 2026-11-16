@@ -1,0 +1,48 @@
+---
+import { common } from "../i18n/common";
+import {
+  languageNames,
+  locales,
+  localePath,
+  type Locale,
+  type PageKey,
+} from "../i18n/routes";
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+const { locale, page } = Astro.props;
+---
+
+<details class="language-switcher">
+  <summary
+    aria-label={`${common[locale].languageLabel}: ${languageNames[locale]}`}
+  >
+    <span lang={locale}>{locale.toUpperCase()}</span>
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="m3 7.5 3-3 3 3" stroke="currentColor" stroke-width="1.5"></path>
+    </svg>
+  </summary>
+  <nav aria-label={common[locale].languageLabel}>
+    {
+      locales.map((language) => (
+        <a
+          href={localePath(language, page)}
+          lang={language}
+          hreflang={language}
+          aria-current={locale === language ? "true" : undefined}
+        >
+          {languageNames[language]}
+        </a>
+      ))
+    }
+  </nav>
+</details>

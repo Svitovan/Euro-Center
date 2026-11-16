@@ -1,6 +1,23 @@
 ---
 import footerLogo from "../assets/EuroCenterLogoWhite.svg";
 import linkedinIcon from "../assets/linkedin.svg";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { common } from "../i18n/common";
+import { localePath, type Locale, type PageKey } from "../i18n/routes";
+
+interface Props {
+  locale?: Locale;
+  page?: PageKey;
+}
+const { locale = "en", page } = Astro.props;
+const copy = common[locale];
+const englishOnlyLinks = [
+  { href: "/help/", label: copy.help },
+  { href: "/news/", label: copy.news },
+  { href: "/brochures/", label: copy.brochures },
+  { href: "/career/", label: copy.career },
+  { href: "/privacy/", label: copy.privacy },
+];
 ---
 
 <footer class="site-footer">
@@ -10,13 +27,13 @@ import linkedinIcon from "../assets/linkedin.svg";
         class="footer-logo-wrap"
         tabindex="0"
         role="img"
-        aria-label="Euro-Center Seal"
+        aria-label={copy.sealLabel}
         aria-describedby="footer-trademark-tooltip"
       >
         <img
           src={footerLogo.src}
           class="footer-seal"
-          alt="Euro-Center Seal"
+          alt={copy.sealLabel}
           width={footerLogo.width}
           height={footerLogo.height}
           loading="lazy"
@@ -27,8 +44,7 @@ import linkedinIcon from "../assets/linkedin.svg";
           class="footer-trademark-tooltip"
           role="tooltip"
         >
-          The EURO-CENTER logo is a registered trademark by EURO-CENTER Holding
-          SE.
+          {copy.trademark}
         </span>
       </div>
     </div>
@@ -38,29 +54,31 @@ import linkedinIcon from "../assets/linkedin.svg";
           href="/docs/EC-ISO-9001.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="ISO 9001 Certificate (PDF, opens in a new tab)"
-          >ISO 9001</a
+          aria-label={copy.isoLabel}>ISO 9001</a
         >
-        <a href="/help/">HELP CENTER</a>
-        <a href="/news/">NEWS & MEDIA</a>
-        <a href="/brochures/">BROCHURES</a>
-        <a href="/career/">CAREER</a>
-        <a href="/privacy/">PRIVACY POLICY</a>
-        <a href="/imprint/">IMPRINT</a>
+        {
+          englishOnlyLinks.map((link) => (
+            <a href={link.href} hreflang="en">
+              {link.label}
+            </a>
+          ))
+        }
+        <a href={localePath(locale, "imprint")}>{copy.imprint}</a>
+
         <button
           type="button"
           class="cookie-settings-btn"
           id="open-cookie-settings"
-          aria-label="Open Cookie Settings"
+          aria-label={copy.cookieSettingsLabel}
         >
-          COOKIE SETTINGS
+          {copy.cookieSettings}
         </button>
         <a
           href="https://www.linkedin.com/company/euro-center/"
           target="_blank"
           rel="noopener noreferrer"
           class="linkedin-icon"
-          aria-label="Visit Euro-Center on LinkedIn (opens in a new tab)"
+          aria-label={copy.linkedinLabel}
         >
           <img
             src={linkedinIcon.src}
@@ -83,6 +101,7 @@ import linkedinIcon from "../assets/linkedin.svg";
             decoding="async"
           />
         </a>
+        {page && <LanguageSwitcher locale={locale} page={page} />}
       </div>
     </div>
   </div>

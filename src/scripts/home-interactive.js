@@ -42,8 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
         userPaused ? "true" : "false",
       );
       autoplayToggle.textContent = userPaused
-        ? "Resume slideshow"
-        : "Pause slideshow";
+        ? autoplayToggle.dataset.resumeLabel
+        : autoplayToggle.dataset.pauseLabel;
     };
 
     const goToHeroSlide = (index, focusDot = false) => {

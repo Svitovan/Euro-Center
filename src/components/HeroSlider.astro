@@ -1,72 +1,35 @@
 ---
-import type { ImageMetadata } from "astro";
+import type { Locale } from "../i18n/routes";
+import { localePath } from "../i18n/routes";
+import { home } from "../i18n/home";
 import { Image } from "astro:assets";
 import slide1 from "../assets/slide1.jpg";
 import slide2 from "../assets/slide2.jpg";
 import slide3 from "../assets/slide3.jpg";
 
-interface Slide {
-  id: string;
-  dotId: string;
-  title: string;
-  subtitle: string;
-  btnLink: string;
-  btnText: string;
-  image: ImageMetadata;
-  imageAlt: string;
-  loading: "eager" | "lazy";
-  fetchpriority?: "high" | "low" | "auto";
+interface Props {
+  locale?: Locale;
 }
 
-const slides: Slide[] = [
-  {
-    id: "hero-slide-1",
-    dotId: "hero-dot-1",
-    title:
-      'We have built a network<br /> of 70,000 medical facilities.<br /><span class="text-blue">Worldwide.</span>',
-    subtitle:
-      "We have built an unparalleled worldwide network for cashless assistance solutions.<br /><strong>Global. Extensive. Reliable. Connected.</strong>",
-    btnLink: "/about/",
-    btnText: "ABOUT US",
-    image: slide1,
-    imageAlt: "Proven Partners Worldwide",
-    loading: "eager",
-    fetchpriority: "high",
-  },
-  {
-    id: "hero-slide-2",
-    dotId: "hero-dot-2",
-    title:
-      'We only work<br />with proven partners.<br /><span class="text-blue">Worldwide.</span>',
-    subtitle:
-      "We have built an unparalleled worldwide network for cashless assistance solutions.<br /><strong>Global. Extensive. Reliable. Connected.</strong>",
-    btnLink: "/about/",
-    btnText: "ABOUT US",
-    image: slide2,
-    imageAlt: "Proven Partners Network",
-    loading: "lazy",
-  },
-  {
-    id: "hero-slide-3",
-    dotId: "hero-dot-3",
-    title:
-      'Over 50 years,<br />we have reliably handled<br />thousands of cases.<br /><span class="text-blue">Worldwide.</span>',
-    subtitle:
-      "We have built an unparalleled worldwide network for cashless assistance solutions.<br /><strong>Global. Extensive. Reliable. Connected.</strong>",
-    btnLink: "/about/",
-    btnText: "ABOUT US",
-    image: slide3,
-    imageAlt: "Over 50 years experience",
-    loading: "lazy",
-  },
-];
+const { locale = "en" } = Astro.props;
+const copy = home[locale].hero;
+const images = [slide1, slide2, slide3];
+const slides = copy.slides.map((slide, index) => ({
+  ...slide,
+  id: `hero-slide-${index + 1}`,
+  dotId: `hero-dot-${index + 1}`,
+  btnLink: localePath(locale, "about"),
+  image: images[index],
+  loading: index === 0 ? ("eager" as const) : ("lazy" as const),
+  fetchpriority: index === 0 ? ("high" as const) : undefined,
+}));
 ---
 
 <section
   class="hero-section hero-slider-section"
-  aria-label="Hero Feature Gallery"
+  aria-label={copy.galleryLabel}
 >
-  <h1 class="sr-only">Euro-Center — Local Assistance Worldwide</h1>
+  <h1 class="sr-only">{copy.heading}</h1>
   <div class="hero-slider" id="hero-slider">
     <div class="hero-slides-wrapper">
       {
@@ -105,7 +68,7 @@ const slides: Slide[] = [
     </div>
 
     <!-- Slider Navigation Dots -->
-    <div class="hero-dots" role="tablist" aria-label="Hero Gallery Navigation">
+    <div class="hero-dots" role="tablist" aria-label={copy.navigationLabel}>
       {
         slides.map((slide, index) => (
           <button
@@ -116,7 +79,7 @@ const slides: Slide[] = [
             role="tab"
             aria-selected={index === 0 ? "true" : "false"}
             aria-controls={slide.id}
-            aria-label={`Slide ${index + 1}`}
+            aria-label={copy.slideLabel.replace("{number}", String(index + 1))}
             tabindex={index === 0 ? "0" : "-1"}
           />
         ))
@@ -126,7 +89,9 @@ const slides: Slide[] = [
       class="hero-autoplay-toggle"
       id="hero-autoplay-toggle"
       type="button"
-      aria-pressed="false">Pause slideshow</button
+      data-pause-label={copy.pause}
+      data-resume-label={copy.resume}
+      aria-pressed="false">{copy.pause}</button
     >
   </div>
 </section>

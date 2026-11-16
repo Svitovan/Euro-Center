@@ -1,0 +1,229 @@
+---
+import type { Locale } from "../../i18n/routes";
+import { imprintContent, imprintDetails } from "../../i18n/imprint";
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/modules/imprint.css";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = imprintContent[locale];
+---
+
+<Layout
+  lang={locale}
+  page="imprint"
+  title={t.title}
+  description={t.description}
+>
+  <main id="main-content" class="content-page imprint-page">
+    <section class="content-page__section">
+      <div class="container content-page__container">
+        <header class="content-page__header">
+          <h1 class="section-heading mb-10">{t.heading}</h1>
+          <div class="yellow-separator" aria-hidden="true"></div>
+          <p class="imprint-lead">
+            {t.lead}
+          </p>
+        </header>
+
+        <article class="content-page__body imprint-body">
+          <div class="imprint-grid">
+            <!-- Website Operator Card -->
+            <section
+              class="imprint-card"
+              aria-labelledby="website-operator-title"
+            >
+              <div class="imprint-card__header">
+                <div class="imprint-card__icon" aria-hidden="true">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"
+                    ></path>
+                  </svg>
+                </div>
+                <h2 id="website-operator-title" class="imprint-card__title">
+                  {t.operator.title}
+                </h2>
+              </div>
+
+              <div class="imprint-card__company">{imprintDetails.company}</div>
+              <address class="imprint-card__address">
+                {imprintDetails.street}<br />
+                {imprintDetails.postalCode}
+                {t.operator.city}<br />
+                {t.operator.country}
+              </address>
+
+              <div class="imprint-meta-box">
+                <p class="imprint-meta-text">
+                  {t.operator.registration}
+                </p>
+                <div class="imprint-id-badges">
+                  <span class="imprint-badge">
+                    <strong>{t.operator.companyIdLabel}</strong>
+                    {imprintDetails.companyId}
+                  </span>
+                  <span class="imprint-badge">
+                    <strong>{t.operator.vatIdLabel}</strong>
+                    {imprintDetails.vatId}
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Contact Person Card -->
+            <section
+              class="imprint-card"
+              aria-labelledby="contact-person-title"
+            >
+              <div class="imprint-card__header">
+                <div class="imprint-card__icon" aria-hidden="true">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <h2 id="contact-person-title" class="imprint-card__title">
+                  {t.contact.title}
+                </h2>
+              </div>
+
+              <p class="imprint-meta-text">{t.contact.context}</p>
+              <div class="imprint-contact-name">
+                {imprintDetails.contactName}
+              </div>
+
+              <ul class="imprint-contact-list">
+                <li class="imprint-contact-item">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    ></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <a
+                    href={`mailto:${imprintDetails.email}`}
+                    class="imprint-link"
+                  >
+                    {imprintDetails.email}
+                  </a>
+                </li>
+                <li class="imprint-contact-item">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    ></path>
+                  </svg>
+                  <a href={imprintDetails.phoneHref} class="imprint-link">
+                    {imprintDetails.phone}
+                  </a>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Legal Notices & Disclaimers -->
+          <div class="imprint-legal-section">
+            <section
+              class="imprint-legal-block"
+              aria-labelledby="liability-content-title"
+            >
+              <h2 id="liability-content-title" class="imprint-section-heading">
+                {t.legal.content.title}
+              </h2>
+              <div
+                class="yellow-separator yellow-separator--small"
+                aria-hidden="true"
+              >
+              </div>
+              {
+                t.legal.content.paragraphs.map((paragraph) => (
+                  <p class="imprint-text">{paragraph}</p>
+                ))
+              }
+            </section>
+
+            <section
+              class="imprint-legal-block"
+              aria-labelledby="liability-links-title"
+            >
+              <h2 id="liability-links-title" class="imprint-section-heading">
+                {t.legal.links.title}
+              </h2>
+              <div
+                class="yellow-separator yellow-separator--small"
+                aria-hidden="true"
+              >
+              </div>
+              {
+                t.legal.links.paragraphs.map((paragraph) => (
+                  <p class="imprint-text">{paragraph}</p>
+                ))
+              }
+            </section>
+
+            <section
+              class="imprint-legal-block"
+              aria-labelledby="copyright-title"
+            >
+              <h2 id="copyright-title" class="imprint-section-heading">
+                {t.legal.copyright.title}
+              </h2>
+              <div
+                class="yellow-separator yellow-separator--small"
+                aria-hidden="true"
+              >
+              </div>
+              {
+                t.legal.copyright.paragraphs.map((paragraph) => (
+                  <p class="imprint-text">{paragraph}</p>
+                ))
+              }
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</Layout>

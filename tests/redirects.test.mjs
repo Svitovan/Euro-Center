@@ -120,7 +120,10 @@ test("staticwebapp.config.json defines HTTP 404 responseOverrides and claim form
   const claimRedirect = routes.find(
     (r) => r.route === "/claim-notification-form*",
   );
-  assert.ok(claimRedirect, "Redirect rule for /claim-notification-form* must exist");
+  assert.ok(
+    claimRedirect,
+    "Redirect rule for /claim-notification-form* must exist",
+  );
   assert.strictEqual(claimRedirect.redirect, "/new-claim-form/");
   assert.strictEqual(claimRedirect.statusCode, 301);
 
@@ -262,13 +265,21 @@ test("staticwebapp.config.json defines valid 301 redirects for legacy language p
   const routes = config.routes || [];
 
   const expectedLanguageRoutes = [
-    { route: "/de/about-us-de*", redirect: "/about/", statusCode: 301 },
-    { route: "/de/our-services-de*", redirect: "/services/", statusCode: 301 },
-    { route: "/de*", redirect: "/", statusCode: 301 },
-    { route: "/fr/about-us-fr*", redirect: "/about/", statusCode: 301 },
-    { route: "/fr/our-services-fr*", redirect: "/services/", statusCode: 301 },
-    { route: "/fr*", redirect: "/", statusCode: 301 },
-    { route: "/homepage-es*", redirect: "/", statusCode: 301 },
+    { route: "/de/about-us-de*", redirect: "/de/about/", statusCode: 301 },
+    {
+      route: "/de/our-services-de*",
+      redirect: "/de/services/",
+      statusCode: 301,
+    },
+    { route: "/fr/about-us-fr*", redirect: "/fr/about/", statusCode: 301 },
+    {
+      route: "/fr/our-services-fr*",
+      redirect: "/fr/services/",
+      statusCode: 301,
+    },
+    { route: "/about-us-es*", redirect: "/es/about/", statusCode: 301 },
+    { route: "/our-services-es*", redirect: "/es/services/", statusCode: 301 },
+    { route: "/homepage-es*", redirect: "/es/", statusCode: 301 },
   ];
 
   for (const expected of expectedLanguageRoutes) {
@@ -278,28 +289,26 @@ test("staticwebapp.config.json defines valid 301 redirects for legacy language p
     assert.strictEqual(match.statusCode, expected.statusCode);
   }
 
-  // Verify /about-us* handles /about-us and /about-us-es
+  // Generic legacy English links still resolve to English.
   const aboutMatch = routes.find((r) => r.route === "/about-us*");
   assert.ok(aboutMatch, "Route /about-us* must be configured");
   assert.strictEqual(aboutMatch.redirect, "/about/");
 
-  // Ensure more specific routes precede catch-all wildcards
   const routeIndices = routes.map((r) => r.route);
   assert.ok(
-    routeIndices.indexOf("/de/about-us-de*") < routeIndices.indexOf("/de*"),
-    "/de/about-us-de* must precede /de*",
+    !routeIndices.includes("/de*"),
+    "German pages must not be redirected away",
   );
   assert.ok(
-    routeIndices.indexOf("/de/our-services-de*") < routeIndices.indexOf("/de*"),
-    "/de/our-services-de* must precede /de*",
+    !routeIndices.includes("/fr*"),
+    "French pages must not be redirected away",
   );
   assert.ok(
-    routeIndices.indexOf("/fr/about-us-fr*") < routeIndices.indexOf("/fr*"),
-    "/fr/about-us-fr* must precede /fr*",
+    routeIndices.indexOf("/about-us-es*") < routeIndices.indexOf("/about-us*"),
   );
   assert.ok(
-    routeIndices.indexOf("/fr/our-services-fr*") < routeIndices.indexOf("/fr*"),
-    "/fr/our-services-fr* must precede /fr*",
+    routeIndices.indexOf("/our-services-es*") <
+      routeIndices.indexOf("/our-services*"),
   );
 
   // SWA Validation Check: Ensure no subsequent route is covered/shadowed by an earlier wildcard route
@@ -331,7 +340,9 @@ test("heading accessibility: stable page-level h1 on homepage outside slider and
   );
 
   // 2. All hero slides must use <h2> for slide titles to maintain clean hierarchy without losing <h1>
-  const heroSlideTitleMatches = [...homeHtml.matchAll(/<h([1-6])\b[^>]*class="[^"]*hero-title[^"]*"/gi)];
+  const heroSlideTitleMatches = [
+    ...homeHtml.matchAll(/<h([1-6])\b[^>]*class="[^"]*hero-title[^"]*"/gi),
+  ];
   assert.ok(
     heroSlideTitleMatches.length >= 3,
     "Homepage hero slider must have at least 3 slide titles",
@@ -345,11 +356,16 @@ test("heading accessibility: stable page-level h1 on homepage outside slider and
   }
 
   // 3. Verify claim success screens do not have an <h4> directly beneath <h2>
-  for (const page of ["new-claim-form/index.html", "new-claim-form-th/index.html"]) {
+  for (const page of [
+    "new-claim-form/index.html",
+    "new-claim-form-th/index.html",
+  ]) {
     const claimHtmlPath = new URL(`../dist/${page}`, import.meta.url);
     if (!existsSync(claimHtmlPath)) continue;
     const claimHtml = readFileSync(claimHtmlPath, "utf8");
-    const successCardMatch = claimHtml.match(/<div\b[^>]*class="[^"]*claim-success-card[^"]*"[\s\S]*?<\/div>\s*<\/div>\s*<\/main>/i);
+    const successCardMatch = claimHtml.match(
+      /<div\b[^>]*class="[^"]*claim-success-card[^"]*"[\s\S]*?<\/div>\s*<\/div>\s*<\/main>/i,
+    );
     if (successCardMatch) {
       assert.doesNotMatch(
         successCardMatch[0],
@@ -359,6 +375,3 @@ test("heading accessibility: stable page-level h1 on homepage outside slider and
     }
   }
 });
-
-
-

@@ -11,6 +11,16 @@
   },
   "routes": [
     {
+      "route": "/about-us-es*",
+      "redirect": "/es/about/",
+      "statusCode": 301
+    },
+    {
+      "route": "/our-services-es*",
+      "redirect": "/es/services/",
+      "statusCode": 301
+    },
+    {
       "route": "/about-us*",
       "redirect": "/about/",
       "statusCode": 301
@@ -52,37 +62,29 @@
     },
     {
       "route": "/de/about-us-de*",
-      "redirect": "/about/",
+      "redirect": "/de/about/",
       "statusCode": 301
     },
     {
       "route": "/de/our-services-de*",
-      "redirect": "/services/",
+      "redirect": "/de/services/",
       "statusCode": 301
     },
-    {
-      "route": "/de*",
-      "redirect": "/",
-      "statusCode": 301
-    },
+
     {
       "route": "/fr/about-us-fr*",
-      "redirect": "/about/",
+      "redirect": "/fr/about/",
       "statusCode": 301
     },
     {
       "route": "/fr/our-services-fr*",
-      "redirect": "/services/",
+      "redirect": "/fr/services/",
       "statusCode": 301
     },
-    {
-      "route": "/fr*",
-      "redirect": "/",
-      "statusCode": 301
-    },
+
     {
       "route": "/homepage-es*",
-      "redirect": "/",
+      "redirect": "/es/",
       "statusCode": 301
     },
     {

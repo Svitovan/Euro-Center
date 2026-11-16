@@ -1,0 +1,1423 @@
+{
+  "en": {
+    "title": "Our Services",
+    "description": "Explore Euro-Center's comprehensive assistance services: 24/7 emergency medical assistance, claims handling, global transport, BPO outsourcing, cost containment and VIP services.",
+    "videoLabel": "Euro-Center services overview video",
+    "videoPlayLabel": "Play video: Euro-Center services overview video",
+    "videoFallback": "Your browser does not support video playback.",
+    "heroBadge": [
+      {
+        "royal": "Euro-Center"
+      },
+      {
+        "break": true
+      },
+      "is the only partner you need.",
+      {
+        "break": true
+      },
+      "Worldwide."
+    ],
+    "heroDescription": [
+      "3 assistance hubs, 11 branch offices, over 70,000 providers, over 150,000 assistance cases and 144,000 claims reimbursement handled annually. Our structure enables our customers to partner with only one entity whilst accessing global and local services from all our Euro-Centers."
+    ],
+    "heroTitle": [
+      "We make",
+      {
+        "break": true
+      },
+      "the world safer.",
+      {
+        "break": true
+      },
+      {
+        "blue": "Worldwide."
+      }
+    ],
+    "heroServices": [
+      ["24/7 emergency medical assistance"],
+      ["Claims handling"],
+      ["Cost containment"],
+      ["Business process outsourcing (BPO) services"],
+      ["Cashless services"],
+      ["Expatriate services"],
+      ["Security solutions"],
+      ["Repatriations, Evacuations and other transport services"],
+      ["VIP Services"]
+    ],
+    "heroAlt": "Family traveling - medical assistance",
+    "emergencyIntro": ["Our emergency assistance services include:"],
+    "emergencyOverview": [
+      "Euro-Center provides a ",
+      {
+        "strong": "total emergency medical and travel assistance solution."
+      },
+      " We have a unique setup with our three alarm centers based in Prague, Bangkok and Mallorca. These hubs have an ",
+      {
+        "strong": "extensive team of medical doctors and other medically trained personnel available at all times."
+      }
+    ],
+    "emergencyOffices": [
+      "These are further supported by eleven regional offices, each providing local know-how and solutions. These are located in Prague, Florida, São Paulo, Cape Town, Bangkok, Beijing, Sydney, Istanbul, Larnaca and Mallorca."
+    ],
+    "emergencyLanguageSupport": [
+      {
+        "strong": "We endeavor to reach you in your language, wherever you are."
+      },
+      " Our multi-lingual teams across the globe are specialised in emergency assistance, and able to assist with local solutions that cannot be achieved from a central hub alone."
+    ],
+    "languagesLabel": [
+      {
+        "strong": "We speak your language:"
+      }
+    ],
+    "languages": [
+      "Afrikaans, Arabic, Bulgarian, Cantonese, Croatian, Czech, Danish, Dutch, English, Farsi, Finnish, French, German, Greek, Hebrew, Hindi, Italian, Japanese, Mandarin, Norwegian, Polish, Portuguese, Russian, Slovak, Slovenian, Spanish, Swahili, Swedish, Thai, Turkish, Ukrainian, Xhosa"
+    ],
+    "emergencyHeading": [
+      "24/7",
+      {
+        "break": true
+      },
+      "emergency",
+      {
+        "break": true
+      },
+      "medical assistance"
+    ],
+    "emergencyServices": [
+      ["Medical assistance"],
+      ["Ground and air transport"],
+      ["Travel assistance services"],
+      ["Repatriation of remains"],
+      ["Legal assistance"],
+      ["Security solutions"],
+      ["Psychological hotline services in multiple languages"],
+      ["Corporate assistance services"]
+    ],
+    "providerOverview": [
+      "Euro-Center holds ",
+      {
+        "strong": "one of the best provider networks worldwide"
+      },
+      " covering all countries and territories globally with extensive and cashless solutions. Our network of over 70,000 providers is built with our local connections and local knowledge within the region, by our network specialists."
+    ],
+    "providerFlexibility": [
+      {
+        "strong": "The network is flexible, dynamic and geared to servicing customers with differing requirements."
+      }
+    ],
+    "providerQuality": [
+      "To ensure quality control, all medical providers are classified according to strict medical, financial and quality criteria, resulting in seamless cooperation, effective case management, cost efficiency and customer satisfaction."
+    ],
+    "providerIndependence": [
+      "Euro-Center is not affiliated with any medical providers and is therefore objective when choosing appropriate providers, based on quality and cost considerations. This particularly applies to the selection of air ambulance (AA) and other transport providers, as well as the appropriate destinations."
+    ],
+    "providerIdentification": [
+      {
+        "strong": "Identification of the right provider"
+      },
+      {
+        "break": true
+      },
+      "Site inspections are continuously undertaken, resulting in unparalleled insights and relationships. This includes also meetings with non-medical providers; such as drivers, embassies and local authorities; proving valuable in smooth case handling."
+    ],
+    "providerResults": [
+      {
+        "strong": "Our system works, 85% of policy holders or members are navigated to our key providers worldwide through case management. Our web based provider navigation tool further assists users identify the closest, cashless and Euro-Center vetted medical provider in any location."
+      }
+    ],
+    "providerHeading": ["Provider network"],
+    "providerAlt": "Smiling Customer Support Representative",
+    "claimsCashless": [
+      {
+        "strong": "80% of Euro-Center's cases are settled through cashless solutions"
+      },
+      " (guarantees of payments or 'flash the card'). This is recognised by policyholders and members as a significant benefit: clients need not worry about payments; Euro-Center takes care of it."
+    ],
+    "claimsAudit": [
+      "Providing cashless services means that Euro-Center maintains control over claims costs and developing costs. All invoices have to pass our financial and medical audit, before any payment is approved for processing."
+    ],
+    "claimsSpeed": [
+      {
+        "strong": "Swift claims handling."
+      },
+      " Through effective procedures and by understanding local processes, ",
+      {
+        "strong": "we are able to ensure turn-around times of within five days."
+      },
+      " Policyholders may submit claims and all related documentation through a dedicated web page simplifying and speeding up the reimbursement process."
+    ],
+    "containmentIntro": [
+      "Cost containment processes are ",
+      {
+        "strong": "automatically integrated into our provider contracts,"
+      },
+      " our in-house claims and assistance systems, for seamless case management and transparent payment processes."
+    ],
+    "containmentMethodsIntro": [
+      {
+        "strong": "Our outstanding cost containment track-record is achieved through:"
+      }
+    ],
+    "containmentResults": [
+      "All cost-containment results are fully transparent and accessible to our customers. ",
+      {
+        "strong": "In 2025, we achieved an average documented global cost saving of 17%, and 54% in the U.S. market."
+      }
+    ],
+    "claimsHeading": ["Claims handling"],
+    "containmentHeading": ["Cost containment"],
+    "containmentMethods": [
+      ["High-level contract negotiation"],
+      ["Volume rebates and prompt payment discount"],
+      [
+        "Utilisation of bilateral healthcare agreements between certain countries"
+      ],
+      [
+        "Navigation of policyholders or members to preferred providers with favourable contracts"
+      ],
+      ["Claims and medical audits according to local standards"],
+      ["Case management"],
+      ["Fraud investigation"]
+    ],
+    "bpoOverview": [
+      "Euro-Center operates in locations renowned for outsourced customer service solutions, and have therefore built two excellent BPO platforms: ",
+      {
+        "strong": "BPO Cape Town"
+      },
+      " and ",
+      {
+        "strong": "BPO Katowice."
+      },
+      {
+        "break": true
+      },
+      "Multiple group- and external clients benefit from our outsourcing options, and utilizing our extensive language capabilities, specialized claims staff, and agile upscaling capabilities.",
+      {
+        "break": true
+      },
+      "We use the latest telephone and IT systems to ensure seamless call transfers between our clients and our service lines."
+    ],
+    "bpoCompliance": [
+      "As a trusted provider to leading European insurance companies, we fully comply with EU GDPR and data protection regulations on a global scale."
+    ],
+    "bpoHeading": ["BPO / Business Process Outsourcing Services"],
+    "bpoCapabilities": [
+      [
+        {
+          "strong": "Customer service call solutions."
+        }
+      ],
+      [
+        {
+          "strong": "Claims handling services: medical, recoveries, travel, complaints, etc."
+        }
+      ],
+      ["White labelling solutions."],
+      [
+        {
+          "strong": "Multiple languages supported with tailormade solutions available. Languages include: English, German, French, Italian, Swedish, and Danish."
+        }
+      ],
+      [
+        {
+          "strong": "Reporting,"
+        },
+        " including KPI tracking."
+      ],
+      [
+        {
+          "strong": "Integration capabilities with clients' systems."
+        }
+      ],
+      [
+        {
+          "strong": "Availability of qualified and experienced personnel enables rapid implementation of large outsourcing projects."
+        }
+      ]
+    ],
+    "bpoAlt": "BPO Team Representative",
+    "transportSubtitle": [
+      {
+        "strong": "Repatriations, Evacuations, and Transportation cases."
+      }
+    ],
+    "transportIntro": [
+      "At Euro-Center, we coordinate all forms of safe medical and personal transport across the globe. Our multilingual in-house specialists are available 24/7 and partner with over 80 trusted air ambulance providers worldwide."
+    ],
+    "transportConclusion": [
+      "Euro-Center delivers reliable, efficient, and fully managed transport solutions - anytime, anywhere."
+    ],
+    "transportHeading": [
+      "Global Transport Team - Worldwide Medical & Personal Transport - 24/7"
+    ],
+    "transportCapabilities": [
+      ["Online AA platform with real-time radar flight monitoring."],
+      [
+        {
+          "strong": "Premium cooperation with top airlines such as Emirates, Qatar, Lufthansa, Turkish Airlines, etc."
+        }
+      ],
+      [
+        "Amadeus licenses, allowing us to manage flight reservations directly, check stretcher options, and book accommodation."
+      ],
+      [
+        "Strong partners for medical escort services, ensuring safe accompaniment of clients to their home countries or final destinations."
+      ],
+      [
+        "Complex evacuations, including dirt landing strips, conflict zone evacuations, helicopter and boat evacuations, cross border ground transfers etc."
+      ],
+      ["Airport meet-and-greet services, worldwide."],
+      ["A tailored transport case management system."],
+      [
+        "Careful cost control by balancing the safest transport solutions with reasonable pricing. Multiple quotes obtained and full transparency."
+      ],
+      [
+        "Self-payment solution for non-covered clients via a secure payment link."
+      ]
+    ],
+    "transportAlt": "Ambulance plane medical transport",
+    "securityIntro": [
+      "Security services are closely tied in with our medical assistance services and global provider network."
+    ],
+    "securityProtection": [
+      "In a world challenged with security threats and increasing travel to global hot-spots, individuals and companies require ",
+      {
+        "strong": "comprehensive and effective security protection."
+      }
+    ],
+    "securityOverview": [
+      "Euro-Center offers the ",
+      {
+        "strong": "full package of security services worldwide"
+      },
+      " through renowned global security companies."
+    ],
+    "securityIncludes": ["This includes:"],
+    "telemedicineOverview": [
+      {
+        "strong": "MediCall is a telemedicine service that enables direct telephonic connection between policyholders/members in their location and doctors."
+      },
+      " Users benefit from audio medical consultations in their native language, anywhere in the world."
+    ],
+    "telemedicineAccess": [
+      "MediCall guarantees rapid access to mother-tongue doctors, reducing medical costs for insurers and corporate clients, while at the same time being convenient and beneficial for those in need of simple medical support."
+    ],
+    "telemedicineUpdates": [
+      "Suitable for simple medical queries or long-term hospitalization to ",
+      {
+        "strong": "provide updates on medical health and treatment."
+      }
+    ],
+    "telemedicineCoordination": [
+      "An additional service in coordination with our ",
+      {
+        "strong": "24/7 emergency medical assistance centers."
+      }
+    ],
+    "telemedicineCompliance": [
+      "Compliant with all EU data protection requirements and regulations."
+    ],
+    "securityHeading": ["Security services"],
+    "telemedicineHeading": ["Telemedicine"],
+    "securityServices": [
+      ["Security advice, alerts and information services"],
+      ["Provision of security services in active case handling where required"],
+      ["Travel risk management"],
+      ["Travel tracking"],
+      ["Crisis management: extraction, K&R, terrorism, cyber security etc."],
+      ["Global executive protection"],
+      ["Onsite or offsite security training"]
+    ],
+    "securityAlt": "Security operations control room",
+    "telemedicineAlt": "Telemedicine service representative",
+    "vipIntro": [
+      "In addition to our core services, Euro-Center offers a premium, high-touch assistance experience designed specifically for VIP clients and High-Net-Worth Individuals."
+    ],
+    "vipSupport": [
+      "Dedicated assistance, medical and specialist teams provide discreet, and seamless support before, during, and after each journey. This includes fast-track access to private hospitals, multilingual assistance, and expert medical oversight around the clock. We handle transportation, security, medical movements, and logistical arrangements meticulously and quietly. A dedicated case manager ensures continuity and personal attention at every step."
+    ],
+    "vipConclusion": [
+      "Whether traveling for business, leisure, or complex missions, we tailor each service to individual profiles and expectations."
+    ],
+    "vipHeading": ["Premium assistance and VIP services"],
+    "vipAlt": "Premium private travel assistance",
+    "expatriateIntro": [
+      "Euro-Center understands the importance of feeling secure when travelling or living abroad. We offer services specifically designed for expatriate policyholders and corporate companies, including extensive custom-made services providing assurance before and throughout deployment."
+    ],
+    "expatriateIncludes": ["This includes:"],
+    "expatriateHeading": ["Expatriate services"],
+    "expatriateServices": [
+      ["Welcome packages for newly-arrived expatriates"],
+      ["Tailor-made provider networks and navigation"],
+      ["Issuing of e-cards (health cards) and hard copy cards"],
+      ["Country reports and MERPs"],
+      ["Regional news alerts"],
+      ["Member administration"],
+      ["Topside support/remote onsite medical personnel services"],
+      ["Security solutions"]
+    ],
+    "expatriateAlt": "Expatriate client consultant"
+  },
+  "de": {
+    "title": "Unsere Dienstleistungen",
+    "description": "Entdecken Sie die umfassenden Unterstützungsleistungen des Euro-Centers: Medizinische Notfallhilfe rund um die Uhr, Schadensabwicklung, weltweiter Transport, Geschäftsprozess-Outsourcing (BPO), Kostenkontrolle und VIP-Services.",
+    "videoLabel": "Euro-Center-Dienstleistungen – Video zur Übersicht",
+    "videoPlayLabel": "Video abspielen: Euro-Center-Dienstleistungen – Video zur Übersicht",
+    "videoFallback": "Ihr Browser unterstützt keine Videowiedergabe.",
+    "heroBadge": [
+      {
+        "royal": "Euro-Center"
+      },
+      {
+        "break": true
+      },
+      "ist der einzige Partner, den Sie brauchen.",
+      {
+        "break": true
+      },
+      "Weltweit."
+    ],
+    "heroDescription": [
+      "3 Hilfezentren, 11 Zweigstellen, über 70.000 Leistungserbringer, über 150.000 Hilfefälle und 144.000 jährlich bearbeitete Erstattungsanträge. Unsere Struktur ermöglicht es unseren Kunden, mit nur einem Unternehmen zusammenzuarbeiten und gleichzeitig auf globale und lokale Dienstleistungen aus all unseren Euro-Zentren zuzugreifen."
+    ],
+    "heroTitle": [
+      "Wir machen",
+      {
+        "break": true
+      },
+      "die Welt sicherer.",
+      {
+        "break": true
+      },
+      {
+        "blue": "Weltweit."
+      }
+    ],
+    "heroServices": [
+      ["Medizinische Notfallhilfe rund um die Uhr"],
+      ["Schadensbearbeitung"],
+      ["Kostenkontrolle"],
+      ["Dienstleistungen im Bereich Geschäftsprozess-Outsourcing (BPO)"],
+      ["Bargeldlose Dienstleistungen"],
+      ["Dienstleistungen für Expats"],
+      ["Sicherheitslösungen"],
+      ["Rückführungen, Evakuierungen und andere Transportdienstleistungen"],
+      ["VIP-Services"]
+    ],
+    "heroAlt": "Familienreisen – medizinische Betreuung",
+    "emergencyIntro": ["Unsere Notfallhilfeleistungen umfassen:"],
+    "emergencyOverview": [
+      "Euro-Center bietet eine ",
+      {
+        "strong": "umfassende Lösung für medizinische Notfallhilfe und Reise-Assistance."
+      },
+      " Mit unseren drei Alarmzentralen in Prag, Bangkok und Mallorca verfügen wir über ein einzigartiges System. In diesen Zentralen stehen ",
+      {
+        "strong": "jederzeit umfangreiche Teams von Ärzten und anderem medizinisch geschulten Personal zur Verfügung."
+      }
+    ],
+    "emergencyOffices": [
+      "Diese Zentralen werden zudem durch elf Regionalbüros unterstützt, die jeweils lokales Know-how und Lösungen bereitstellen. Die Büros befinden sich in Prag, Florida, São Paulo, Kapstadt, Bangkok, Peking, Sydney, Istanbul, Larnaka und Mallorca."
+    ],
+    "emergencyLanguageSupport": [
+      {
+        "strong": "Wir bemühen uns, Sie in Ihrer Sprache zu erreichen, wo immer Sie sich aufhalten."
+      },
+      " Unsere mehrsprachigen Teams rund um den Globus sind auf Notfallhilfe spezialisiert und können lokale Lösungen anbieten, die von einer zentralen Stelle allein nicht gewährt werden können."
+    ],
+    "languagesLabel": [
+      {
+        "strong": "Wir sprechen Ihre Sprache:"
+      }
+    ],
+    "languages": [
+      "Afrikaans, Arabisch, Bulgarisch, Kantonesisch, Kroatisch, Tschechisch, Dänisch, Niederländisch, Englisch, Farsi, Finnisch, Französisch, Deutsch, Griechisch, Hebräisch, Hindi, Italienisch, Japanisch, Mandarin, Norwegisch, Polnisch, Portugiesisch, Russisch, Slowakisch, Slowenisch, Spanisch, Suaheli, Schwedisch, Thailändisch, Türkisch, Ukrainisch, Xhosa"
+    ],
+    "emergencyHeading": ["Medizinische Notfallhilfe rund um die Uhr"],
+    "emergencyServices": [
+      ["Medizinische Hilfe"],
+      ["Transport auf dem Land- und Luftweg"],
+      ["Reise-Assistance-Dienste"],
+      ["Leichenüberführung aus Drittländern"],
+      ["Rechtshilfe"],
+      ["Sicherheitslösungen"],
+      ["Psychologische Hotline-Dienste in mehreren Sprachen"],
+      [
+        "Betriebliche Notfall-, Reise- und Rechtsschutz-Services für Unternehmen"
+      ]
+    ],
+    "providerOverview": [
+      "Euro-Center verfügt über ",
+      {
+        "strong": "eines der besten Anbieternetzwerke weltweit,"
+      },
+      " das alle Länder und Gebiete global mit umfassenden und bargeldlosen Lösungen abdeckt. Das von unseren Spezialisten aufgebaute Netzwerk von über 70.000 Anbietern basiert auf unseren lokalen Verbindungen und unserer Kenntnis der Region."
+    ],
+    "providerFlexibility": [
+      {
+        "strong": "Das Netzwerk ist flexibel, dynamisch und darauf ausgerichtet, Kunden mit unterschiedlichen Anforderungen zu bedienen."
+      }
+    ],
+    "providerQuality": [
+      "Um die Qualitätskontrolle zu gewährleisten, werden alle medizinischen Leistungserbringer nach strengen medizinischen, finanziellen und Qualitätskriterien klassifiziert, was reibungslose Zusammenarbeit, effektives Fallmanagement, Kosteneffizienz und Kundenzufriedenheit ermöglicht."
+    ],
+    "providerIndependence": [
+      "Euro-Center ist mit keinem medizinischen Leistungserbringer verbunden und kann daher bei der Auswahl geeigneter Kandidaten objektiv vorgehen, wobei Qualitäts- und Kostenaspekte berücksichtigt werden. Dies gilt insbesondere für die Auswahl von Sanitätsflugdiensten und anderen Transportanbietern sowie für die Wahl der geeigneten Zielorte."
+    ],
+    "providerIdentification": [
+      {
+        "strong": "Auswahl des richtigen Anbieters"
+      },
+      {
+        "break": true
+      },
+      "Es werden fortlaufend Ortsbesichtigungen durchgeführt, was zu unvergleichlichen Erkenntnissen und Beziehungen führt. Dies umfasst auch Treffen mit nichtmedizinischen Dienstleistern wie Fahrern, Botschaften und lokalen Behörden, was sich als wertvoll für eine reibungslose Fallbearbeitung erweist."
+    ],
+    "providerResults": [
+      {
+        "strong": "Unser System funktioniert: 85 % der Versicherungsnehmer bzw. Mitglieder werden über das Fallmanagement an unsere wichtigsten Leistungserbringer weltweit weitergeleitet. Unser webbasiertes Anbieternavigationstool hilft Nutzern außerdem dabei, den nächstgelegenen, bargeldlosen und von Euro-Center geprüften medizinischen Anbieter an jedem beliebigen Ort zu finden."
+      }
+    ],
+    "providerHeading": ["Anbieternetzwerk"],
+    "providerAlt": "Freundlicher Kundendienstmitarbeiter",
+    "claimsCashless": [
+      {
+        "strong": "80 % der Fälle von Euro-Center werden durch bargeldlose Lösungen beigelegt"
+      },
+      " (Zahlungsgarantien oder „Kartenvorzeigen“). Dies wird von Versicherungsnehmern und Mitgliedern als bedeutender Vorteil angesehen: Kunden müssen sich keine Sorgen um Zahlungen machen; Euro-Center kümmert sich darum."
+    ],
+    "claimsAudit": [
+      "Die Bereitstellung bargeldloser Dienstleistungen bedeutet, dass Euro-Center die Kontrolle über die Schadenkosten und die Entwicklungskosten behält. Alle Rechnungen müssen unsere Finanz- und medizinische Prüfung bestehen, bevor eine Zahlung zur Bearbeitung freigegeben wird."
+    ],
+    "claimsSpeed": [
+      {
+        "strong": "Schnelle Schadensabwicklung."
+      },
+      " Durch effektive Verfahren und das Verständnis lokaler Abläufe ",
+      {
+        "strong": "können wir Bearbeitungszeiten von unter fünf Tagen gewährleisten."
+      },
+      " Versicherungsnehmer können Ansprüche und alle dazugehörigen Unterlagen über eine spezielle Webseite einreichen, was den Erstattungsprozess vereinfacht und beschleunigt."
+    ],
+    "containmentIntro": [
+      "Prozesse zur Kostenkontrolle sind ",
+      {
+        "strong": "automatisch in unsere Anbieterverträge sowie unsere internen Schadens- und Unterstützungssysteme integriert"
+      },
+      ", um ein reibungsloses Fallmanagement und transparente Zahlungsprozesse zu gewährleisten."
+    ],
+    "containmentMethodsIntro": [
+      {
+        "strong": "Unsere herausragende Erfolgsbilanz bei der Kostenkontrolle wird erreicht durch:"
+      }
+    ],
+    "containmentResults": [
+      "Alle Ergebnisse der Maßnahmen zur Kostenkontrolle sind für unsere Kunden vollständig transparent und zugänglich. ",
+      {
+        "strong": "Im Jahr 2025 erzielten wir eine durchschnittliche dokumentierte globale Kostenersparnis von 17 % bzw. 54 % auf dem US-Markt."
+      }
+    ],
+    "claimsHeading": ["Schadensbearbeitung"],
+    "containmentHeading": ["Kostenkontrolle"],
+    "containmentMethods": [
+      ["Vertragsverhandlungen auf höchster Ebene"],
+      ["Mengenrabatte und Skonto bei prompter Zahlung"],
+      ["Nutzung bilateraler Gesundheitsabkommen zwischen bestimmten Ländern"],
+      [
+        "Weiterleitung von Versicherungsnehmern oder Mitgliedern an bevorzugte Anbieter mit günstigen Verträgen"
+      ],
+      ["Schadensfälle und medizinische Prüfungen gemäß den lokalen Standards"],
+      ["Fallmanagement"],
+      ["Betrugsuntersuchung"]
+    ],
+    "bpoOverview": [
+      "Euro-Center ist an Standorten tätig, die für ihre Outsourcing-Lösungen im Kundenservice bekannt sind, und hat daher zwei hervorragende BPO-Plattformen aufgebaut: ",
+      {
+        "strong": "BPO Kapstadt"
+      },
+      " und ",
+      {
+        "strong": "BPO Kattowitz."
+      },
+      " Mehrere Konzern- und externe Kunden profitieren von unseren Outsourcing-Optionen und nutzen unsere umfassenden Sprachkenntnisse, unser spezialisiertes Schadensbearbeitungspersonal und unsere flexiblen Skalierungsmöglichkeiten. Wir nutzen modernste Telefon- und IT-Systeme, um eine reibungslose Anrufweiterleitung zwischen unseren Kunden und unseren Service-Hotlines zu gewährleisten."
+    ],
+    "bpoCompliance": [
+      "Als vertrauenswürdiger Anbieter für führende europäische Versicherungsunternehmen erfüllen wir in vollem Umfang die EU-DSGVO und die Datenschutzbestimmungen auf globaler Ebene."
+    ],
+    "bpoHeading": [
+      "BPO / Dienstleistungen im Bereich Geschäftsprozess-Outsourcing"
+    ],
+    "bpoCapabilities": [
+      [
+        {
+          "strong": "Lösungen für Kundenserviceanrufe."
+        }
+      ],
+      [
+        {
+          "strong": "Schadensbearbeitungsdienste: medizinische Kosten, Entschädigungen, Reisekosten, Beschwerden usw."
+        }
+      ],
+      ["White-Label-Lösungen."],
+      [
+        {
+          "strong": "Unterstützung mehrerer Sprachen mit verfügbaren maßgeschneiderten Lösungen. Angebotene Sprachen umfassen: Englisch, Deutsch, Französisch, Italienisch, Schwedisch und Dänisch."
+        }
+      ],
+      [
+        {
+          "strong": "Berichtswesen,"
+        },
+        " einschließlich KPI-Tracking."
+      ],
+      [
+        {
+          "strong": "Integrationsfähigkeit mit Kundensystemen."
+        }
+      ],
+      [
+        {
+          "strong": "Die Verfügbarkeit von qualifiziertem und erfahrenem Personal ermöglicht die schnelle Umsetzung großer Outsourcing-Projekte."
+        }
+      ]
+    ],
+    "bpoAlt": "BPO-Teamvertreter",
+    "transportSubtitle": [
+      {
+        "strong": "Rückführungen, Evakuierungen und Transportfälle."
+      }
+    ],
+    "transportIntro": [
+      "Bei Euro-Center koordinieren wir alle Formen des sicheren medizinischen und Personentransport rund um den Globus. Unsere mehrsprachigen internen Spezialisten stehen Ihnen rund um die Uhr zur Verfügung und arbeiten mit über 80 vertrauenswürdigen Sanitätsflugdiensten weltweit zusammen."
+    ],
+    "transportConclusion": [
+      "Euro-Center bietet zuverlässige, effiziente und vollständig gemanagte Transportlösungen – jederzeit und überall."
+    ],
+    "transportHeading": [
+      "Globales Transportteam – Weltweiter medizinischer und Personentransport – rund um die Uhr"
+    ],
+    "transportCapabilities": [
+      ["Online-Sanitätsflug-Plattform mit Echtzeit-Radar-Flugüberwachung."],
+      [
+        {
+          "strong": "Premium-Kooperation mit Top-Fluggesellschaften wie Emirates, Qatar Airways, Lufthansa, Turkish Airlines usw."
+        }
+      ],
+      [
+        "Amadeus-Lizenzen ermöglichen es uns, Flugreservierungen direkt zu verwalten, Liegendtransportoptionen zu prüfen und Unterkünfte zu buchen."
+      ],
+      [
+        "Starke Partner für medizinische Begleitdienste, die die sichere Begleitung von Klienten in ihre Heimatländer oder an ihren endgültigen Bestimmungsort gewährleisten."
+      ],
+      [
+        "Komplexe Evakuierungen, einschließlich der Nutzung unbefestigter Landebahnen, Evakuierungen aus Konfliktgebieten, Hubschrauber- und Bootsevakuierungen, grenzüberschreitende Landtransfers usw."
+      ],
+      ["Weltweiter Meet-and-Greet-Service an Flughäfen."],
+      ["Maßgeschneidertes Transportfallmanagementsystem."],
+      [
+        "Sorgfältige Kostenkontrolle durch ein ausgewogenes Verhältnis zwischen sicheren Transportlösungen und angemessener Preisgestaltung. Einholung mehrerer Angebote und volle Transparenz."
+      ],
+      [
+        "Selbstzahlungslösung für nicht versicherte Kunden über einen sicheren Zahlungslink."
+      ]
+    ],
+    "transportAlt": "Medizinischer Transport per Sanitätsflugzeug",
+    "securityIntro": [
+      "Die Sicherheitsdienste sind eng mit unseren medizinischen Hilfsdiensten und unserem globalen Anbieternetzwerk verknüpft."
+    ],
+    "securityProtection": [
+      "In einer Welt, die vor der Herausforderung von Sicherheitsbedrohungen und zunehmenden Reisen in globale Krisenherde steht, benötigen Einzelpersonen und Unternehmen ",
+      {
+        "strong": "umfassenden und effektiven Schutz."
+      }
+    ],
+    "securityOverview": [
+      "Euro-Center bietet über renommierte globale Sicherheitsunternehmen das ",
+      {
+        "strong": "komplette Leistungsspektrum im Bereich Sicherheitsdienstleistungen weltweit"
+      },
+      " an."
+    ],
+    "securityIncludes": ["Dies umfasst:"],
+    "telemedicineOverview": [
+      {
+        "strong": "MediCall ist ein Telemedizin-Dienst, der eine direkte telefonische Verbindung zwischen Versicherungsnehmern/Mitgliedern an ihrem jeweiligen Standort und Ärzten ermöglicht."
+      },
+      " Nutzer profitieren von medizinischen Audioberatungen in ihrer Muttersprache, überall auf der Welt."
+    ],
+    "telemedicineAccess": [
+      "MediCall garantiert einen schnellen Zugang zu Ärzten, die die Muttersprache sprechen, und senkt so die medizinischen Kosten für Versicherer und Firmenkunden. Gleichzeitig ist MediCall bequem und vorteilhaft für diejenigen, die einfache medizinische Unterstützung benötigen."
+    ],
+    "telemedicineUpdates": [
+      "Geeignet für einfache medizinische Anfragen oder für Langzeit-Krankenhausaufenthalte, um ",
+      {
+        "strong": "über den Gesundheitszustand und die Behandlung zu informieren."
+      }
+    ],
+    "telemedicineCoordination": [
+      "Ein zusätzlicher Service in Abstimmung mit unseren ",
+      {
+        "strong": "rund um die Uhr besetzten medizinischen Notfallzentren."
+      }
+    ],
+    "telemedicineCompliance": [
+      "Entspricht allen EU-Datenschutzbestimmungen und -vorschriften."
+    ],
+    "securityHeading": ["Sicherheitsdienste"],
+    "telemedicineHeading": ["Telemedizin"],
+    "securityServices": [
+      ["Sicherheitshinweise, Warnungen und Informationsdienste"],
+      [
+        "Bereitstellung von Sicherheitsdiensten bei der aktiven Fallbearbeitung, wo erforderlich"
+      ],
+      ["Reiserisikomanagement"],
+      ["Reiseverfolgung"],
+      [
+        "Krisenmanagement: Bergung, Lösegeldversicherungen, Terrorismusbekämpfung, Cybersicherheit usw."
+      ],
+      ["Weltweiter Personenschutz"],
+      ["Sicherheitstraining vor Ort oder extern"]
+    ],
+    "securityAlt": "Sicherheitsbetriebsleitstelle",
+    "telemedicineAlt": "Telemedizin-Service-Mitarbeiter",
+    "vipIntro": [
+      "Zusätzlich zu unseren Kernleistungen bietet Euro-Center ein Premium-Serviceerlebnis mit persönlicher Betreuung, das speziell für VIP-Kunden und vermögende Privatkunden entwickelt wurde."
+    ],
+    "vipSupport": [
+      "Engagierte Assistenz-, Medizin- und Spezialistenteams bieten diskrete und reibungslose Unterstützung vor, während und nach jeder Reise. Dies umfasst beschleunigten Zugang zu Privatkliniken, mehrsprachige Unterstützung und fachkundige medizinische Betreuung rund um die Uhr. Wir kümmern uns sorgfältig und diskret um Transport, Sicherheit, medizinische Verlegung und logistische Angelegenheiten. Ein engagierter Fallmanager gewährleistet Kontinuität und persönliche Betreuung in jedem Schritt."
+    ],
+    "vipConclusion": [
+      "Ob Geschäftsreise, Urlaubsreise oder komplexe Missionen – wir passen jeden Service individuell an die jeweiligen Profile und Erwartungen an."
+    ],
+    "vipHeading": ["Premium-Assistenz und VIP-Services"],
+    "vipAlt": "Premium-Privatreiseassistenz",
+    "expatriateIntro": [
+      "Euro-Center ist sich der Bedeutung bewusst, sich beim Reisen oder Leben im Ausland sicher zu fühlen. Wir bieten Dienstleistungen speziell für im Ausland lebende Versicherungsnehmer und Unternehmen an, darunter umfangreiche, maßgeschneiderte Services, die Sicherheit vor und während des gesamten Einsatzes gewährleisten."
+    ],
+    "expatriateIncludes": ["Dies umfasst:"],
+    "expatriateHeading": ["Dienstleistungen für Expats"],
+    "expatriateServices": [
+      ["Willkommenspakete für neu angekommene Expats"],
+      ["Maßgeschneiderte Anbieternetzwerke und Navigation"],
+      ["Ausgabe von elektronischen Gesundheitskarten und Papierkarten"],
+      ["Länderberichte und MERPs (medizinische Notfallpläne)"],
+      ["Regionale Nachrichtenmeldungen"],
+      ["Mitgliederverwaltung"],
+      ["Topside Support/medizinische Fern- oder Vor-Ort-Betreuung"],
+      ["Sicherheitslösungen"]
+    ],
+    "expatriateAlt": "Berater für Expat-Kunden"
+  },
+  "es": {
+    "title": "Nuestros servicios",
+    "description": "Descubra los servicios de asistencia integral de Euro-Center: Asistencia médica de emergencia las 24 horas, los 7 días de la semana, gestión de reclamaciones, transporte internacional, externalización de procesos de negocio (BPO), contención de costes y servicios VIP.",
+    "videoLabel": "Vídeo resumen de los servicios de Euro-Center",
+    "videoPlayLabel": "Reproducir vídeo: Vídeo resumen de los servicios de Euro-Center",
+    "videoFallback": "Tu navegador no admite la reproducción de vídeo.",
+    "heroBadge": [
+      {
+        "royal": "Euro-Center"
+      },
+      {
+        "break": true
+      },
+      "es el único socio que necesita.",
+      {
+        "break": true
+      },
+      "Mundial."
+    ],
+    "heroDescription": [
+      "Tres centros de asistencia, once sucursales, más de 70.000 proveedores, más de 150.000 casos de asistencia y 144.000 reclamaciones de reembolso gestionadas anualmente. Nuestra estructura permite a nuestros clientes asociarse con una sola entidad, al tiempo que acceden a servicios globales y locales desde todos nuestros Euro-Centers."
+    ],
+    "heroTitle": [
+      "Hacemos",
+      {
+        "break": true
+      },
+      "del mundo un lugar más seguro.",
+      {
+        "break": true
+      },
+      {
+        "blue": "Mundial."
+      }
+    ],
+    "heroServices": [
+      ["Asistencia médica de emergencia las 24 horas, los 7 días de la semana"],
+      ["Gestión de reclamaciones"],
+      ["Contención de costos"],
+      ["Servicios de externalización de procesos de negocio (BPO)"],
+      ["Servicios sin efectivo"],
+      ["Servicios para expatriados"],
+      ["Soluciones de seguridad"],
+      ["Repatriaciones, evacuaciones y otros servicios de transporte"],
+      ["Servicios VIP"]
+    ],
+    "heroAlt": "Viajes en familia: asistencia médica",
+    "emergencyIntro": [
+      "Nuestros servicios de asistencia de emergencia incluyen:"
+    ],
+    "emergencyOverview": [
+      "Euro-Center ofrece una ",
+      {
+        "strong": "solución integral de asistencia médica de emergencia y asistencia en viajes."
+      },
+      " Contamos con una estructura única, con tres centros de alarma ubicados en Praga, Bangkok y Mallorca. Estos centros cuentan con un ",
+      {
+        "strong": "amplio equipo de médicos y otro personal sanitario cualificado disponible en todo momento."
+      }
+    ],
+    "emergencyOffices": [
+      "Además, cuentan con el apoyo de once oficinas regionales, cada una de las cuales aporta conocimientos y soluciones locales. Están ubicados en Praga, Florida, São Paulo, Ciudad del Cabo, Bangkok, Pekín, Sídney, Estambul, Larnaca y Mallorca."
+    ],
+    "emergencyLanguageSupport": [
+      {
+        "strong": "Nos esforzamos por comunicarnos con usted en su idioma, esté donde esté."
+      },
+      " Nuestros equipos multilingües en todo el mundo están especializados en asistencia de emergencia y pueden brindar soluciones locales que no se pueden lograr únicamente desde un centro central."
+    ],
+    "languagesLabel": [
+      {
+        "strong": "Hablamos tu idioma:"
+      }
+    ],
+    "languages": [
+      "Afrikáans, alemán, árabe, búlgaro, cantonés, checo, croata, danés, eslovaco, esloveno, español, farsi, finlandés, francés, griego, hebreo, hindi, inglés, italiano, japonés, mandarín, neerlandés, noruego, polaco, portugués, ruso, suajili, sueco, tailandés, turco, ucraniano, xhosa"
+    ],
+    "emergencyHeading": [
+      "Asistencia médica de emergencia las 24 horas, los 7 días de la semana"
+    ],
+    "emergencyServices": [
+      ["Asistencia médica"],
+      ["Transporte terrestre y aéreo"],
+      ["Servicios de asistencia en viajes"],
+      ["Repatriación de restos"],
+      ["Asistencia legal"],
+      ["Soluciones de seguridad"],
+      ["Servicios de asistencia psicológica telefónica en varios idiomas."],
+      ["Servicios de asistencia corporativa"]
+    ],
+    "providerOverview": [
+      "Euro-Center posee ",
+      {
+        "strong": "una de las mejores redes de proveedores a nivel mundial,"
+      },
+      " que abarca todos los países y territorios del planeta, con soluciones integrales y sin efectivo. Nuestra red de más de 70.000 proveedores se ha construido gracias a nuestras conexiones locales y al conocimiento que tenemos de la región, gracias a nuestros especialistas de red."
+    ],
+    "providerFlexibility": [
+      {
+        "strong": "La red es flexible, dinámica y está diseñada para atender a clientes con diferentes necesidades."
+      }
+    ],
+    "providerQuality": [
+      "Para garantizar el control de calidad, todos los proveedores médicos se clasifican según criterios médicos, financieros y de calidad estrictos, lo que da como resultado una cooperación fluida, una gestión eficaz de los casos, una mayor rentabilidad y la satisfacción del cliente."
+    ],
+    "providerIndependence": [
+      "Euro-Center no está afiliado a ningún proveedor médico y, por lo tanto, es objetivo a la hora de elegir a los proveedores adecuados, basándose en consideraciones de calidad y coste. Esto se aplica particularmente a la selección de ambulancias aéreas (AA) y otros proveedores de transporte, así como a los destinos apropiados."
+    ],
+    "providerIdentification": [
+      {
+        "strong": "Identificación del proveedor adecuado"
+      },
+      {
+        "break": true
+      },
+      "Las inspecciones in situ se realizan de forma continua, lo que da como resultado conocimientos y relaciones sin precedentes. Esto incluye también reuniones con proveedores no médicos, como conductores, embajadas y autoridades locales, lo que resulta valioso para una gestión fluida de los casos."
+    ],
+    "providerResults": [
+      {
+        "strong": "Nuestro sistema funciona: el 85% de los asegurados o miembros son derivados a nuestros proveedores clave en todo el mundo a través de la gestión de casos. Nuestra herramienta de búsqueda de proveedores basada en la web ayuda aún más a los usuarios a identificar el proveedor médico más cercano, que acepte pagos sin efectivo y que esté homologado por Euro-Center, en cualquier ubicación."
+      }
+    ],
+    "providerHeading": ["Red de proveedores"],
+    "providerAlt": "Representante de atención al cliente sonriente",
+    "claimsCashless": [
+      {
+        "strong": "El 80% de los casos de Euro-Center se resuelven mediante soluciones sin efectivo"
+      },
+      " (garantías de pago o \"pasar la tarjeta\"). Esto es reconocido por los asegurados y miembros como una ventaja significativa: los clientes no tienen que preocuparse por los pagos; Euro-Center se encarga de ello."
+    ],
+    "claimsAudit": [
+      "La prestación de servicios sin efectivo permite a Euro-Center mantener el control sobre los costes de las reclamaciones y los costes de desarrollo. Todas las facturas deben pasar nuestra auditoría financiera y médica antes de que se apruebe cualquier pago para su procesamiento."
+    ],
+    "claimsSpeed": [
+      {
+        "strong": "Tramitación rápida de reclamaciones."
+      },
+      " Mediante procedimientos eficaces y conociendo los procesos locales, ",
+      {
+        "strong": "podemos garantizar plazos de entrega de hasta cinco días."
+      },
+      " Los asegurados pueden presentar reclamaciones y toda la documentación relacionada a través de una página web específica, lo que simplifica y agiliza el proceso de reembolso."
+    ],
+    "containmentIntro": [
+      "Los procesos de contención de costes están ",
+      {
+        "strong": "integrados automáticamente en nuestros contratos con proveedores,"
+      },
+      " en nuestros sistemas internos de reclamaciones y asistencia, para una gestión de casos fluida y procesos de pago transparentes."
+    ],
+    "containmentMethodsIntro": [
+      {
+        "strong": "Nuestro excelente historial de contención de costes se logra mediante:"
+      }
+    ],
+    "containmentResults": [
+      "Todos los resultados de las medidas de contención de costes son totalmente transparentes y accesibles para nuestros clientes. ",
+      {
+        "strong": "En 2025, logramos un ahorro de costes global documentado promedio del 17%, y del 54% en el mercado estadounidense."
+      }
+    ],
+    "claimsHeading": ["Gestión de reclamaciones"],
+    "containmentHeading": ["Contención de costos"],
+    "containmentMethods": [
+      ["Negociación de contratos de alto nivel"],
+      ["Descuentos por volumen y por pronto pago"],
+      [
+        "Utilización de acuerdos bilaterales de atención médica entre ciertos países."
+      ],
+      [
+        "Orientación a los asegurados o miembros hacia proveedores preferidos con contratos favorables."
+      ],
+      ["Reclamaciones y auditorías médicas según las normas locales"],
+      ["Gestión de casos"],
+      ["Investigación de fraude"]
+    ],
+    "bpoOverview": [
+      "Euro-Center opera en ubicaciones reconocidas por sus soluciones de atención al cliente externalizadas y, por lo tanto, ha desarrollado dos excelentes plataformas BPO: ",
+      {
+        "strong": "BPO Ciudad del Cabo"
+      },
+      " y ",
+      {
+        "strong": "BPO Katowice."
+      },
+      " Numerosos clientes, tanto internos como externos, se benefician de nuestras opciones de externalización, así como del uso de nuestras amplias capacidades lingüísticas, nuestro personal especializado en reclamaciones y nuestra capacidad de ampliación ágil. Utilizamos los sistemas telefónicos y de TI más modernos para garantizar transferencias de llamadas fluidas entre nuestros clientes y nuestras líneas de servicio."
+    ],
+    "bpoCompliance": [
+      "Como proveedor de confianza de las principales compañías aseguradoras europeas, cumplimos plenamente con el RGPD de la UE y la normativa de protección de datos a nivel mundial."
+    ],
+    "bpoHeading": ["Servicios de externalización de procesos de negocio (BPO)"],
+    "bpoCapabilities": [
+      [
+        {
+          "strong": "Soluciones para llamadas de atención al cliente."
+        }
+      ],
+      [
+        {
+          "strong": "Servicios de gestión de reclamaciones: médicas, recuperaciones, viajes, quejas, etc."
+        }
+      ],
+      ["Soluciones de marca blanca."],
+      [
+        {
+          "strong": "Admitimos varios idiomas y ofrecemos soluciones a medida. Los idiomas incluyen: Inglés, alemán, francés, italiano, sueco y danés."
+        }
+      ],
+      [
+        {
+          "strong": "Elaboración de informes,"
+        },
+        " incluido el seguimiento de los indicadores clave de rendimiento (KPI)."
+      ],
+      [
+        {
+          "strong": "Capacidades de integración con los sistemas de los clientes."
+        }
+      ],
+      [
+        {
+          "strong": "La disponibilidad de personal cualificado y con experiencia permite una rápida puesta en marcha de grandes proyectos de externalización."
+        }
+      ]
+    ],
+    "bpoAlt": "Representante del equipo de BPO",
+    "transportSubtitle": [
+      {
+        "strong": "Casos de repatriación, evacuación y transporte."
+      }
+    ],
+    "transportIntro": [
+      "En Euro-Center, coordinamos todo tipo de transporte médico y personal seguro en todo el mundo. Nuestros especialistas internos multilingües están disponibles las 24 horas del día, los 7 días de la semana, y colaboran con más de 80 proveedores de ambulancias aéreas de confianza en todo el mundo."
+    ],
+    "transportConclusion": [
+      "Euro-Center ofrece soluciones de transporte fiables, eficientes y totalmente gestionadas, en cualquier momento y lugar."
+    ],
+    "transportHeading": [
+      "Equipo de Transporte Global - Transporte médico y personal en todo el mundo - las 24 horas del día, los 7 días de la semana"
+    ],
+    "transportCapabilities": [
+      [
+        "Plataforma AA en línea con monitoreo de vuelos por radar en tiempo real."
+      ],
+      [
+        {
+          "strong": "Colaboración de primer nivel con las principales aerolíneas como Emirates, Qatar, Lufthansa, Turkish Airlines, etc."
+        }
+      ],
+      [
+        "Contamos con licencias de Amadeus que nos permiten gestionar directamente las reservas de vuelos, consultar las opciones de transporte en camilla y reservar alojamiento."
+      ],
+      [
+        "Socios sólidos para servicios de acompañamiento médico, que garantizan el acompañamiento seguro de los clientes a sus países de origen o destinos finales."
+      ],
+      [
+        "Evacuaciones complejas, que incluyen pistas de aterrizaje de tierra, evacuaciones de zonas de conflicto, evacuaciones en helicóptero y barco, traslados terrestres transfronterizos, etc."
+      ],
+      ["Servicios de bienvenida en aeropuertos de todo el mundo."],
+      ["Un sistema de gestión de casos de transporte a medida."],
+      [
+        "Control riguroso de los costes mediante el equilibrio entre las soluciones de transporte más seguras y precios razonables. Se obtuvieron múltiples presupuestos y se garantizó total transparencia."
+      ],
+      [
+        "Solución de autopago para clientes no cubiertos mediante un enlace de pago seguro."
+      ]
+    ],
+    "transportAlt": "Transporte médico en avión ambulancia",
+    "securityIntro": [
+      "Los servicios de seguridad están estrechamente vinculados con nuestros servicios de asistencia médica y nuestra red global de proveedores."
+    ],
+    "securityProtection": [
+      "En un mundo que se enfrenta a amenazas a la seguridad y en el que los viajes a zonas conflictivas globales son cada vez más frecuentes, tanto las personas como las empresas necesitan ",
+      {
+        "strong": "una protección de seguridad integral y eficaz."
+      }
+    ],
+    "securityOverview": [
+      "Euro-Center ofrece un ",
+      {
+        "strong": "paquete completo de servicios de seguridad en todo el mundo"
+      },
+      " a través de reconocidas empresas de seguridad globales."
+    ],
+    "securityIncludes": ["Esto incluye:"],
+    "telemedicineOverview": [
+      {
+        "strong": "MediCall es un servicio de telemedicina que permite la conexión telefónica directa entre los asegurados/miembros en su ubicación y los médicos."
+      },
+      " Los usuarios se benefician de consultas médicas por audio en su idioma nativo, en cualquier parte del mundo."
+    ],
+    "telemedicineAccess": [
+      "MediCall garantiza un acceso rápido a médicos que hablan el idioma materno, reduciendo los costes médicos para las aseguradoras y los clientes corporativos, a la vez que resulta práctico y beneficioso para quienes necesitan asistencia médica básica."
+    ],
+    "telemedicineUpdates": [
+      "Adecuado para consultas médicas sencillas o para ",
+      {
+        "strong": "información actualizada sobre el estado de salud y el tratamiento durante una hospitalización prolongada."
+      }
+    ],
+    "telemedicineCoordination": [
+      "Un servicio adicional en coordinación con nuestros ",
+      {
+        "strong": "centros de asistencia médica de emergencia disponibles las 24 horas del día, los 7 días de la semana."
+      }
+    ],
+    "telemedicineCompliance": [
+      "Cumple con todos los requisitos y normativas de protección de datos de la UE."
+    ],
+    "securityHeading": ["Servicios de seguridad"],
+    "telemedicineHeading": ["Telemedicina"],
+    "securityServices": [
+      ["Servicios de asesoramiento, alertas e información sobre seguridad."],
+      [
+        "Prestación de servicios de seguridad en la gestión activa de casos cuando sea necesario."
+      ],
+      ["Gestión de riesgos en viajes"],
+      ["Seguimiento de viajes"],
+      [
+        "Gestión de crisis: extracción, secuestro y rescate, terrorismo, ciberseguridad, etc."
+      ],
+      ["Protección ejecutiva global"],
+      ["Capacitación en seguridad en las instalaciones o fuera de ellas"]
+    ],
+    "securityAlt": "sala de control de operaciones de seguridad",
+    "telemedicineAlt": "Representante del servicio de telemedicina",
+    "vipIntro": [
+      "Además de nuestros servicios principales, Euro-Center ofrece una experiencia de asistencia personalizada y de alta calidad, diseñada específicamente para clientes VIP y personas con un elevado patrimonio neto."
+    ],
+    "vipSupport": [
+      "Asistencia personalizada y equipos médicos y especializados brindan apoyo discreto y sin contratiempos antes, durante y después de cada viaje. Esto incluye acceso prioritario a hospitales privados, asistencia multilingüe y supervisión médica especializada las 24 horas. Gestionamos el transporte, la seguridad, los traslados médicos y los arreglos logísticos de forma meticulosa y discreta. Un gestor de casos especializado garantiza la continuidad y la atención personalizada en cada etapa."
+    ],
+    "vipConclusion": [
+      "Ya sea que viaje por negocios, placer o misiones complejas, adaptamos cada servicio a los perfiles y expectativas individuales."
+    ],
+    "vipHeading": ["Asistencia premium y servicios VIP"],
+    "vipAlt": "Asistencia de viaje privada de primera calidad",
+    "expatriateIntro": [
+      "Euro-Center comprende la importancia de sentirse seguro al viajar o vivir en el extranjero. Ofrecemos servicios diseñados específicamente para asegurados expatriados y empresas, incluyendo servicios personalizados integrales que brindan tranquilidad antes y durante el despliegue."
+    ],
+    "expatriateIncludes": ["Esto incluye:"],
+    "expatriateHeading": ["Servicios para expatriados"],
+    "expatriateServices": [
+      ["Paquetes de bienvenida para expatriados recién llegados"],
+      ["Redes de proveedores y navegación personalizadas"],
+      [
+        "Emisión de tarjetas electrónicas (tarjetas sanitarias) y tarjetas en papel."
+      ],
+      ["Informes por país y MERP"],
+      ["Alertas de noticias regionales"],
+      ["Administración de miembros"],
+      ["Servicios de apoyo en superficie/personal médico remoto en el sitio"],
+      ["Soluciones de seguridad"]
+    ],
+    "expatriateAlt": "Consultor de clientes expatriados"
+  },
+  "fr": {
+    "title": "Nos services",
+    "description": "Découvrez les services d'assistance complets d'Euro-Center : Assistance médicale d'urgence 24h/24 et 7j/7, gestion des sinistres, transport international, externalisation des processus métier (BPO), maîtrise des coûts et services VIP.",
+    "videoLabel": "Vidéo de présentation des services d'Euro-Center",
+    "videoPlayLabel": "Lire la vidéo : Vidéo de présentation des services d'Euro-Center",
+    "videoFallback": "Votre navigateur ne prend pas en charge la lecture vidéo.",
+    "heroBadge": [
+      {
+        "royal": "Euro-Center"
+      },
+      {
+        "break": true
+      },
+      "est le seul partenaire dont vous avez besoin.",
+      {
+        "break": true
+      },
+      "Dans le monde entier."
+    ],
+    "heroDescription": [
+      "3 centres d'assistance, 11 agences, plus de 70 000 prestataires, plus de 150 000 dossiers d'assistance et 144 000 demandes de remboursement traitées chaque année. Notre structure permet à nos clients de nouer un partenariat avec une seule entité tout en accédant à des services globaux et locaux depuis tous nos Euro-Centers."
+    ],
+    "heroTitle": [
+      "Nous rendons",
+      {
+        "break": true
+      },
+      "le monde plus sûr.",
+      {
+        "break": true
+      },
+      {
+        "blue": "Dans le monde entier."
+      }
+    ],
+    "heroServices": [
+      ["Assistance médicale d'urgence 24h/24 et 7j/7"],
+      ["Gestion des sinistres"],
+      ["Maîtrise des coûts"],
+      ["Services d'externalisation des processus métier (BPO)"],
+      ["Services sans espèces"],
+      ["Services aux expatriés"],
+      ["Solutions de sécurité"],
+      ["Rapatriements, évacuations et autres services de transport"],
+      ["Services VIP"]
+    ],
+    "heroAlt": "Voyages en famille - assistance médicale",
+    "emergencyIntro": ["Nos services d'assistance d'urgence comprennent :"],
+    "emergencyOverview": [
+      "Euro-Center propose une ",
+      {
+        "strong": "solution complète d'assistance médicale d'urgence et d'assistance aux voyageurs."
+      },
+      " Nous disposons d'une configuration unique avec nos trois centres d'alarme situés à Prague, Bangkok et Majorque. Ces centres disposent ",
+      {
+        "strong": "en permanence d'une importante équipe de médecins et d'autres personnels médicaux qualifiés."
+      }
+    ],
+    "emergencyOffices": [
+      "Ces services sont en outre appuyés par onze bureaux régionaux, chacun apportant un savoir-faire et des solutions locales. Ces sites sont situés à Prague, en Floride, à São Paulo, au Cap, à Bangkok, à Pékin, à Sydney, à Istanbul, à Larnaca et à Majorque."
+    ],
+    "emergencyLanguageSupport": [
+      {
+        "strong": "Nous nous efforçons de vous joindre dans votre langue, où que vous soyez."
+      },
+      " Nos équipes multilingues présentes dans le monde entier sont spécialisées dans l'assistance d'urgence et capables d'apporter des solutions locales qui ne peuvent être mises en œuvre depuis un centre centralisé."
+    ],
+    "languagesLabel": [
+      {
+        "strong": "Nous parlons votre langue :"
+      }
+    ],
+    "languages": [
+      "Afrikaans, arabe, bulgare, cantonais, croate, tchèque, danois, néerlandais, anglais, farsi, finnois, français, allemand, grec, hébreu, hindi, italien, japonais, mandarin, norvégien, polonais, portugais, russe, slovaque, slovène, espagnol, swahili, suédois, thaï, turc, ukrainien, xhosa"
+    ],
+    "emergencyHeading": ["Assistance médicale d'urgence 24h/24 et 7j/7"],
+    "emergencyServices": [
+      ["Assistance médicale"],
+      ["Transport terrestre et aérien"],
+      ["Services d'assistance aux voyageurs"],
+      ["Rapatriement des restes"],
+      ["Assistance juridique"],
+      ["Solutions de sécurité"],
+      ["Services d'assistance psychologique en plusieurs langues"],
+      ["Services d'assistance aux entreprises"]
+    ],
+    "providerOverview": [
+      "Euro-Center possède ",
+      {
+        "strong": "l'un des meilleurs réseaux de prestataires au monde,"
+      },
+      " couvrant tous les pays et territoires avec des solutions étendues et sans espèces. Notre réseau de plus de 70 000 prestataires est construit grâce à nos relations locales et à notre connaissance du terrain, par nos spécialistes réseau."
+    ],
+    "providerFlexibility": [
+      {
+        "strong": "Le réseau est flexible, dynamique et conçu pour répondre aux besoins variés de ses clients."
+      }
+    ],
+    "providerQuality": [
+      "Afin de garantir un contrôle de qualité, tous les prestataires de soins médicaux sont classés selon des critères médicaux, financiers et de qualité stricts, ce qui permet une coopération sans faille, une gestion efficace des cas, une maîtrise des coûts et la satisfaction des clients."
+    ],
+    "providerIndependence": [
+      "Euro-Center n'est affilié à aucun prestataire de soins médicaux et reste donc objectif dans le choix des prestataires appropriés, en se basant sur des critères de qualité et de coût. Cela s’applique particulièrement au choix des ambulances aériennes (AA) et autres prestataires de transport, ainsi qu’aux destinations appropriées."
+    ],
+    "providerIdentification": [
+      {
+        "strong": "Identification du bon prestataire"
+      },
+      {
+        "break": true
+      },
+      "Des inspections de sites sont effectuées en continu, ce qui permet d'acquérir des connaissances et de nouer des relations sans précédent. Cela inclut également des réunions avec des prestataires non médicaux, tels que des chauffeurs, des ambassades et des autorités locales, qui se révèlent précieuses pour le bon déroulement des dossiers."
+    ],
+    "providerResults": [
+      {
+        "strong": "Notre système fonctionne : 85 % des assurés ou membres sont orientés vers nos principaux prestataires dans le monde entier grâce à la gestion de cas. Notre outil de navigation en ligne permet également aux utilisateurs d'identifier le prestataire médical le plus proche, acceptant les paiements sans espèces et agréé par Euro-Center, où qu'ils soient."
+      }
+    ],
+    "providerHeading": ["Réseau de prestataires"],
+    "providerAlt": "Représentant(e) du service client souriant(e)",
+    "claimsCashless": [
+      {
+        "strong": "80 % des dossiers d'Euro-Center sont réglés par des solutions sans espèces"
+      },
+      " (garanties de paiement ou « présentation de la carte »). Les assurés et les membres reconnaissent qu'il s'agit d'un avantage considérable : les clients n'ont pas à se soucier des paiements ; Euro-Center s'en charge."
+    ],
+    "claimsAudit": [
+      "Proposer des services sans espèces permet à Euro-Center de garder le contrôle sur les coûts des sinistres et les frais de développement. Toutes les factures doivent passer notre audit financier et médical avant que tout paiement ne soit approuvé pour traitement."
+    ],
+    "claimsSpeed": [
+      {
+        "strong": "Traitement rapide des réclamations."
+      },
+      " Grâce à des procédures efficaces et à une bonne compréhension des processus locaux, ",
+      {
+        "strong": "nous sommes en mesure de garantir des délais de traitement de cinq jours."
+      },
+      " Les assurés peuvent soumettre leurs demandes de remboursement et tous les documents connexes via une page Web dédiée, ce qui simplifie et accélère le processus de remboursement."
+    ],
+    "containmentIntro": [
+      "Les processus de maîtrise des coûts sont ",
+      {
+        "strong": "automatiquement intégrés à nos contrats de prestataires,"
+      },
+      " à nos systèmes internes de gestion des sinistres et d'assistance, pour une gestion des dossiers sans faille et des processus de paiement transparents."
+    ],
+    "containmentMethodsIntro": [
+      {
+        "strong": "Notre bilan exceptionnel en matière de maîtrise des coûts est le fruit de :"
+      }
+    ],
+    "containmentResults": [
+      "Tous les résultats en matière de maîtrise des coûts sont entièrement transparents et accessibles à nos clients. ",
+      {
+        "strong": "En 2025, nous avons réalisé une économie de coûts mondiale moyenne documentée de 17 %, et de 54 % sur le marché américain."
+      }
+    ],
+    "claimsHeading": ["Gestion des sinistres"],
+    "containmentHeading": ["Maîtrise des coûts"],
+    "containmentMethods": [
+      ["Négociation de contrats de haut niveau"],
+      ["Remises sur volume et escompte pour paiement rapide"],
+      [
+        "Utilisation des accords bilatéraux de soins de santé entre certains pays"
+      ],
+      [
+        "Orientation des assurés ou des membres vers des prestataires privilégiés proposant des contrats avantageux"
+      ],
+      ["Déclarations de sinistres et audits médicaux selon les normes locales"],
+      ["Gestion de cas"],
+      ["Enquête pour fraude"]
+    ],
+    "bpoOverview": [
+      "Euro-Center opère dans des régions réputées pour leurs solutions externalisées de service client et a donc mis en place deux excellentes plateformes BPO : ",
+      {
+        "strong": "BPO Le Cap"
+      },
+      " et ",
+      {
+        "strong": "BPO Katowice."
+      },
+      " De nombreux clients, internes et externes, bénéficient de nos options d'externalisation et tirent parti de nos vastes compétences linguistiques, de notre personnel spécialisé en matière de sinistres et de nos capacités d'adaptation rapide. Nous utilisons les systèmes téléphoniques et informatiques les plus récents pour assurer des transferts d'appels fluides entre nos clients et nos lignes de service."
+    ],
+    "bpoCompliance": [
+      "En tant que fournisseur de confiance auprès des principales compagnies d'assurance européennes, nous respectons pleinement le RGPD de l'UE et les réglementations en matière de protection des données à l'échelle mondiale."
+    ],
+    "bpoHeading": ["Services d'externalisation des processus métier (BPO)"],
+    "bpoCapabilities": [
+      [
+        {
+          "strong": "Solutions pour les appels du service client."
+        }
+      ],
+      [
+        {
+          "strong": "Services de gestion des sinistres : médicaux, recouvrements, voyages, réclamations, etc."
+        }
+      ],
+      ["Solutions en marque blanche."],
+      [
+        {
+          "strong": "Prise en charge multilingue avec des solutions sur mesure disponibles. Langues incluses : Anglais, allemand, français, italien, suédois et danois."
+        }
+      ],
+      [
+        {
+          "strong": "Production de rapports,"
+        },
+        " y compris le suivi des indicateurs clés de performance (KPI)."
+      ],
+      [
+        {
+          "strong": "Capacités d'intégration avec les systèmes des clients."
+        }
+      ],
+      [
+        {
+          "strong": "La disponibilité de personnel qualifié et expérimenté permet une mise en œuvre rapide des grands projets d'externalisation."
+        }
+      ]
+    ],
+    "bpoAlt": "Représentant de l'équipe BPO",
+    "transportSubtitle": [
+      {
+        "strong": "Rapatriements, évacuations et cas de transport."
+      }
+    ],
+    "transportIntro": [
+      "Chez Euro-Center, nous coordonnons toutes les formes de transport médical et personnel sécurisé à travers le monde. Nos spécialistes internes multilingues sont disponibles 24h/24 et 7j/7 et travaillent en partenariat avec plus de 80 prestataires de services d'ambulance aérienne de confiance dans le monde entier."
+    ],
+    "transportConclusion": [
+      "Euro-Center propose des solutions de transport fiables, efficaces et entièrement gérées, à tout moment et n'importe où."
+    ],
+    "transportHeading": [
+      "Équipe de transport mondial - Transport médical et personnel international - 24h/24 et 7j/7"
+    ],
+    "transportCapabilities": [
+      [
+        "Plateforme AA en ligne avec surveillance radar des vols en temps réel."
+      ],
+      [
+        {
+          "strong": "Coopération de premier plan avec des compagnies aériennes de renom telles qu'Emirates, Qatar Airways, Lufthansa, Turkish Airlines, etc."
+        }
+      ],
+      [
+        "Les licences Amadeus nous permettent de gérer directement les réservations de vols, de vérifier les options de civières et de réserver des hébergements."
+      ],
+      [
+        "Des partenaires solides pour les services d'accompagnement médical, assurant un accompagnement sécurisé des clients jusqu'à leur pays d'origine ou leur destination finale."
+      ],
+      [
+        "Évacuations complexes, y compris les pistes d'atterrissage en terre, les évacuations en zone de conflit, les évacuations par hélicoptère et par bateau, les transferts terrestres transfrontaliers, etc."
+      ],
+      ["Services d'accueil dans les aéroports, partout dans le monde."],
+      ["Un système de gestion des dossiers de transport sur mesure."],
+      [
+        "Un contrôle rigoureux des coûts grâce à un équilibre entre les solutions de transport les plus sûres et des prix raisonnables. Plusieurs devis obtenus et transparence totale."
+      ],
+      [
+        "Solution d'autopaiement pour les clients non couverts via un lien de paiement sécurisé."
+      ]
+    ],
+    "transportAlt": "Transport médical aérien en ambulance",
+    "securityIntro": [
+      "Nos services de sécurité sont étroitement liés à nos services d'assistance médicale et à notre réseau mondial de prestataires."
+    ],
+    "securityProtection": [
+      "Dans un monde confronté à des menaces sécuritaires et à l'augmentation des voyages vers les zones à risque, les particuliers et les entreprises ont besoin ",
+      {
+        "strong": "d'une protection de sécurité complète et efficace."
+      }
+    ],
+    "securityOverview": [
+      "Euro-Center propose une ",
+      {
+        "strong": "gamme complète de services de sécurité à l'échelle mondiale"
+      },
+      " grâce à des sociétés de sécurité internationales de renom."
+    ],
+    "securityIncludes": ["Cela comprend :"],
+    "telemedicineOverview": [
+      {
+        "strong": "MediCall est un service de télémédecine qui permet une connexion téléphonique directe entre les assurés/membres et les médecins, quel que soit leur lieu de résidence."
+      },
+      " Les utilisateurs bénéficient de consultations médicales audio dans leur langue maternelle, partout dans le monde."
+    ],
+    "telemedicineAccess": [
+      "MediCall garantit un accès rapide à des médecins parlant leur langue maternelle, réduisant ainsi les coûts médicaux pour les assureurs et les entreprises clientes, tout en étant pratique et avantageux pour ceux qui ont besoin d'une assistance médicale simple."
+    ],
+    "telemedicineUpdates": [
+      "Convient pour des questions médicales simples ou une hospitalisation de longue durée afin de ",
+      {
+        "strong": "fournir des mises à jour sur la santé et le traitement."
+      }
+    ],
+    "telemedicineCoordination": [
+      "Un service supplémentaire en coordination avec nos ",
+      {
+        "strong": "centres d'assistance médicale d'urgence ouverts 24h/24 et 7j/7."
+      }
+    ],
+    "telemedicineCompliance": [
+      "Conforme à toutes les exigences et réglementations de l'UE en matière de protection des données."
+    ],
+    "securityHeading": ["Services de sécurité"],
+    "telemedicineHeading": ["Télémédecine"],
+    "securityServices": [
+      [
+        "Services de conseils, d'alertes et d'information en matière de sécurité"
+      ],
+      [
+        "Fourniture de services de sécurité dans le cadre de la gestion active des dossiers, le cas échéant."
+      ],
+      ["Gestion des risques liés aux voyages"],
+      ["Suivi des déplacements"],
+      [
+        "Gestion de crise : extraction, récupération de connaissances et de ressources, terrorisme, cybersécurité, etc."
+      ],
+      ["Protection des dirigeants à l'échelle mondiale"],
+      ["Formation à la sécurité sur site ou hors site"]
+    ],
+    "securityAlt": "Salle de contrôle des opérations de sécurité",
+    "telemedicineAlt": "Représentant du service de télémédecine",
+    "vipIntro": [
+      "En plus de nos services de base, Euro-Center offre une expérience d'assistance haut de gamme et personnalisée, conçue spécifiquement pour les clients VIP et les particuliers fortunés."
+    ],
+    "vipSupport": [
+      "Des équipes d'assistance, médicales et spécialisées dédiées assurent un soutien discret et continu avant, pendant et après chaque voyage. Cela comprend un accès prioritaire aux hôpitaux privés, une assistance multilingue et une surveillance médicale experte 24h/24 et 7j/7. Nous gérons le transport, la sécurité, les transferts médicaux et la logistique avec méticulosité et discrétion. Un gestionnaire de cas dédié assure la continuité et une attention personnalisée à chaque étape."
+    ],
+    "vipConclusion": [
+      "Que ce soit pour un voyage d'affaires, de loisirs ou une mission complexe, nous adaptons chaque service aux profils et aux attentes de chacun."
+    ],
+    "vipHeading": ["Assistance premium et services VIP"],
+    "vipAlt": "Assistance voyage privée haut de gamme",
+    "expatriateIntro": [
+      "Euro-Center comprend l'importance de se sentir en sécurité lorsqu'on voyage ou qu'on vit à l'étranger. Nous proposons des services spécialement conçus pour les assurés expatriés et les entreprises, notamment des services sur mesure complets offrant une assurance avant et pendant le déploiement."
+    ],
+    "expatriateIncludes": ["Cela comprend :"],
+    "expatriateHeading": ["Services aux expatriés"],
+    "expatriateServices": [
+      ["Kits de bienvenue pour les expatriés nouvellement arrivés"],
+      ["Réseaux de prestataires et navigation sur mesure"],
+      [
+        "Délivrance de cartes électroniques (cartes de santé) et de cartes papier"
+      ],
+      ["Rapports de pays et MERP"],
+      ["Alertes d'actualités régionales"],
+      ["Administration des membres"],
+      ["Services de soutien en surface/personnel médical à distance sur site"],
+      ["Solutions de sécurité"]
+    ],
+    "expatriateAlt": "Consultant auprès de clients expatriés"
+  }
+}

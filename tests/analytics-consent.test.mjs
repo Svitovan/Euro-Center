@@ -5,6 +5,9 @@ import { runInNewContext } from "node:vm";
 
 const pages = [
   ["index.html", "G-FNWF4S8JKF"],
+  ["de/index.html", "G-FNWF4S8JKF"],
+  ["es/index.html", "G-FNWF4S8JKF"],
+  ["fr/index.html", "G-FNWF4S8JKF"],
   ["nps-060/index.html", "G-C273RGYWZ2"],
   ["nps-100/index.html", "G-C96QW84329"],
 ];
@@ -182,7 +185,10 @@ for (const [page, id] of pages) {
 }
 
 test("cookie consent banner provides direct hyperlink to Privacy Policy (GDPR-01)", () => {
-  const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+  const html = readFileSync(
+    new URL("../dist/index.html", import.meta.url),
+    "utf8",
+  );
   assert.match(
     html,
     /<a\b[^>]*href="\/privacy\/"[^>]*class="cookie-banner__link"[^>]*>Privacy Policy<\/a>/,
@@ -200,7 +206,10 @@ test("multilingual pages render appropriate html lang attributes (A11Y-01 / WCAG
   ];
 
   for (const { page, lang } of langExpectations) {
-    const html = readFileSync(new URL(`../dist/${page}`, import.meta.url), "utf8");
+    const html = readFileSync(
+      new URL(`../dist/${page}`, import.meta.url),
+      "utf8",
+    );
     const langMatch = html.match(/<html\b[^>]*\blang="([^"]+)"/);
     assert.ok(langMatch, `${page} must include an html lang attribute`);
     assert.strictEqual(
@@ -212,7 +221,10 @@ test("multilingual pages render appropriate html lang attributes (A11Y-01 / WCAG
 });
 
 test("cookie consent banner provides provider, retention, and storage duration (M05 / GDPR)", () => {
-  const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+  const html = readFileSync(
+    new URL("../dist/index.html", import.meta.url),
+    "utf8",
+  );
   assert.match(
     html,
     /Google\s+Analytics/i,
@@ -231,7 +243,10 @@ test("cookie consent banner provides provider, retention, and storage duration (
 });
 
 test("privacy page documents cookies, retention periods, and preference management (M05)", () => {
-  const html = readFileSync(new URL("../dist/privacy/index.html", import.meta.url), "utf8");
+  const html = readFileSync(
+    new URL("../dist/privacy/index.html", import.meta.url),
+    "utf8",
+  );
   assert.match(
     html,
     /ec_cookie_consent/,
@@ -256,7 +271,11 @@ test("privacy page documents cookies, retention periods, and preference manageme
 
 test("cookie consent banner synchronizes across tabs via storage event and handles expiration (M05)", () => {
   const state = setup("index.html");
-  assert.equal(state.bannerVisible, true, "Banner should be visible initially without consent");
+  assert.equal(
+    state.bannerVisible,
+    true,
+    "Banner should be visible initially without consent",
+  );
 
   // Simulate user accepting in another tab
   state.storage.set("ec_cookie_consent", "granted");
@@ -264,23 +283,42 @@ test("cookie consent banner synchronizes across tabs via storage event and handl
   state.storage.set("ec_cookie_consent_version", "1.0");
   state.window.dispatchEvent({ type: "storage", key: "ec_cookie_consent" });
 
-  assert.equal(state.bannerVisible, false, "Banner should hide after granted storage event");
-  assert.equal(state.window["ga-disable-G-FNWF4S8JKF"], false, "GA disable flag should be false");
+  assert.equal(
+    state.bannerVisible,
+    false,
+    "Banner should hide after granted storage event",
+  );
+  assert.equal(
+    state.window["ga-disable-G-FNWF4S8JKF"],
+    false,
+    "GA disable flag should be false",
+  );
 
   // Simulate user revoking consent in another tab
   state.storage.set("ec_cookie_consent", "denied");
   state.storage.set("ec_cookie_consent_date", Date.now().toString());
   state.window.dispatchEvent({ type: "storage", key: "ec_cookie_consent" });
 
-  assert.equal(state.bannerVisible, false, "Banner remains hidden after denial");
-  assert.equal(state.window["ga-disable-G-FNWF4S8JKF"], true, "GA disable flag should be true after denial");
+  assert.equal(
+    state.bannerVisible,
+    false,
+    "Banner remains hidden after denial",
+  );
+  assert.equal(
+    state.window["ga-disable-G-FNWF4S8JKF"],
+    true,
+    "GA disable flag should be true after denial",
+  );
 
   // Simulate expired consent (older than 180 days)
-  const expiredDate = Date.now() - (181 * 24 * 60 * 60 * 1000);
+  const expiredDate = Date.now() - 181 * 24 * 60 * 60 * 1000;
   state.storage.set("ec_cookie_consent", "granted");
   state.storage.set("ec_cookie_consent_date", expiredDate.toString());
   state.window.dispatchEvent({ type: "storage", key: "ec_cookie_consent" });
 
-  assert.equal(state.bannerVisible, true, "Banner should re-appear when consent expires after 180 days");
+  assert.equal(
+    state.bannerVisible,
+    true,
+    "Banner should re-appear when consent expires after 180 days",
+  );
 });
-

@@ -1,42 +1,59 @@
 ---
 import logo from "../assets/logo.svg";
 
-const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isAbout = pathname === "/about" || pathname.startsWith("/about/");
-const isServices =
-  pathname === "/services" || pathname.startsWith("/services/");
+import { common } from "../i18n/common";
+import { localePath, type Locale, type PageKey } from "../i18n/routes";
+
+interface Props {
+  locale?: Locale;
+  page?: PageKey;
+}
+const { locale = "en", page } = Astro.props;
+const copy = common[locale];
+const isAbout = page === "about";
+const isServices = page === "services";
 ---
 
-<header class="site-header">
+<header
+  class:list={["site-header", { "site-header--translated": locale !== "en" }]}
+>
   <div class="container header-container">
-    <nav class="nav-left" aria-label="Primary Left Navigation">
-      <a href="/about/" class:list={["nav-link", { active: isAbout }]}
-        >ABOUT US</a
+    <nav class="nav-left" aria-label={copy.primaryLeft}>
+      <a
+        href={localePath(locale, "about")}
+        class:list={["nav-link", { active: isAbout }]}
+        aria-current={isAbout ? "page" : undefined}>{copy.about}</a
       >
-      <a href="/services/" class:list={["nav-link", { active: isServices }]}
-        >OUR SERVICES</a
+      <a
+        href={localePath(locale, "services")}
+        class:list={["nav-link", { active: isServices }]}
+        aria-current={isServices ? "page" : undefined}>{copy.services}</a
       >
     </nav>
 
-    <a href="/" class="site-logo" aria-label="Euro-Center Homepage">
-      <img src={logo.src} alt="Euro-Center Logo" width="220" height="48" />
+    <a href={localePath(locale)} class="site-logo" aria-label={copy.homeLabel}>
+      <img src={logo.src} alt={copy.logoAlt} width="220" height="48" />
     </a>
 
-    <nav class="nav-right" aria-label="Primary Right Navigation">
-      <a href="/#our-offices" class="nav-link">OUR OFFICES</a>
-      <a
-        href="https://provider.euro-center.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="nav-link"
-        aria-label="Provider Portal (opens in a new tab)">PROVIDER PORTAL</a
-      >
-    </nav>
+    <div class="header-actions">
+      <nav class="nav-right" aria-label={copy.primaryRight}>
+        <a href={`${localePath(locale)}#our-offices`} class="nav-link"
+          >{copy.offices}</a
+        >
+        <a
+          href="https://provider.euro-center.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link"
+          aria-label={`${copy.portal} (${copy.newTab})`}>{copy.portal}</a
+        >
+      </nav>
+    </div>
 
     <button
       class="hamburger"
       id="hamburger-btn"
-      aria-label="Toggle Navigation Menu"
+      aria-label={copy.toggleMenu}
       aria-expanded="false"
       aria-controls="mobile-nav-overlay"
     >
@@ -52,27 +69,33 @@ const isServices =
   id="mobile-nav-overlay"
   role="dialog"
   aria-modal="true"
-  aria-label="Mobile Navigation Menu"
+  aria-label={copy.mobileMenu}
   aria-hidden="true"
   inert
 >
   <button
     class="mobile-nav-close"
     id="mobile-nav-close-btn"
-    aria-label="Close Navigation Menu">&times;</button
+    aria-label={copy.closeMenu}>&times;</button
   >
-  <a href="/about/" class:list={["mobile-nav-link", { active: isAbout }]}
-    >ABOUT US</a
+  <a
+    href={localePath(locale, "about")}
+    class:list={["mobile-nav-link", { active: isAbout }]}
+    aria-current={isAbout ? "page" : undefined}>{copy.about}</a
   >
-  <a href="/services/" class:list={["mobile-nav-link", { active: isServices }]}
-    >OUR SERVICES</a
+  <a
+    href={localePath(locale, "services")}
+    class:list={["mobile-nav-link", { active: isServices }]}
+    aria-current={isServices ? "page" : undefined}>{copy.services}</a
   >
-  <a href="/#our-offices" class="mobile-nav-link">OUR OFFICES</a>
+  <a href={`${localePath(locale)}#our-offices`} class="mobile-nav-link"
+    >{copy.offices}</a
+  >
   <a
     href="https://provider.euro-center.com/"
     target="_blank"
     rel="noopener noreferrer"
     class="mobile-nav-link"
-    aria-label="Provider Portal (opens in a new tab)">PROVIDER PORTAL</a
+    aria-label={`${copy.portal} (${copy.newTab})`}>{copy.portal}</a
   >
 </div>

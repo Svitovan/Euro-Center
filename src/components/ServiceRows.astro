@@ -1,128 +1,51 @@
 ---
 import { Image } from "astro:assets";
+import type { Locale } from "../i18n/routes";
+import { localePath } from "../i18n/routes";
+import { home } from "../i18n/home";
 import travelImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_HP_Travel.jpg";
 import assistanceImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_HP_Call.jpg";
 import corporateImage from "../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_HP_Group.jpg";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const images = [travelImage, assistanceImage, corporateImage];
+const services = home[locale].services;
 ---
 
 <!-- Services Rows Section -->
 <section class="services-rows-section">
   <div class="container">
-    <!-- Travel Insurance Row -->
-    <div class="service-row">
-      <div class="service-row-img">
-        <Image
-          src={travelImage}
-          alt="Travel and expatriate insurance solutions"
-          loading="lazy"
-          decoding="async"
-          widths={[360, 540, 720, 1080]}
-          sizes="(min-width: 993px) 536px, calc(100vw - 48px)"
-        />
-      </div>
-      <div class="service-row-content">
-        <h2 class="service-row-title mb-20">
-          Travel and expatriate<br />insurance companies
-        </h2>
-        <p class="service-row-desc">
-          Euro-Center has serviced its expatriate and travel insurance
-          shareholder companies since 1971. Many companies in the Munich Re
-          group multiple third party insurance companies from all over the
-          world, have since benefited from our services. Our insurance clients
-          list global players, as well as smaller companies. Dependent on their
-          specific requirements <strong
-            >we provide emergency assistance via our 24/7 assistance hubs and
-            chosen language platforms, travel assistance, claims handling,
-            specialised expatriate services and associated services.</strong
-          >
-        </p>
-        <ul class="dash-list mb-30">
-          <li>Travel assistance and advice</li>
-          <li>Multiple language platforms</li>
-          <li>Claims handling and cost containment</li>
-          <li>Outsourcing solutions of customer service and claims handling</li>
-          <li>Country reports</li>
-          <li>
-            Associated services: psychological support and security solutions
-          </li>
-        </ul>
-        <a href="/services/" class="btn">ALL OUR SERVICES</a>
-      </div>
-    </div>
-
-    <!-- Assistance Companies Row -->
-    <div class="service-row reverse">
-      <div class="service-row-img">
-        <Image
-          src={assistanceImage}
-          alt="Assistance companies networks"
-          loading="lazy"
-          decoding="async"
-          widths={[360, 540, 720, 1080]}
-          sizes="(min-width: 993px) 536px, calc(100vw - 48px)"
-        />
-      </div>
-      <div class="service-row-content">
-        <h2 class="service-row-title mb-20">Assistance companies</h2>
-        <p class="service-row-desc">
-          Assistance companies with their own 24/7 call centers enjoy <strong
-            >direct access to our 12 Euro-Centers covering all regions around
-            the globe and provide specialised know-how and local knowledge.</strong
-          > Instead of working with multiple TPAs around the globe, they benefit <strong
-          >
-            from one seamless solution covering assistance and network in all
-            countries and territories.</strong
-          > Our assistance clients include global top five companies, as well as smaller
-          boutique operations.
-        </p>
-        <ul class="dash-list mb-30">
-          <li>Local advice and know-how</li>
-          <li>Navigation to the best providers for quality and cost</li>
-          <li>Case management support</li>
-          <li>Local language skills</li>
-          <li>Air ambulance quotations</li>
-          <li>
-            Real time access to an interface of Euro-Centers case handling
-            system
-          </li>
-        </ul>
-        <a href="/services/" class="btn">ALL OUR SERVICES</a>
-      </div>
-    </div>
-
-    <!-- Corporate Companies Row -->
-    <div class="service-row">
-      <div class="service-row-img">
-        <Image
-          src={corporateImage}
-          alt="Corporate assistance and support"
-          loading="lazy"
-          decoding="async"
-          widths={[360, 540, 720, 1080]}
-          sizes="(min-width: 993px) 536px, calc(100vw - 48px)"
-        />
-      </div>
-      <div class="service-row-content">
-        <h2 class="service-row-title mb-20">Corporate companies</h2>
-        <p class="service-row-desc">
-          Companies who are self-insured or partly self-insured are provided <strong
-          >
-            full 24/7 medical assistance, local network access, cashless
-            services, advice, and evacuation solutions. Various security
-            services, remote onsite medical personnel solutions, and
-            occupational health services may be chosen as add-ons.
-          </strong>
-        </p>
-        <ul class="dash-list mb-30">
-          <li>Emergency assistance solutions</li>
-          <li>Provider network app solution</li>
-          <li>Provision of medical emergency response plans (MERPs)</li>
-          <li>Associated services: topside support and security solutions</li>
-          <li>Expatriate & local employee support and advice</li>
-          <li>Occupational health services</li>
-        </ul>
-        <a href="/services/" class="btn">ALL OUR SERVICES</a>
-      </div>
-    </div>
+    {
+      services.map((service, index) => (
+        <div class:list={["service-row", { reverse: index === 1 }]}>
+          <div class="service-row-img">
+            <Image
+              src={images[index]}
+              alt={service.imageAlt}
+              loading="lazy"
+              decoding="async"
+              widths={[360, 540, 720, 1080]}
+              sizes="(min-width: 993px) 536px, calc(100vw - 48px)"
+            />
+          </div>
+          <div class="service-row-content">
+            <h2 class="service-row-title mb-20" set:html={service.title} />
+            <p class="service-row-desc" set:html={service.description} />
+            <ul class="dash-list mb-30">
+              {service.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <a href={localePath(locale, "services")} class="btn">
+              {service.btnText}
+            </a>
+          </div>
+        </div>
+      ))
+    }
   </div>
 </section>

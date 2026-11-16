@@ -1,15 +1,13 @@
 ---
-interface StatItem {
-  target: number;
-  hasPlus?: boolean;
-  label: string;
+import type { Locale } from "../i18n/routes";
+import { home } from "../i18n/home";
+
+interface Props {
+  locale?: Locale;
 }
 
-const stats: StatItem[] = [
-  { target: 55, label: "years<br />of experience" },
-  { target: 100, hasPlus: true, label: "fully satisfied<br />B2B customers" },
-  { target: 12, label: "assistance centers<br />worldwide" },
-];
+const { locale = "en" } = Astro.props;
+const stats = home[locale].stats;
 ---
 
 <!-- Stats Section -->

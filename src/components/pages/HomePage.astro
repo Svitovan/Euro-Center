@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import type { Locale } from "../../i18n/routes";
+import { home } from "../../i18n/home";
+import Layout from "../../layouts/Layout.astro";
+import HeroSlider from "../HeroSlider.astro";
+import StatsCounter from "../StatsCounter.astro";
+import ServiceRows from "../ServiceRows.astro";
+import InteractiveMap from "../InteractiveMap.astro";
+import CaseStudies from "../CaseStudies.astro";
+import worldwideNetworkImage from "../../assets/shutterstock_1878018133.jpg";
+import VideoPlayer from "../VideoPlayer.astro";
+import "../../styles/modules/home.css";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const copy = home[locale];
+---
+
+<Layout lang={locale} page="home">
+  <Fragment slot="head">
+    <link
+      rel="preload"
+      href="/map/css/styles.css?v=15"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript
+      ><link rel="stylesheet" href="/map/css/styles.css?v=15" /></noscript
+    >
+  </Fragment>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <HeroSlider locale={locale} />
+    <StatsCounter locale={locale} />
+
+    <!-- Video Player Section -->
+    <section class="video-section">
+      <div class="container">
+        <VideoPlayer
+          locale={locale}
+          class="video-wrapper"
+          poster="/video/poster-home.webp"
+          sources={[
+            { src: "/video/long_small.webm", type: "video/webm" },
+            { src: "/video/long_small.mp4", type: "video/mp4" },
+          ]}
+        />
+      </div>
+    </section>
+
+    <ServiceRows locale={locale} />
+    <InteractiveMap locale={locale} />
+    <CaseStudies locale={locale} />
+
+    <!-- Bottom Banner Section -->
+    <section class="bottom-banner-section">
+      <div class="container banner-container">
+        <div class="banner-content">
+          <h2 class="banner-title mb-30">{copy.banner.title}</h2>
+          <p class="banner-desc">{copy.banner.description}</p>
+        </div>
+        <div class="banner-image">
+          <Image
+            src={worldwideNetworkImage}
+            alt={copy.banner.imageAlt}
+            loading="lazy"
+            decoding="async"
+            widths={[360, 540, 720, 1000]}
+            sizes="(min-width: 993px) 500px, calc(100vw - 48px)"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../scripts/home-interactive.js"></script>
+</Layout>

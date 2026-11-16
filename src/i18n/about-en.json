@@ -1,0 +1,146 @@
+{
+  "title": "About Us",
+  "description": "Euro-Center is one of the world's leading companies in medical assistance, travel assistance and insurance claims handling since 1971.",
+  "hero": {
+    "lines": ["Bringing people", "closer together."],
+    "accent": "Worldwide.",
+    "description": "Euro-Center is one of the world's leading companies in the fields of medical assistance, travel assistance and insurance claims handling. Since 2009, we have been part of the prestigious reinsurance company Munich Reinsurance Company, a multinational insurance group that is one of the world's leading reinsurers. Euro-Center is ISO 9001:2015 certified.",
+    "highlights": [
+      "Local advice and know-how",
+      "Navigation to the best providers for quality and cost",
+      "AA quotations",
+      "Case management support",
+      "Local language skills",
+      "Real time access to an interface of EC's case handling system"
+    ],
+    "button": "OUR SERVICES"
+  },
+  "banner": {
+    "alt": "Euro-Center Office Collaboration",
+    "text": "We have built an unparalleled worldwide network for global assistance solutions"
+  },
+  "mission": {
+    "title": "Our Mission and Vision",
+    "lead": "To ensure the best possible outcome in every single case for the right price, worldwide.",
+    "intro": "We are dedicated to bringing people closer together across the globe. By enhancing the safety of travel, we promote increased mobility and foster mutual understanding - ultimately contributing to a better world. Every day, we fulfill our mission through:",
+    "pillars": [
+      "Providing high-quality international medical and travel assistance",
+      "Maintaining an exceptional worldwide provider network",
+      "Constantly improving our services and developing processes that support our operations and deliver value to our partners"
+    ],
+    "vision": [
+      "Our objective is to establish Euro-Center as a world-class leader and trusted partner in assistance and business process outsourcing services.",
+      "Furthermore, we aspire to be recognized as a center of excellence for international Medical and Travel Assistance, as well as Claims Handling within the ERGO and Munich Re Group."
+    ]
+  },
+  "history": {
+    "title": "Our history",
+    "paragraphs": [
+      "Euro-Center was established by Scandinavian investors, who realised how travel assistance to travellers could vastly enhance their experience at the destination. The idea was spot-on, and in 1971 the first Euro-Center opened in Mallorca.",
+      "Euro-Center has gradually grown globally to today's 3 assistance hubs, 11 branch offices, 300 employees and over 70,000 providers worldwide."
+    ]
+  },
+  "why": {
+    "title": "Why us?",
+    "subtitle": "Global. Extensive. Reliable. Connected. Updated.",
+    "alt": "Euro-Center Team Photo on Bridge",
+    "items": [
+      {
+        "title": "Global",
+        "paragraphs": [
+          "We cover all countries and territories in the world. Due to our local knowledge, travellers and expatriates enjoy smooth access to medical care worldwide through one centralized solution."
+        ]
+      },
+      {
+        "title": "Extensive",
+        "paragraphs": [
+          "We have built the most extensive cashless network solution for global assistance and claims handling with over 70,000 providers. This includes transport providers objectively selected to ensure available local, regional and international transport solutions."
+        ]
+      },
+      {
+        "title": "Reliable",
+        "paragraphs": [
+          "We have been in business for 50 years, continuously supporting expatriates, travellers and corporate clients in their location with travel assistance, complex problem solving, emergency assistance to offer our staff a safe and inspirational work environment based on the principles of equality of opportunity and treatment."
+        ]
+      },
+      {
+        "title": "Updated",
+        "paragraphs": [
+          "We regularly perform site visits and rank medical providers across the globe to ensure we keep our network updated with quality providers with fair pricing. Our network is dynamic and constantly evolving with providers globally. Our local and international staff is continuously trained on customers' operational and customary requirements in respect of provider choices and follow local area developments closely. We stay abreast with digital solutions to ensure the highest service standards for our customers."
+        ]
+      },
+      {
+        "title": "Connected",
+        "paragraphs": [
+          "Our 11 regional offices and in-house medical professionals support our customers with thorough case management, close contact with medical providers and open communication. With no delay and 24/7."
+        ]
+      }
+    ]
+  },
+  "solution": {
+    "title": "One stop solution",
+    "content": "**3 assistance hubs; 11 branch offices; claims invoices in 53 currencies invoiced in EUR or USD; over 70,000 providers and 190,000 cases handled annually make Euro-Center the only partner you need. Our structure enables our customers** to partner with only one entity whilst still receiving global services from all our Euro-Centers on emergency medical assistance, all aspects of claims settlement, extensive cost containment, quality assurance and advanced reporting tools. The result is a cost efficient global solution.",
+    "button": "OUR SERVICES"
+  },
+  "responsibility": {
+    "title": "Corporate Responsibility",
+    "alt": "Euro-Center Professional in Office",
+    "items": [
+      {
+        "title": "Environment & Sustainability",
+        "paragraphs": [
+          "Euro-Center will as a minimum follow what is required by law and have committed itself to meeting more far-reaching voluntary standards. These include the United Nations Global Compact and the Principles for Responsible Investment (PRI).",
+          "As an environmentally conscientious business, Euro-Center also fully supports the Paris Climate Agreement. Euro-Center aligns its operation with its Shareholders ambitious climate protection targets. This includes to enable solutions for climate mitigation and adaptation and practice proactive environmental management to reduce our CO2 footprint.",
+          "Euro-Center further respects systematic consideration of the environmental, social and governance (ESG) aspects across the whole value chain. It takes seriously possible risks and opportunities our operations may have for society, the environment, and our reputation."
+        ]
+      },
+      {
+        "title": "Corporate governance",
+        "paragraphs": [
+          "In order to maintain the trust of our customers, staff, business partners and other stakeholders, **we are committed to complying with the laws and regulations affecting our business.**",
+          "**We actively monitor all regulations concerning taxation, data protection, anti-money laundering, financing of terrorism and anti-fraud.** We take all necessary measures to adhere to these regulations in all the locations where we are present.",
+          "In order to uphold our reputation and integrity, we have whistle blowing policies in place. It is vital that our staff is assured that full confidentiality is maintained should they report any suspicions.",
+          "In addition, we encourage our providers and collaborators to contact us, should something have occurred that conflicts with our reputational and integrity obligations. You may use your usual contact channels in Euro-Center or use our {{whistleblower}}. Euro-Center utilises an external whistleblower platform to ensure full confidentiality for those who prefer to contact us anonymously.",
+          "To maintain and constantly improve the quality of our services, quality management systems are embedded in our operations. Our aim is to always keep our processes aligned with the requirements of the ISO Standards."
+        ]
+      },
+      {
+        "title": "Staff",
+        "paragraphs": [
+          "Our goal is to promote good leadership and equal opportunities. Based on the principles of the International Labour Organisation (ILO), we are committed to offer our staff a safe and inspirational work environment based on the principles of equality of opportunity and treatment.",
+          "**We believe in ongoing education and offer our staff a safe and inspirational work environment with opportunities for short- or long term relocations between our different offices across the world.**"
+        ]
+      },
+      {
+        "title": "Human Rights",
+        "paragraphs": [
+          "Euro-Center protects and respects human rights as defined in the UN Guiding Principles on Business and Human Rights, in the International Bill of Human Rights, and in the Declaration 4/13 on Fundamental Principles and Rights at Work issued by the International Labour Organization (ILO). In addition, we emphasize and embrace our responsibility to uphold human rights by committing to the ten principles of the United Nations Global Compact in 2007."
+        ]
+      },
+      {
+        "title": "Inclusion & Diversity",
+        "paragraphs": [
+          "Euro-Center believes that both inclusion, diversity and equity contributes to innovation, increased ability to compete on the market and collaborative environment. We also take proper care of company assets, including the intangible goods.",
+          "At Euro-Center, we strive to have ongoing and meaningful dialogues that provide multi-directional feedback and drive collaboration across the globe. Diversity and inclusion are core values at Euro-Center and form the basis for open company culture founded on a spirit of partnership, which practices tolerance and values diversity, generates trust and facilitates personal development.",
+          "Diversity and inclusion are regarded as business needs, which promote the acceptance and value of differences between our employees. This includes not only classic aspects such as gender, religion, age, disabilities, nationality or cultural differences, and sexual orientation, but also inherent characteristics such as experience, education, personality, or views. Every individual’s personal dignity, privacy, and personal rights are respected. At Euro-Center we do not tolerate discrimination (on any grounds, including disability, age, sex, ethnic origin, nationality, sexual identity, political opinion, race, religion, or worldview), sexual or other personal harassment, or insulting behaviour. We also do not tolerate any socially inappropriate behaviour, intimidation or violence, or the threat of such. Euro-Center safeguards employees’ freedom of association and recognize the right to collective bargaining."
+        ]
+      },
+      {
+        "title": "Fair & Reliable Conduct",
+        "paragraphs": [
+          "We are committed to dealing fairly in our interaction with customers and partners, and not least in our services towards the insured members that we are entrusted to take care of on behalf of our customers.",
+          "Euro-Center values long-lasting relationships and deals with business partners, regulators, and public officials truthfully and ethically. Accordingly, we do not tolerate any corrupt behaviour. We do not offer or accept bribes in any way, shape, or form. To prevent possible harm, we even avoid the mere appearance of improper influence.",
+          "Free competition drives innovation and leads to a wider choice of high-quality products for the benefit of all clients and society. We are committed to engage in fair competition and independently compete on the merits of our products and services."
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "label": "Euro-Center's Environment & Sustainability Policy",
+    "ariaLabel": "Euro-Center's Environment & Sustainability Policy (PDF, opens in a new tab)"
+  },
+  "whistleblower": {
+    "label": "whistleblower tool",
+    "ariaLabel": "Euro-Center whistleblower tool (opens in a new tab)"
+  }
+}

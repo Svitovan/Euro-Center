@@ -201,13 +201,21 @@
   }
 
   .imprint-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     margin-bottom: 28px;
   }
 
   .imprint-card {
+    min-width: 0;
     padding: 20px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .imprint-badge {
+    max-width: 100%;
+    flex-wrap: wrap;
   }
 
   .imprint-legal-section {
