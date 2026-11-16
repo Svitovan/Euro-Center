@@ -1,21 +1,24 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ChatLanding from "../components/chats/ChatLanding.astro";
-import GenesysChat from "../components/chats/GenesysChat.astro";
 ---
 
 <Layout
-  title="ERV Pojistovna Chat"
-  description="Chat with ERV pojistovna a.s. support via Euro-Center online chat."
+  title="ERGO Cestovní Pojišťovna, a. s. Chat"
+  description="Chat with ERGO Cestovní Pojišťovna, a. s.. support via Euro-Center online chat."
   noindex={true}
 >
   <main id="main-content">
     <ChatLanding
-      heading="ERV pojistovna a.s."
+      heading="ERGO Cestovní Pojišťovna, a. s."
       image="/images/chat/ecbot.png"
       imageAlt="Euro-Center chat assistant"
       description="You can click on the chat icon on the bottom right to start the conversation."
     />
-    <GenesysChat deploymentId="815f8af2-705b-4fd5-8e89-0f84dc9183b7" />
+    <script
+      is:inline
+      async
+      src="https://asset.trueengage.com/accounts/44f75570-2954-4e69-9afd-ded4e567fe3a/widget.js"
+    ></script>
   </main>
 </Layout>
