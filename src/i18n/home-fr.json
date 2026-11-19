@@ -9,19 +9,19 @@
     "slides": [
       {
         "title": "Nous avons mis en place un réseau de 70 000 établissements médicaux.<br /><span class=\"text-blue\">Dans le monde entier.</span>",
-        "subtitle": "Nous avons mis en place un réseau mondial sans égal pour les solutions d'assistance sans espèces.<br /><strong>Mondial. Etendu. Fiable. Connecté.</strong>",
+        "subtitle": "Nous avons mis en place un réseau mondial sans égal pour les solutions d'assistance avec règlement sans espèces.<br /><strong>Mondial. Étendu. Fiable. Connecté.</strong>",
         "btnText": "À PROPOS DE NOUS",
         "imageAlt": "Partenaires éprouvés dans le monde entier"
       },
       {
         "title": "Nous travaillons uniquement avec des partenaires qui ont fait leurs preuves.<br /><span class=\"text-blue\">Dans le monde entier.</span>",
-        "subtitle": "Nous avons mis en place un réseau mondial sans égal pour les solutions d'assistance sans espèces.<br /><strong>Mondial. Etendu. Fiable. Connecté.</strong>",
+        "subtitle": "Nous avons mis en place un réseau mondial sans égal pour les solutions d'assistance avec règlement sans espèces.<br /><strong>Mondial. Étendu. Fiable. Connecté.</strong>",
         "btnText": "À PROPOS DE NOUS",
         "imageAlt": "Réseau de partenaires éprouvés"
       },
       {
         "title": "Depuis plus de 50 ans, nous avons traité avec fiabilité des milliers de dossiers.<br /><span class=\"text-blue\">Dans le monde entier.</span>",
-        "subtitle": "Nous avons mis en place un réseau mondial sans égal pour les solutions d'assistance sans espèces.<br /><strong>Mondial. Etendu. Fiable. Connecté.</strong>",
+        "subtitle": "Nous avons mis en place un réseau mondial sans égal pour les solutions d'assistance avec règlement sans espèces.<br /><strong>Mondial. Étendu. Fiable. Connecté.</strong>",
         "btnText": "À PROPOS DE NOUS",
         "imageAlt": "Plus de 50 ans d'expérience"
       }
@@ -74,7 +74,7 @@
     {
       "imageAlt": "Assistance et soutien aux entreprises",
       "title": "Entreprises",
-      "description": "Les entreprises qui sont auto-assurées ou partiellement auto-assurées bénéficient d'une aide.<strong> Assistance médicale complète 24h/24 et 7j/7, accès au réseau local, services sans espèces, conseils et solutions d'évacuation. Divers services de sécurité, des solutions de personnel médical à distance sur site et des services de santé au travail peuvent être choisis en option.</strong>",
+      "description": "Les entreprises qui sont auto-assurées ou partiellement auto-assurées bénéficient d'une <strong>assistance médicale complète 24h/24 et 7j/7 et d'un accès au réseau local, ainsi que de services avec règlement sans espèces, de conseils et de solutions d'évacuation. Divers services de sécurité, des solutions de personnel médical à distance sur site et des services de santé au travail peuvent être choisis en option.</strong>",
       "items": [
         "Solutions d'assistance d'urgence",
         "Solution d'application de réseau de fournisseurs",
@@ -136,8 +136,8 @@
       },
       {
         "title": "Prestataires de soins de santé sur liste noire",
-        "col1": "Euro-Center Sydney a été sollicité pour organiser une prise en charge sans avance de frais pour un assuré auprès d'un médecin d'un centre médical d'Adélaïde. Le titulaire de la police avait déjà pris rendez-vous avec le médecin. Le prestataire ne faisait pas partie du réseau Euro-Center. Le rendez-vous étant déjà confirmé, Euro-Center Sydney a vérifié les références du prestataire, à savoir sa licence, son assurance et son inscription. L’objectif étant que, si le prestataire était de bonne qualité, il puisse être contacté pour devenir membre du réseau Euro-Center et proposer des services sans espèces.",
-        "col2": "Lors de la vérification de l'inscription du prestataire, Euro-Center Sydney a constaté que le médecin que l'assuré allait consulter était soumis à neuf restrictions différentes dans l'exercice de la médecine ; c'est un signal d'alarme. Le fournisseur a donc été ajouté à la base de données du réseau en tant que « liste noire ». Lorsque le titulaire de la police a été informé, il a exprimé sa gratitude et a accepté de déplacer son rendez-vous chez un autre prestataire médical du réseau de prestataires privilégiés d'Euro-Center Sydney en Australie-Méridionale."
+        "col1": "Euro-Center Sydney a été sollicité pour organiser des soins avec règlement sans espèces pour un assuré auprès d'un médecin d'un centre médical d'Adélaïde. Le titulaire de la police avait déjà pris rendez-vous avec le médecin. Le prestataire ne faisait pas partie du réseau Euro-Center. Le rendez-vous étant déjà confirmé, Euro-Center Sydney a vérifié les références du prestataire, à savoir sa licence, son assurance et son inscription. L’objectif étant que, si le prestataire était de bonne qualité, il puisse être contacté pour devenir membre du réseau Euro-Center et proposer des services avec règlement sans espèces.",
+        "col2": "Lors de la vérification de l'inscription du prestataire, Euro-Center Sydney a constaté que le médecin que l'assuré allait consulter était soumis à neuf restrictions différentes dans l'exercice de la médecine ; c'est un signal d'alarme. Le fournisseur a donc été ajouté à la base de données du réseau en tant que « inscrit sur liste noire ». Lorsque le titulaire de la police a été informé, il a exprimé sa gratitude et a accepté de déplacer son rendez-vous chez un autre prestataire médical du réseau de prestataires privilégiés d'Euro-Center Sydney en Australie-Méridionale."
       },
       {
         "title": "Réductions hors réseau EC",

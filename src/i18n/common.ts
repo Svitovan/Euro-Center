@@ -139,7 +139,7 @@ export const common: Record<Locale, CommonCopy> = {
     },
   },
   es: {
-    homeTitle: "Euro-Center - Asistencia local - Mundial",
+    homeTitle: "Euro-Center - Asistencia local - En todo el mundo",
     homeDescription:
       "Euro-Center es un proveedor líder mundial de asistencia médica las 24 horas al día, 7 días a la semana, asistencia en viajes y servicios de gestión de reclamaciones, con más de 70.000 centros médicos en todo el mundo.",
     about: "SOBRE NOSOTROS",
@@ -163,7 +163,7 @@ export const common: Record<Locale, CommonCopy> = {
     help: "CENTRO DE AYUDA",
     news: "NOTICIAS Y MEDIOS DE COMUNICACIÓN",
     brochures: "FOLLETOS",
-    career: "CARERA PROFESIONAL",
+    career: "CARRERA PROFESIONAL",
     privacy: "POLÍTICA DE PRIVACIDAD",
     imprint: "INFORMACIÓN LEGAL",
     cookieSettings: "CONFIGURACIÓN DE COOKIES",
@@ -206,13 +206,13 @@ export const common: Record<Locale, CommonCopy> = {
     sealLabel: "Sceau Euro-Center",
     trademark:
       "Le logo EURO-CENTER est une marque déposée de EURO-CENTER Holding SE.",
-    isoLabel: "Certificat ISO 9001 (PDF, ouvre dans un nouvel onglet)",
+    isoLabel: "Certificat ISO 9001 (PDF, s’ouvre dans un nouvel onglet)",
     help: "CENTRE D'AIDE",
     news: "ACTUALITÉS ET MÉDIAS",
     brochures: "BROCHURES",
     career: "CARRIÈRE",
     privacy: "POLITIQUE DE CONFIDENTIALITÉ",
-    imprint: "IMPRINT",
+    imprint: "MENTIONS LÉGALES",
     cookieSettings: "PARAMÈTRES DES COOKIES",
     cookieSettingsLabel: "Ouvrir les paramètres des cookies",
     linkedinLabel:

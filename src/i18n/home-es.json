@@ -8,20 +8,20 @@
     "resume": "Reproducir presentación de diapositivas",
     "slides": [
       {
-        "title": "Hemos creado una red de 70.000 centros médicos.<br /><span class=\"text-blue\">Mundial.</span>",
-        "subtitle": "Hemos creado una red mundial sin precedentes para soluciones de asistencia sin efectivo.<br /><strong>Global. Extenso. Confiable. Conectado.</strong>",
+        "title": "Hemos creado una red de 70.000 centros médicos.<br /><span class=\"text-blue\">En todo el mundo.</span>",
+        "subtitle": "Hemos creado una red mundial sin precedentes para soluciones de asistencia con pago sin efectivo.<br /><strong>Global. Extenso. Confiable. Conectado.</strong>",
         "btnText": "SOBRE NOSOTROS",
         "imageAlt": "Socios de confianza en todo el mundo"
       },
       {
-        "title": "Solo trabajamos con socios de probada trayectoria.<br /><span class=\"text-blue\">Mundial.</span>",
-        "subtitle": "Hemos creado una red mundial sin precedentes para soluciones de asistencia sin efectivo.<br /><strong>Global. Extenso. Confiable. Conectado.</strong>",
+        "title": "Solo trabajamos con socios de probada trayectoria.<br /><span class=\"text-blue\">En todo el mundo.</span>",
+        "subtitle": "Hemos creado una red mundial sin precedentes para soluciones de asistencia con pago sin efectivo.<br /><strong>Global. Extenso. Confiable. Conectado.</strong>",
         "btnText": "SOBRE NOSOTROS",
         "imageAlt": "Red de socios de probada eficacia"
       },
       {
-        "title": "Durante más de 50 años, hemos gestionado con éxito miles de casos.<br /><span class=\"text-blue\">Mundial.</span>",
-        "subtitle": "Hemos creado una red mundial sin precedentes para soluciones de asistencia sin efectivo.<br /><strong>Global. Extenso. Confiable. Conectado.</strong>",
+        "title": "Durante más de 50 años, hemos gestionado con éxito miles de casos.<br /><span class=\"text-blue\">En todo el mundo.</span>",
+        "subtitle": "Hemos creado una red mundial sin precedentes para soluciones de asistencia con pago sin efectivo.<br /><strong>Global. Extenso. Confiable. Conectado.</strong>",
         "btnText": "SOBRE NOSOTROS",
         "imageAlt": "Más de 50 años de experiencia"
       }
@@ -74,7 +74,7 @@
     {
       "imageAlt": "Asistencia y apoyo corporativo",
       "title": "Empresas corporativas",
-      "description": "Las empresas que están autoaseguradas o parcialmente autoaseguradas reciben<strong> Asistencia médica completa las 24 horas del día, los 7 días de la semana, acceso a la red local, servicios sin efectivo, asesoramiento y soluciones de evacuación. Como servicios adicionales, se pueden contratar diversos servicios de seguridad, soluciones de personal médico remoto in situ y servicios de salud laboral.</strong>",
+      "description": "Las empresas que están autoaseguradas o parcialmente autoaseguradas reciben <strong>asistencia médica completa las 24 horas del día, los 7 días de la semana, acceso a la red local, servicios con pago sin efectivo, asesoramiento y soluciones de evacuación. Como servicios adicionales, se pueden contratar diversos servicios de seguridad, soluciones de personal médico remoto in situ y servicios de salud laboral.</strong>",
       "items": [
         "soluciones de asistencia de emergencia",
         "Solución de aplicación de red de proveedores",
@@ -132,23 +132,23 @@
       {
         "title": "Evacuación en barco desde una isla griega",
         "col1": "Un asegurado sufrió un grave accidente de motocicleta en una pequeña isla griega que cuenta con un único centro médico público con recursos limitados. El asegurado debía ser trasladado a la isla más cercana con servicios médicos adecuados para someterse a una resonancia magnética y a un posible tratamiento. La isla no disponía de pista de aterrizaje, por lo que el asegurado no pudo ser trasladado en ambulancia aérea; la distancia era demasiado grande para un traslado en helicóptero. El único medio de transporte oficial para salir de la isla era el ferry. Lamentablemente, no se garantizaba que el asegurado pudiera realizar este viaje tumbado, ya que esto era médicamente imprescindible.",
-        "col2": "Por lo tanto, Euro-Center Cyprus contrató una lancha rápida privada que trasladó rápidamente al asegurado a la isla adecuada más cercana. El viaje no fue especialmente cómodo, pero solo duró 30 minutos. Se dispuso una ambulancia terrestre para recoger al asegurado en el muelle. Posteriormente, fue trasladado a un centro médico de su preferencia dentro de la red de proveedores de Euro-Center. Se le realizó una resonancia magnética y el asegurado fue ingresado para recibir tratamiento. Euro-Center Cyprus le reservó un hotel cercano para su esposa. Tras unos días de tratamiento, el asegurado fue trasladado a su país de origen en ambulancia aérea."
+        "col2": "Por lo tanto, Euro-Center Cyprus contrató una lancha rápida privada que trasladó rápidamente al asegurado a la isla adecuada más cercana. El viaje no fue especialmente cómodo, pero solo duró 30 minutos. Se dispuso una ambulancia terrestre para recoger al asegurado en el muelle. Posteriormente, fue trasladado a un centro médico preferente de la red de proveedores de Euro-Center. Se le realizó una resonancia magnética y el asegurado fue ingresado para recibir tratamiento. Euro-Center Cyprus le reservó un hotel cercano para su esposa. Tras unos días de tratamiento, el asegurado fue trasladado a su país de origen en ambulancia aérea."
       },
       {
         "title": "Proveedores médicos incluidos en la lista negra",
-        "col1": "Se solicitó a Euro-Center Sydney que gestionara un tratamiento médico sin pago en efectivo para un asegurado con un médico en un centro médico de Adelaida. El asegurado ya había concertado la cita con el médico. El proveedor no pertenecía a la red de Euro-Center. Como la cita ya estaba confirmada, Euro-Center Sydney verificó las credenciales del proveedor, es decir, su licencia, seguro y registro. El objetivo era que, si el proveedor era de buena calidad, se le pudiera contactar para que se uniera a la red Euro-Center y ofreciera servicios sin efectivo.",
+        "col1": "Se solicitó a Euro-Center Sydney que gestionara un tratamiento médico con pago sin efectivo para un asegurado con un médico en un centro médico de Adelaida. El asegurado ya había concertado la cita con el médico. El proveedor no pertenecía a la red de Euro-Center. Como la cita ya estaba confirmada, Euro-Center Sydney verificó las credenciales del proveedor, es decir, su licencia, seguro y registro. El objetivo era que, si el proveedor era de buena calidad, se le pudiera contactar para que se uniera a la red Euro-Center y ofreciera servicios con pago sin efectivo.",
         "col2": "Durante el proceso de verificación del registro del proveedor, Euro-Center Sydney determinó que el médico que el asegurado iba a consultar tenía nueve restricciones diferentes para ejercer la medicina; esto es una señal de alerta. En consecuencia, el proveedor fue añadido a la base de datos de la red como «Incluido en la lista negra». Cuando se informó al asegurado, este se mostró agradecido y accedió a trasladar su cita con otro proveedor médico dentro de la red de proveedores preferidos de Euro-Center Sydney en Australia Meridional."
       },
       {
-        "title": "Descuentos fuera de la red de la CE",
-        "col1": "Una asegurada se golpeó la cabeza contra el fondo marino al caer de una embarcación en aguas poco profundas frente a la costa de Cancún, México. El seguro de la asegurada acababa de expirar, pero la compañía aseguradora accedió a cubrir el accidente a título de gracia debido a su estado crítico. Antes de que se contactara con Euro-Center, el asegurado fue trasladado a un hospital turístico en Cancún, conocido por sus facturas médicas excesivamente caras. Euro-Center no suele remitir a sus asegurados a este centro, ya que existen otros hospitales de excelente calidad y a precios razonables en las inmediaciones, dentro de la red de Euro-Center.",
-        "col2": "El asegurado requirió una cirugía y cuidados postoperatorios de alta complejidad. La aseguradora solicitó a Euro-Center São Paulo que gestionara cuidadosamente el caso para minimizar la factura total, dada la falta de cobertura de seguro. Euro-Center São Paulo y el equipo médico global de Euro-Center mantuvieron un contacto estrecho con el asegurado, sus acompañantes y los médicos tratantes. Se realizaron auditorías médicas a lo largo de todo el caso. La factura final fue de casi USD 500.000, Euro-Center São Paulo negoció un descuento del 18%. El hospital no pertenecía a la red de Euro-Center; sin embargo, la reputación local y la profesionalidad de Euro-Center en el sector, junto con la rapidez en el pago, hicieron posible este descuento."
+        "title": "Descuentos fuera de la red de Euro-Center",
+        "col1": "Una asegurada se golpeó la cabeza contra el fondo marino al caer de una embarcación en aguas poco profundas frente a la costa de Cancún, México. El seguro de la asegurada acababa de expirar, pero la compañía aseguradora accedió a cubrir el accidente a título de gracia debido a su estado crítico. Antes de que se contactara con Euro-Center, la asegurada fue trasladada a un hospital turístico en Cancún, conocido por sus facturas médicas excesivamente caras. Euro-Center no suele remitir a sus asegurados a este centro, ya que existen otros hospitales de excelente calidad y a precios razonables en las inmediaciones, dentro de la red de Euro-Center.",
+        "col2": "La asegurada necesitó una intervención quirúrgica de gran complejidad y cuidados postoperatorios. La aseguradora solicitó a Euro-Center São Paulo que gestionara cuidadosamente el caso para minimizar la factura total, dada la falta de cobertura de seguro. Euro-Center São Paulo y el equipo médico global de Euro-Center mantuvieron un contacto estrecho con la asegurada, sus acompañantes y los médicos tratantes. Se realizaron auditorías médicas a lo largo de todo el caso. La factura final fue de casi USD 500.000, Euro-Center São Paulo negoció un descuento del 18%. El hospital no pertenecía a la red de Euro-Center; sin embargo, la reputación local y la profesionalidad de Euro-Center en el sector, junto con la rapidez en el pago, hicieron posible este descuento."
       }
     ]
   },
   "banner": {
     "title": "Red mundial para soluciones de asistencia global",
-    "description": "Acercar a las personas. Mundial. Hacemos que viajar sea más seguro. Eso significa más viajes, más encuentros personales, mayor entendimiento mutuo y, en definitiva, un mundo mejor.",
+    "description": "Acercar a las personas. En todo el mundo. Hacemos que viajar sea más seguro. Eso significa más viajes, más encuentros personales, mayor entendimiento mutuo y, en definitiva, un mundo mejor.",
     "imageAlt": "Trabajador de rescate del Euro-Center"
   }
 }

@@ -29,7 +29,6 @@ interface MapLabels {
   details: Record<string, string>;
 }
 
-// Section 7 wording is preserved verbatim, including the supplied terminology.
 // Additional control/contact labels and the emergency-specific notice were not supplied.
 export const mapLabels: Record<Locale, MapLabels> = {
   en: {
@@ -128,7 +127,7 @@ export const mapLabels: Record<Locale, MapLabels> = {
     clearSelection: "✕ Borrar selección",
     clearSelectionLabel: "Borrar selección de oficinas",
     defaultPrompt:
-      "Seleccione el código de la oficina para ver la información de la sucursal regional.",
+      "Seleccione un marcador de oficina en el mapa para ver la información de la sucursal regional.",
     totalProviders: "Socios proveedores totales",
     countryProviders: "Socios proveedores (por país)",
     providerPartners: "socios proveedores",
@@ -148,9 +147,9 @@ export const mapLabels: Record<Locale, MapLabels> = {
       "Las llamadas de asistencia médica de emergencia realizadas fuera del horario de oficina son atendidas por los centros de asistencia globales de Euro-Center, que funcionan las 24 horas del día, los 7 días de la semana.",
     details: {
       "holding / medical assistance center":
-        "Centro de acogida / Asistencia médica",
+        "Sociedad holding / Centro de asistencia médica",
       "medical assistance center": "Centro de asistencia médica",
-      "local euro-center": "Centro europeo local",
+      "local euro-center": "Euro-Center local",
       "general manager": "Gerente general",
       "regional general manager": "Gerente general regional",
       "global head of local assistance": "Director global de asistencia local",
@@ -177,7 +176,7 @@ export const mapLabels: Record<Locale, MapLabels> = {
     zoomControls: "Commandes de zoom de la carte",
     officePrefix: "EURO-CENTER",
     clearSelection: "✕ Effacer la sélection",
-    clearSelectionLabel: "Sélection claire de bureaux",
+    clearSelectionLabel: "Effacer la sélection du bureau",
     defaultPrompt:
       "Sélectionnez une épingle de bureau pour afficher les informations sur la succursale régionale.",
     totalProviders: "Partenaires fournisseurs totaux",
@@ -199,7 +198,7 @@ export const mapLabels: Record<Locale, MapLabels> = {
       "En dehors des heures de bureau, les appels d'assistance médicale d'urgence sont pris en charge par les centres d'assistance mondiaux d'Euro-Center, disponibles 24h/24 et 7j/7.",
     details: {
       "holding / medical assistance center":
-        "Centre d'assistance médicale / de détention",
+        "Société holding / Centre d’assistance médicale",
       "medical assistance center": "Centre d'assistance médicale",
       "local euro-center": "Euro-Center local",
       "general manager": "Directeur général",

@@ -3,15 +3,15 @@
   "description": "Euro-Center es una de las empresas líderes a nivel mundial en asistencia médica, asistencia en viajes y gestión de reclamaciones de seguros desde 1971.",
   "hero": {
     "lines": ["Acercar a las personas."],
-    "accent": "Mundial.",
+    "accent": "En todo el mundo.",
     "description": "Euro-Center es una de las empresas líderes a nivel mundial en los campos de asistencia médica, asistencia en viajes y gestión de reclamaciones de seguros. Desde 2009, formamos parte de la prestigiosa compañía de reaseguros Munich Reinsurance Company, un grupo asegurador multinacional que es uno de los reaseguradores líderes en el mundo. Euro-Center cuenta con la certificación ISO 9001:2015.",
     "highlights": [
       "Consejos y conocimientos locales",
       "Navegación hacia los mejores proveedores en cuanto a calidad y precio",
-      "Citas de AA",
+      "Presupuestos de ambulancia aérea",
       "Apoyo a la gestión de casos",
       "Conocimientos del idioma local",
-      "Acceso en tiempo real a una interfaz del sistema de gestión de casos de la CE."
+      "Acceso en tiempo real a una interfaz del sistema de gestión de expedientes de Euro-Center."
     ],
     "button": "NUESTROS SERVICIOS"
   },
@@ -24,9 +24,9 @@
     "lead": "Garantizar el mejor resultado posible en cada caso al precio justo, en todo el mundo.",
     "intro": "Nos dedicamos a unir a las personas en todo el mundo. Al mejorar la seguridad en los viajes, promovemos una mayor movilidad y fomentamos el entendimiento mutuo, contribuyendo así, en última instancia, a un mundo mejor. Cada día cumplimos nuestra misión a través de:",
     "pillars": [
-      "Brindamos asistencia médica y de viaje internacional de alta calidad",
+      "Prestar servicios internacionales de asistencia médica y asistencia en viaje de alta calidad",
       "Mantener una red de proveedores excepcional a nivel mundial",
-      "Mejoramos constantemente nuestros servicios y desarrollamos procesos que respaldan nuestras operaciones y aportan valor a nuestros socios"
+      "Mejorar constantemente nuestros servicios y desarrollar procesos que respaldan nuestras operaciones y aportan valor a nuestros socios"
     ],
     "vision": [
       "Nuestro objetivo es consolidar a Euro-Center como líder mundial y socio de confianza en servicios de asistencia y externalización de procesos empresariales.",
@@ -54,7 +54,7 @@
       {
         "title": "Extenso",
         "paragraphs": [
-          "Hemos creado la solución de red sin efectivo más extensa para la asistencia global y la gestión de reclamaciones, con más de 70.000 proveedores. Esto incluye a los proveedores de transporte seleccionados objetivamente para garantizar la disponibilidad de soluciones de transporte locales, regionales e internacionales."
+          "Hemos creado la red más amplia para la asistencia y la gestión de reclamaciones en todo el mundo, con más de 70.000 proveedores y opciones de pago sin efectivo. Esto incluye a los proveedores de transporte seleccionados objetivamente para garantizar la disponibilidad de soluciones de transporte locales, regionales e internacionales."
         ]
       },
       {
@@ -84,7 +84,7 @@
   },
   "responsibility": {
     "title": "Responsabilidad corporativa",
-    "alt": "Euro-Center Profesional en Oficina",
+    "alt": "Profesional de Euro-Center en una oficina",
     "items": [
       {
         "title": "Medio ambiente y Sostenibilidad",

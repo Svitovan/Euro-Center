@@ -271,7 +271,7 @@
       ["Airport meet-and-greet services, worldwide."],
       ["A tailored transport case management system."],
       [
-        "Careful cost control by balancing the safest transport solutions with reasonable pricing. Multiple quotes obtained and full transparency."
+        "Careful cost control by balancing the safest transport solutions with reasonable pricing. We maintain full transparency and obtain multiple quotes when the circumstances warrant it."
       ],
       [
         "Self-payment solution for non-covered clients via a secure payment link."
@@ -326,7 +326,9 @@
       ["Provision of security services in active case handling where required"],
       ["Travel risk management"],
       ["Travel tracking"],
-      ["Crisis management: extraction, K&R, terrorism, cyber security etc."],
+      [
+        "Crisis management: extraction, Kidnap & Ransom (K&R), terrorism, cyber security etc."
+      ],
       ["Global executive protection"],
       ["Onsite or offsite security training"]
     ],
@@ -351,7 +353,7 @@
     "expatriateServices": [
       ["Welcome packages for newly-arrived expatriates"],
       ["Tailor-made provider networks and navigation"],
-      ["Issuing of e-cards (health cards) and hard copy cards"],
+      ["Issuing of e-cards (health cards) and physical cards"],
       ["Country reports and MERPs"],
       ["Regional news alerts"],
       ["Member administration"],
@@ -400,7 +402,7 @@
       ["Schadensbearbeitung"],
       ["Kostenkontrolle"],
       ["Dienstleistungen im Bereich Geschäftsprozess-Outsourcing (BPO)"],
-      ["Bargeldlose Dienstleistungen"],
+      ["Leistungen mit bargeldloser Abrechnung"],
       ["Dienstleistungen für Expats"],
       ["Sicherheitslösungen"],
       ["Rückführungen, Evakuierungen und andere Transportdienstleistungen"],
@@ -440,20 +442,18 @@
       ["Medizinische Hilfe"],
       ["Transport auf dem Land- und Luftweg"],
       ["Reise-Assistance-Dienste"],
-      ["Leichenüberführung aus Drittländern"],
+      ["Überführung Verstorbener"],
       ["Rechtshilfe"],
       ["Sicherheitslösungen"],
       ["Psychologische Hotline-Dienste in mehreren Sprachen"],
-      [
-        "Betriebliche Notfall-, Reise- und Rechtsschutz-Services für Unternehmen"
-      ]
+      ["Assistance-Dienstleistungen für Unternehmen"]
     ],
     "providerOverview": [
       "Euro-Center verfügt über ",
       {
         "strong": "eines der besten Anbieternetzwerke weltweit,"
       },
-      " das alle Länder und Gebiete global mit umfassenden und bargeldlosen Lösungen abdeckt. Das von unseren Spezialisten aufgebaute Netzwerk von über 70.000 Anbietern basiert auf unseren lokalen Verbindungen und unserer Kenntnis der Region."
+      " das alle Länder und Gebiete global mit umfassenden Lösungen für die bargeldlose Abrechnung abdeckt. Das von unseren Spezialisten aufgebaute Netzwerk von über 70.000 Anbietern basiert auf unseren lokalen Verbindungen und unserer Kenntnis der Region."
     ],
     "providerFlexibility": [
       {
@@ -477,19 +477,19 @@
     ],
     "providerResults": [
       {
-        "strong": "Unser System funktioniert: 85 % der Versicherungsnehmer bzw. Mitglieder werden über das Fallmanagement an unsere wichtigsten Leistungserbringer weltweit weitergeleitet. Unser webbasiertes Anbieternavigationstool hilft Nutzern außerdem dabei, den nächstgelegenen, bargeldlosen und von Euro-Center geprüften medizinischen Anbieter an jedem beliebigen Ort zu finden."
+        "strong": "Unser System funktioniert: 85 % der Versicherungsnehmer bzw. Mitglieder werden über das Fallmanagement an unsere wichtigsten Leistungserbringer weltweit weitergeleitet. Unser webbasiertes Anbieternavigationstool hilft Nutzern außerdem dabei, vor Ort den nächstgelegenen von Euro-Center geprüften medizinischen Anbieter mit bargeldloser Abrechnung zu finden."
       }
     ],
     "providerHeading": ["Anbieternetzwerk"],
     "providerAlt": "Freundlicher Kundendienstmitarbeiter",
     "claimsCashless": [
       {
-        "strong": "80 % der Fälle von Euro-Center werden durch bargeldlose Lösungen beigelegt"
+        "strong": "80 % der Fälle von Euro-Center werden bargeldlos abgerechnet"
       },
       " (Zahlungsgarantien oder „Kartenvorzeigen“). Dies wird von Versicherungsnehmern und Mitgliedern als bedeutender Vorteil angesehen: Kunden müssen sich keine Sorgen um Zahlungen machen; Euro-Center kümmert sich darum."
     ],
     "claimsAudit": [
-      "Die Bereitstellung bargeldloser Dienstleistungen bedeutet, dass Euro-Center die Kontrolle über die Schadenkosten und die Entwicklungskosten behält. Alle Rechnungen müssen unsere Finanz- und medizinische Prüfung bestehen, bevor eine Zahlung zur Bearbeitung freigegeben wird."
+      "Durch die bargeldlose Abrechnung behält Euro-Center die Kontrolle über die Schadenkosten und die Entwicklungskosten. Alle Rechnungen müssen unsere Finanz- und medizinische Prüfung bestehen, bevor eine Zahlung zur Bearbeitung freigegeben wird."
     ],
     "claimsSpeed": [
       {
@@ -497,7 +497,7 @@
       },
       " Durch effektive Verfahren und das Verständnis lokaler Abläufe ",
       {
-        "strong": "können wir Bearbeitungszeiten von unter fünf Tagen gewährleisten."
+        "strong": "können wir eine Bearbeitung innerhalb von fünf Tagen gewährleisten."
       },
       " Versicherungsnehmer können Ansprüche und alle dazugehörigen Unterlagen über eine spezielle Webseite einreichen, was den Erstattungsprozess vereinfacht und beschleunigt."
     ],
@@ -557,7 +557,7 @@
       ],
       [
         {
-          "strong": "Schadensbearbeitungsdienste: medizinische Kosten, Entschädigungen, Reisekosten, Beschwerden usw."
+          "strong": "Schadensbearbeitungsdienste: medizinische Fälle, Rückforderungen, Reiseversicherungsfälle, Beschwerden usw."
         }
       ],
       ["White-Label-Lösungen."],
@@ -617,10 +617,10 @@
       ["Weltweiter Meet-and-Greet-Service an Flughäfen."],
       ["Maßgeschneidertes Transportfallmanagementsystem."],
       [
-        "Sorgfältige Kostenkontrolle durch ein ausgewogenes Verhältnis zwischen sicheren Transportlösungen und angemessener Preisgestaltung. Einholung mehrerer Angebote und volle Transparenz."
+        "Sorgfältige Kostenkontrolle durch ein ausgewogenes Verhältnis zwischen sicheren Transportlösungen und angemessener Preisgestaltung. Je nach Fall holen wir mehrere Angebote ein und sorgen stets für volle Transparenz."
       ],
       [
-        "Selbstzahlungslösung für nicht versicherte Kunden über einen sicheren Zahlungslink."
+        "Selbstzahlungslösung für Kunden ohne Deckung für die betreffende Leistung über einen sicheren Zahlungslink."
       ]
     ],
     "transportAlt": "Medizinischer Transport per Sanitätsflugzeug",
@@ -675,7 +675,7 @@
       ["Reiserisikomanagement"],
       ["Reiseverfolgung"],
       [
-        "Krisenmanagement: Bergung, Lösegeldversicherungen, Terrorismusbekämpfung, Cybersicherheit usw."
+        "Krisenmanagement: Bergung, Entführungs- und Lösegeldfälle (K&R), Terrorismusbekämpfung, Cybersicherheit usw."
       ],
       ["Weltweiter Personenschutz"],
       ["Sicherheitstraining vor Ort oder extern"]
@@ -701,7 +701,7 @@
     "expatriateServices": [
       ["Willkommenspakete für neu angekommene Expats"],
       ["Maßgeschneiderte Anbieternetzwerke und Navigation"],
-      ["Ausgabe von elektronischen Gesundheitskarten und Papierkarten"],
+      ["Ausgabe von elektronischen und physischen Gesundheitskarten"],
       ["Länderberichte und MERPs (medizinische Notfallpläne)"],
       ["Regionale Nachrichtenmeldungen"],
       ["Mitgliederverwaltung"],
@@ -750,7 +750,7 @@
       ["Gestión de reclamaciones"],
       ["Contención de costos"],
       ["Servicios de externalización de procesos de negocio (BPO)"],
-      ["Servicios sin efectivo"],
+      ["Servicios con pago sin efectivo"],
       ["Servicios para expatriados"],
       ["Soluciones de seguridad"],
       ["Repatriaciones, evacuaciones y otros servicios de transporte"],
@@ -805,7 +805,7 @@
       {
         "strong": "una de las mejores redes de proveedores a nivel mundial,"
       },
-      " que abarca todos los países y territorios del planeta, con soluciones integrales y sin efectivo. Nuestra red de más de 70.000 proveedores se ha construido gracias a nuestras conexiones locales y al conocimiento que tenemos de la región, gracias a nuestros especialistas de red."
+      " que abarca todos los países y territorios del planeta, con soluciones integrales y opciones de pago sin efectivo. Nuestra red de más de 70.000 proveedores se ha construido gracias a nuestras conexiones locales y al conocimiento que tenemos de la región, gracias a nuestros especialistas de red."
     ],
     "providerFlexibility": [
       {
@@ -836,12 +836,12 @@
     "providerAlt": "Representante de atención al cliente sonriente",
     "claimsCashless": [
       {
-        "strong": "El 80% de los casos de Euro-Center se resuelven mediante soluciones sin efectivo"
+        "strong": "El 80% de los casos de Euro-Center se liquidan mediante pagos sin efectivo"
       },
       " (garantías de pago o \"pasar la tarjeta\"). Esto es reconocido por los asegurados y miembros como una ventaja significativa: los clientes no tienen que preocuparse por los pagos; Euro-Center se encarga de ello."
     ],
     "claimsAudit": [
-      "La prestación de servicios sin efectivo permite a Euro-Center mantener el control sobre los costes de las reclamaciones y los costes de desarrollo. Todas las facturas deben pasar nuestra auditoría financiera y médica antes de que se apruebe cualquier pago para su procesamiento."
+      "La gestión de pagos sin efectivo permite a Euro-Center mantener el control sobre los costes de las reclamaciones y los costes de desarrollo. Todas las facturas deben pasar nuestra auditoría financiera y médica antes de que se apruebe cualquier pago para su procesamiento."
     ],
     "claimsSpeed": [
       {
@@ -971,7 +971,7 @@
       ["Servicios de bienvenida en aeropuertos de todo el mundo."],
       ["Un sistema de gestión de casos de transporte a medida."],
       [
-        "Control riguroso de los costes mediante el equilibrio entre las soluciones de transporte más seguras y precios razonables. Se obtuvieron múltiples presupuestos y se garantizó total transparencia."
+        "Control riguroso de los costes mediante el equilibrio entre las soluciones de transporte más seguras y precios razonables. Según las circunstancias, se obtienen varios presupuestos. La transparencia se garantiza en todos los casos."
       ],
       [
         "Solución de autopago para clientes no cubiertos mediante un enlace de pago seguro."
@@ -1029,7 +1029,7 @@
       ["Gestión de riesgos en viajes"],
       ["Seguimiento de viajes"],
       [
-        "Gestión de crisis: extracción, secuestro y rescate, terrorismo, ciberseguridad, etc."
+        "Gestión de crisis: extracción, secuestros y exigencias de rescate (K&R), terrorismo, ciberseguridad, etc."
       ],
       ["Protección ejecutiva global"],
       ["Capacitación en seguridad en las instalaciones o fuera de ellas"]
@@ -1056,7 +1056,7 @@
       ["Paquetes de bienvenida para expatriados recién llegados"],
       ["Redes de proveedores y navegación personalizadas"],
       [
-        "Emisión de tarjetas electrónicas (tarjetas sanitarias) y tarjetas en papel."
+        "Emisión de tarjetas electrónicas (tarjetas sanitarias) y tarjetas físicas."
       ],
       ["Informes por país y MERP"],
       ["Alertas de noticias regionales"],
@@ -1106,7 +1106,7 @@
       ["Gestion des sinistres"],
       ["Maîtrise des coûts"],
       ["Services d'externalisation des processus métier (BPO)"],
-      ["Services sans espèces"],
+      ["Services avec règlement sans espèces"],
       ["Services aux expatriés"],
       ["Solutions de sécurité"],
       ["Rapatriements, évacuations et autres services de transport"],
@@ -1157,7 +1157,7 @@
       {
         "strong": "l'un des meilleurs réseaux de prestataires au monde,"
       },
-      " couvrant tous les pays et territoires avec des solutions étendues et sans espèces. Notre réseau de plus de 70 000 prestataires est construit grâce à nos relations locales et à notre connaissance du terrain, par nos spécialistes réseau."
+      " couvrant tous les pays et territoires avec des solutions complètes et des possibilités de règlement sans espèces. Notre réseau de plus de 70 000 prestataires est construit grâce à nos relations locales et à notre connaissance du terrain, par nos spécialistes réseau."
     ],
     "providerFlexibility": [
       {
@@ -1188,12 +1188,12 @@
     "providerAlt": "Représentant(e) du service client souriant(e)",
     "claimsCashless": [
       {
-        "strong": "80 % des dossiers d'Euro-Center sont réglés par des solutions sans espèces"
+        "strong": "80 % des dossiers d'Euro-Center sont réglés sans espèces"
       },
       " (garanties de paiement ou « présentation de la carte »). Les assurés et les membres reconnaissent qu'il s'agit d'un avantage considérable : les clients n'ont pas à se soucier des paiements ; Euro-Center s'en charge."
     ],
     "claimsAudit": [
-      "Proposer des services sans espèces permet à Euro-Center de garder le contrôle sur les coûts des sinistres et les frais de développement. Toutes les factures doivent passer notre audit financier et médical avant que tout paiement ne soit approuvé pour traitement."
+      "Le règlement sans espèces permet à Euro-Center de garder le contrôle sur les coûts des sinistres et les frais de développement. Toutes les factures doivent passer notre audit financier et médical avant que tout paiement ne soit approuvé pour traitement."
     ],
     "claimsSpeed": [
       {
@@ -1201,7 +1201,7 @@
       },
       " Grâce à des procédures efficaces et à une bonne compréhension des processus locaux, ",
       {
-        "strong": "nous sommes en mesure de garantir des délais de traitement de cinq jours."
+        "strong": "nous sommes en mesure de garantir des délais de traitement de cinq jours maximum."
       },
       " Les assurés peuvent soumettre leurs demandes de remboursement et tous les documents connexes via une page Web dédiée, ce qui simplifie et accélère le processus de remboursement."
     ],
@@ -1323,7 +1323,7 @@
       ["Services d'accueil dans les aéroports, partout dans le monde."],
       ["Un système de gestion des dossiers de transport sur mesure."],
       [
-        "Un contrôle rigoureux des coûts grâce à un équilibre entre les solutions de transport les plus sûres et des prix raisonnables. Plusieurs devis obtenus et transparence totale."
+        "Un contrôle rigoureux des coûts grâce à un équilibre entre les solutions de transport les plus sûres et des prix raisonnables. Nous obtenons plusieurs devis selon les circonstances et veillons à une transparence totale dans tous les cas."
       ],
       [
         "Solution d'autopaiement pour les clients non couverts via un lien de paiement sécurisé."
@@ -1383,7 +1383,7 @@
       ["Gestion des risques liés aux voyages"],
       ["Suivi des déplacements"],
       [
-        "Gestion de crise : extraction, récupération de connaissances et de ressources, terrorisme, cybersécurité, etc."
+        "Gestion de crise : extraction, enlèvements et demandes de rançon (K&R), terrorisme, cybersécurité, etc."
       ],
       ["Protection des dirigeants à l'échelle mondiale"],
       ["Formation à la sécurité sur site ou hors site"]
@@ -1410,7 +1410,7 @@
       ["Kits de bienvenue pour les expatriés nouvellement arrivés"],
       ["Réseaux de prestataires et navigation sur mesure"],
       [
-        "Délivrance de cartes électroniques (cartes de santé) et de cartes papier"
+        "Délivrance de cartes électroniques (cartes de santé) et de cartes physiques"
       ],
       ["Rapports de pays et MERP"],
       ["Alertes d'actualités régionales"],

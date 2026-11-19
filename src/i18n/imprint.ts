@@ -93,7 +93,7 @@ export const imprintContent: Record<Locale, ImprintContent> = {
       registration:
         "Eingetragen im Handelsregister des Stadtgerichts Prag seit dem 1. Januar 2013:",
       companyIdLabel: "IdNr.:",
-      vatIdLabel: "UST-IDNR.:",
+      vatIdLabel: "USt-IdNr.:",
     },
     contact: {
       title: "Ansprechpartner",
@@ -166,10 +166,10 @@ export const imprintContent: Record<Locale, ImprintContent> = {
     },
   },
   fr: {
-    title: "Imprint",
+    title: "Mentions légales",
     description:
       "Mentions légales officielles, informations sur l'opérateur et informations sur les droits d'auteur d'Euro-Center Holding SE, société enregistrée à Prague, République tchèque.",
-    heading: "Imprint",
+    heading: "Mentions légales",
     lead: "Informations et mentions légales conformément à la réglementation tchèque et européenne relative au fonctionnement de ce site web.",
     operator: {
       title: "Opérateur du site web",
