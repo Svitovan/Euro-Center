@@ -1,0 +1,386 @@
+---
+import { Image } from "astro:assets";
+import type { Locale } from "../../i18n/routes";
+import { services, renderServicesText } from "../../i18n/services";
+import Layout from "../../layouts/Layout.astro";
+import VideoPlayer from "../VideoPlayer.astro";
+import worldwideImage from "../../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICE_family.jpg";
+import providerImage from "../../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICES_Call.jpg";
+import bpoImage from "../../assets/bpo.jpg";
+import globalTransportImage from "../../assets/global-transport.jpg";
+import securityServiceImage from "../../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_SERVICES_Group.jpg";
+import telemedicineImage from "../../assets/telemedicine.jpeg";
+import vipImage from "../../assets/vip-services.png";
+import expatriateImage from "../../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_ABOUT-US.jpg";
+import "../../styles/modules/services.css";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = "en" } = Astro.props;
+const t = services[locale];
+---
+
+<Layout
+  title={t.title}
+  description={t.description}
+  lang={locale}
+  page="services"
+>
+  <main id="main-content" class="services-page">
+    <!-- Services Hero Section -->
+    <section class="services-hero-section">
+      <div class="container services-hero-container">
+        <div class="services-hero-left">
+          <div class="services-hero-img-wrapper">
+            <Image
+              src={worldwideImage}
+              alt={t.heroAlt}
+              class="services-hero-img"
+              loading="eager"
+              fetchpriority="high"
+              widths={[360, 540, 720, 1080]}
+              sizes="(min-width: 993px) 500px, calc(100vw - 48px)"
+            />
+            <div class="services-hero-badge">
+              <p><Fragment set:html={renderServicesText(t.heroBadge)} /></p>
+            </div>
+          </div>
+        </div>
+        <div class="services-hero-right">
+          <h1 class="services-hero-title mb-30">
+            <Fragment set:html={renderServicesText(t.heroTitle)} />
+          </h1>
+          <p class="services-hero-desc">
+            <Fragment set:html={renderServicesText(t.heroDescription)} />
+          </p>
+          <ul class="dash-list mb-30">
+            {
+              t.heroServices.map((item) => (
+                <li>
+                  <Fragment set:html={renderServicesText(item)} />
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24/7 Emergency Medical Assistance -->
+    <section class="emergency-assistance-section">
+      <div class="container emergency-grid">
+        <div class="emergency-left">
+          <h2 class="section-heading mb-30">
+            <Fragment set:html={renderServicesText(t.emergencyHeading)} />
+          </h2>
+          <p class="text-lead mb-20">
+            <Fragment set:html={renderServicesText(t.emergencyIntro)} />
+          </p>
+          <ul class="dash-list">
+            {
+              t.emergencyServices.map((item) => (
+                <li>
+                  <Fragment set:html={renderServicesText(item)} />
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="emergency-right">
+          <p><Fragment set:html={renderServicesText(t.emergencyOverview)} /></p>
+          <p><Fragment set:html={renderServicesText(t.emergencyOffices)} /></p>
+          <p>
+            <Fragment
+              set:html={renderServicesText(t.emergencyLanguageSupport)}
+            />
+          </p>
+          <p class="mb-10">
+            <Fragment set:html={renderServicesText(t.languagesLabel)} />
+          </p>
+          <p class="languages-list">
+            <Fragment set:html={renderServicesText(t.languages)} />
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Video Section -->
+    <section class="video-section">
+      <div class="container">
+        <VideoPlayer
+          class="video-wrapper"
+          poster="/video/poster-services.webp"
+          label={t.videoLabel}
+          locale={locale}
+          sources={[
+            { src: "/video/Short_2.webm", type: "video/webm" },
+            { src: "/video/Short_2.mp4", type: "video/mp4" },
+          ]}
+        />
+      </div>
+    </section>
+
+    <!-- Provider Network Section -->
+    <section class="provider-network-section">
+      <div class="container">
+        <h2 class="section-heading mb-30">
+          <Fragment set:html={renderServicesText(t.providerHeading)} />
+        </h2>
+        <div class="provider-cols mb-40">
+          <div class="provider-col">
+            <p>
+              <Fragment set:html={renderServicesText(t.providerOverview)} />
+            </p>
+            <p>
+              <Fragment set:html={renderServicesText(t.providerFlexibility)} />
+            </p>
+            <p><Fragment set:html={renderServicesText(t.providerQuality)} /></p>
+            <p>
+              <Fragment set:html={renderServicesText(t.providerIndependence)} />
+            </p>
+          </div>
+          <div class="provider-col">
+            <p>
+              <Fragment
+                set:html={renderServicesText(t.providerIdentification)}
+              />
+            </p>
+            <p><Fragment set:html={renderServicesText(t.providerResults)} /></p>
+          </div>
+        </div>
+        <div class="provider-img-wrapper">
+          <Image
+            src={providerImage}
+            alt={t.providerAlt}
+            class="provider-main-img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Claims Handling & Cost Containment Split -->
+    <section class="claims-containment-section">
+      <div class="container split-grid-2">
+        <div class="split-col">
+          <h2 class="section-heading mb-30">
+            <Fragment set:html={renderServicesText(t.claimsHeading)} />
+          </h2>
+          <p><Fragment set:html={renderServicesText(t.claimsCashless)} /></p>
+          <p><Fragment set:html={renderServicesText(t.claimsAudit)} /></p>
+          <p><Fragment set:html={renderServicesText(t.claimsSpeed)} /></p>
+        </div>
+        <div class="split-col">
+          <h2 class="section-heading mb-30">
+            <Fragment set:html={renderServicesText(t.containmentHeading)} />
+          </h2>
+          <p><Fragment set:html={renderServicesText(t.containmentIntro)} /></p>
+          <p>
+            <Fragment
+              set:html={renderServicesText(t.containmentMethodsIntro)}
+            />
+          </p>
+          <ul class="dash-list mb-20">
+            {
+              t.containmentMethods.map((item) => (
+                <li>
+                  <Fragment set:html={renderServicesText(item)} />
+                </li>
+              ))
+            }
+          </ul>
+          <p>
+            <Fragment set:html={renderServicesText(t.containmentResults)} />
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BPO Section -->
+    <section class="bpo-section">
+      <div class="container bpo-grid">
+        <div class="bpo-content">
+          <h2 class="section-heading mb-30">
+            <Fragment set:html={renderServicesText(t.bpoHeading)} />
+          </h2>
+          <p><Fragment set:html={renderServicesText(t.bpoOverview)} /></p>
+          <ul class="dash-list mb-30">
+            {
+              t.bpoCapabilities.map((item) => (
+                <li>
+                  <Fragment set:html={renderServicesText(item)} />
+                </li>
+              ))
+            }
+          </ul>
+          <p><Fragment set:html={renderServicesText(t.bpoCompliance)} /></p>
+        </div>
+        <div class="bpo-img">
+          <Image
+            src={bpoImage}
+            alt={t.bpoAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Transport Team Section -->
+    <section class="global-transport-section">
+      <div class="container transport-grid">
+        <div class="transport-img">
+          <Image
+            src={globalTransportImage}
+            alt={t.transportAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="transport-content">
+          <h2 class="section-heading mb-20">
+            <Fragment set:html={renderServicesText(t.transportHeading)} />
+          </h2>
+          <p class="text-lead mb-30">
+            <Fragment set:html={renderServicesText(t.transportSubtitle)} />
+          </p>
+          <p><Fragment set:html={renderServicesText(t.transportIntro)} /></p>
+          <ul class="dash-list mb-30">
+            {
+              t.transportCapabilities.map((item) => (
+                <li>
+                  <Fragment set:html={renderServicesText(item)} />
+                </li>
+              ))
+            }
+          </ul>
+          <p>
+            <Fragment set:html={renderServicesText(t.transportConclusion)} />
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Telemedicine Section -->
+    <section class="security-telemedicine-section">
+      <div class="container split-grid-2">
+        <div class="split-col border-box">
+          <div class="col-header-img mb-30">
+            <Image
+              src={securityServiceImage}
+              alt={t.securityAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h2 class="section-heading mb-20">
+            <Fragment set:html={renderServicesText(t.securityHeading)} />
+          </h2>
+          <p><Fragment set:html={renderServicesText(t.securityIntro)} /></p>
+          <p>
+            <Fragment set:html={renderServicesText(t.securityProtection)} />
+          </p>
+          <p><Fragment set:html={renderServicesText(t.securityOverview)} /></p>
+          <p class="mb-10">
+            <Fragment set:html={renderServicesText(t.securityIncludes)} />
+          </p>
+          <ul class="dash-list">
+            {
+              t.securityServices.map((item) => (
+                <li>
+                  <Fragment set:html={renderServicesText(item)} />
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="split-col border-box">
+          <div class="col-header-img mb-30">
+            <Image
+              src={telemedicineImage}
+              alt={t.telemedicineAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h2 class="section-heading mb-20">
+            <Fragment set:html={renderServicesText(t.telemedicineHeading)} />
+          </h2>
+          <p>
+            <Fragment set:html={renderServicesText(t.telemedicineOverview)} />
+          </p>
+          <p>
+            <Fragment set:html={renderServicesText(t.telemedicineAccess)} />
+          </p>
+          <p>
+            <Fragment set:html={renderServicesText(t.telemedicineUpdates)} />
+          </p>
+          <p>
+            <Fragment
+              set:html={renderServicesText(t.telemedicineCoordination)}
+            />
+          </p>
+          <p>
+            <Fragment set:html={renderServicesText(t.telemedicineCompliance)} />
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium Assistance Row -->
+    <section class="premium-vip-section">
+      <div class="container premium-vip-grid">
+        <div class="vip-img">
+          <Image
+            src={vipImage}
+            alt={t.vipAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="vip-content">
+          <h2 class="section-heading mb-20">
+            <Fragment set:html={renderServicesText(t.vipHeading)} />
+          </h2>
+          <p><Fragment set:html={renderServicesText(t.vipIntro)} /></p>
+          <p><Fragment set:html={renderServicesText(t.vipSupport)} /></p>
+          <p><Fragment set:html={renderServicesText(t.vipConclusion)} /></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expatriate Services Section -->
+    <section class="expat-services-section">
+      <div class="container expat-grid">
+        <div class="expat-content">
+          <h2 class="section-heading mb-20">
+            <Fragment set:html={renderServicesText(t.expatriateHeading)} />
+          </h2>
+          <p><Fragment set:html={renderServicesText(t.expatriateIntro)} /></p>
+          <p class="mb-10">
+            <Fragment set:html={renderServicesText(t.expatriateIncludes)} />
+          </p>
+          <ul class="dash-list">
+            {
+              t.expatriateServices.map((item) => (
+                <li>
+                  <Fragment set:html={renderServicesText(item)} />
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="expat-img">
+          <Image
+            src={expatriateImage}
+            alt={t.expatriateAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

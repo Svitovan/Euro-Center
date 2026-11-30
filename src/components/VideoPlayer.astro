@@ -1,5 +1,7 @@
 ---
 import playIcon from "../assets/play-button.svg";
+import { common } from "../i18n/common";
+import type { Locale } from "../i18n/routes";
 import "../styles/modules/video.css";
 
 interface VideoSource {
@@ -10,11 +12,19 @@ interface VideoSource {
 interface Props {
   sources: VideoSource[];
   poster: string;
-  label: string;
+  locale?: Locale;
+  label?: string;
   class?: string;
 }
 
-const { sources, poster, label, class: className } = Astro.props;
+const {
+  sources,
+  poster,
+  locale = "en",
+  label = common[locale].videoLabel,
+  class: className,
+} = Astro.props;
+const copy = common[locale];
 ---
 
 <div class:list={["video-player", className]}>
@@ -28,12 +38,12 @@ const { sources, poster, label, class: className } = Astro.props;
     aria-label={label}
   >
     {sources.map((source) => <source src={source.src} type={source.type} />)}
-    Your browser does not support video playback.
+    {copy.videoFallback}
   </video>
   <button
     type="button"
     class="video-player__play"
-    aria-label={`Play video: ${label}`}
+    aria-label={`${copy.videoPlayPrefix} ${label}`}
   >
     <img
       src={playIcon.src}

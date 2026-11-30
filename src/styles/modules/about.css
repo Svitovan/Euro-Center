@@ -276,6 +276,13 @@
     padding: 30px 20px;
   }
 
+  .cr-header-content {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
   .cr-grid {
     grid-template-columns: repeat(2, 1fr);
   }

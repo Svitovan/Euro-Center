@@ -73,6 +73,12 @@ The site is available at `http://localhost:4321`.
 - `/imprint/` — Legal notice & company registration information (Imprint / Impressum)
 - `/404/` (`/404.html`) — Custom 404 Not Found page (configured with Azure SWA HTTP 404 responseOverrides)
 
+### Translated Company Pages
+
+Home, About, Services, and Imprint are available in English (existing URLs), German (`/de/`), Spanish (`/es/`), and French (`/fr/`). Other routes remain unchanged. The footer language dropdown preserves the current page and appears only on these four page types, on both desktop and mobile.
+
+Translations are maintained in `src/i18n/` and rendered by shared templates in `src/components/pages/`. See [Internationalization](documentation/Internationalization.md) for the route architecture, editing instructions, validation, and supplied translations requiring editorial review before publication.
+
 ### Claim Notification Pages
 
 - `/new-claim-form/` — English claim notification form (direct contact fallback enabled)

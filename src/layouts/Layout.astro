@@ -4,6 +4,13 @@ import Footer from "../components/Footer.astro";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import CookieConsent from "../components/CookieConsent.astro";
 import "../styles/styles.css";
+import { common } from "../i18n/common";
+import {
+  languageAlternates,
+  localePath,
+  localizedRoute,
+  type PageKey,
+} from "../i18n/routes";
 
 interface Props {
   title?: string;
@@ -17,11 +24,12 @@ interface Props {
   gaId?: string;
   is404?: boolean;
   lang?: string;
+  page?: PageKey;
 }
 
 const {
-  title,
-  description = "Euro-Center is one of the world's leading providers in medical assistance, travel assistance, and claims management services worldwide.",
+  title: pageTitle,
+  description: pageDescription,
   image = "/og-default.jpg",
   imageWidth = 1000,
   imageHeight = 705,
@@ -31,7 +39,22 @@ const {
   gaId,
   is404 = false,
   lang = "en",
+  page,
 } = Astro.props;
+
+// Document languages on standalone forms do not opt them into site navigation i18n.
+const locale = localizedRoute(Astro.url.pathname)?.locale ?? "en";
+const copy = common[locale];
+const title = pageTitle ?? (page === "home" ? copy.homeTitle : undefined);
+const description =
+  pageDescription ??
+  (page === "home"
+    ? copy.homeDescription
+    : "Euro-Center is one of the world's leading providers in medical assistance, travel assistance, and claims management services worldwide.");
+const alternates =
+  page && !is404 && !noindex
+    ? languageAlternates(page, Astro.site || "https://www.euro-center.com")
+    : [];
 
 const siteName = "Euro-Center";
 const formattedTitle = title
@@ -94,7 +117,7 @@ if (!is404) {
   });
 
   const pathnameClean = Astro.url.pathname.replace(/\/$/, "");
-  if (pathnameClean && pathnameClean !== "") {
+  if (pathnameClean && page !== "home") {
     baseSchemaGraph.push({
       "@type": "BreadcrumbList",
       "@id": `${canonicalURL.href}#breadcrumb`,
@@ -102,8 +125,11 @@ if (!is404) {
         {
           "@type": "ListItem",
           position: 1,
-          name: "Home",
-          item: new URL("/", Astro.site || "https://www.euro-center.com").href,
+          name: copy.homeBreadcrumb,
+          item: new URL(
+            localePath(locale),
+            Astro.site || "https://www.euro-center.com",
+          ).href,
         },
         {
           "@type": "ListItem",
@@ -133,6 +159,8 @@ const ogLocales: Record<string, string> = {
   th: "th_TH",
   cs: "cs_CZ",
   es: "es_ES",
+  de: "de_DE",
+  fr: "fr_FR",
   bg: "bg_BG",
 };
 const ogLocale = ogLocales[lang] || "en_US";
@@ -151,6 +179,11 @@ const ogLocale = ogLocales[lang] || "en_US";
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#25408F" />
     {!is404 && <link rel="canonical" href={canonicalURL} />}
+    {
+      alternates.map((alternate) => (
+        <link rel="alternate" hreflang={alternate.lang} href={alternate.url} />
+      ))
+    }
     <meta name="generator" content={Astro.generator} />
 
     <!-- Preload Critical Variable Font -->
@@ -179,6 +212,19 @@ const ogLocale = ogLocales[lang] || "en_US";
     <meta property="og:image:alt" content={formattedTitle} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content={ogLocale} />
+    {
+      alternates
+        .filter(
+          (alternate) =>
+            alternate.lang !== "x-default" && alternate.lang !== lang,
+        )
+        .map((alternate) => (
+          <meta
+            property="og:locale:alternate"
+            content={ogLocales[alternate.lang]}
+          />
+        ))
+    }
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -202,12 +248,12 @@ const ogLocale = ogLocales[lang] || "en_US";
   </head>
   <body>
     <!-- Skip to Main Content Link for Keyboard / Screen Reader Accessibility -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link">{copy.skip}</a>
 
-    <Header />
+    <Header locale={locale} page={page} />
     <slot />
-    <Footer />
-    <CookieConsent />
+    <Footer locale={locale} page={page} />
+    <CookieConsent locale={locale} />
     <script src="../scripts/mobile-nav.js"></script>
   </body>
 </html>

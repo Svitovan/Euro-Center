@@ -1,0 +1,174 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import weHaveBuiltImage from "../../assets/EC_2022-0002_web_redesign_FOTO-RETOUCH_ABOUT-US_1.jpg";
+import whyUsImage from "../../assets/Team-walking-3458.jpg";
+import corpRespImage from "../../assets/corp-resp.jpg";
+import { aboutContent, renderAboutText } from "../../i18n/about";
+import { localePath, type Locale } from "../../i18n/routes";
+import "../../styles/modules/about.css";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const content = aboutContent[locale];
+const richText = (text: string) => renderAboutText(text, content.whistleblower);
+const servicesHref = localePath(locale, "services");
+---
+
+<Layout
+  title={content.title}
+  description={content.description}
+  lang={locale}
+  page="about"
+>
+  <main id="main-content">
+    <section class="about-hero-section">
+      <div class="container about-hero-container">
+        <div class="about-hero-left">
+          <h1 class="about-hero-title">
+            {
+              content.hero.lines.map((line) => (
+                <Fragment>
+                  {line}
+                  <br />
+                </Fragment>
+              ))
+            }<span class="text-blue">{content.hero.accent}</span>
+          </h1>
+        </div>
+        <div class="about-hero-right">
+          <p class="about-hero-desc">{content.hero.description}</p>
+          <ul class="dash-list mb-30">
+            {content.hero.highlights.map((highlight) => <li>{highlight}</li>)}
+          </ul>
+          <a href={servicesHref} class="btn">{content.hero.button}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="image-overlap-section">
+      <div class="container overlap-container">
+        <div class="overlap-wrapper">
+          <Image
+            src={weHaveBuiltImage}
+            alt={content.banner.alt}
+            class="overlap-main-img"
+            loading="lazy"
+            decoding="async"
+            widths={[360, 540, 720, 1080]}
+            sizes="(min-width: 993px) 600px, calc(100vw - 48px)"
+          />
+          <div class="overlap-badge">
+            <p><span class="text-blue">{content.banner.text}</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission-history-section">
+      <div class="container mission-history-grid">
+        <div class="mission-col">
+          <h2 class="section-heading mb-30">{content.mission.title}</h2>
+          <p class="text-lead mb-20"><strong>{content.mission.lead}</strong></p>
+          <p>{content.mission.intro}</p>
+          <ul class="dash-list mb-30">
+            {content.mission.pillars.map((pillar) => <li>{pillar}</li>)}
+          </ul>
+          {content.mission.vision.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="history-col">
+          <h2 class="section-heading mb-30">{content.history.title}</h2>
+          {content.history.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="why-us-section">
+      <div class="container">
+        <h2 class="section-heading mb-20">{content.why.title}</h2>
+        <p class="section-subheading mb-40">
+          <strong>{content.why.subtitle}</strong>
+        </p>
+        <div class="why-us-img-wrapper mb-40">
+          <Image
+            src={whyUsImage}
+            alt={content.why.alt}
+            class="why-us-main-img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="why-us-grid">
+          {
+            content.why.items.map((item) => (
+              <div class="why-col">
+                <h3>{item.title}</h3>
+                {item.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="one-stop-section">
+      <div class="container one-stop-grid">
+        <div class="one-stop-content">
+          <h2 class="section-heading mb-30">{content.solution.title}</h2>
+          <p
+            class="text-lead mb-30"
+            set:html={richText(content.solution.content)}
+          />
+          <a href={servicesHref} class="btn">{content.solution.button}</a>
+        </div>
+        <div class="one-stop-map"></div>
+      </div>
+    </section>
+
+    <section class="cr-section">
+      <div class="container">
+        <div class="cr-header-block mb-40">
+          <div class="cr-header-img">
+            <Image
+              src={corpRespImage}
+              alt={content.responsibility.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="cr-header-content">
+            <h2 class="section-heading">{content.responsibility.title}</h2>
+          </div>
+        </div>
+        <div class="cr-grid">
+          {
+            content.responsibility.items.map((item, index) => (
+              <div class="cr-item">
+                <h3>{item.title}</h3>
+                {item.paragraphs.map((paragraph) => (
+                  <p set:html={richText(paragraph)} />
+                ))}
+                {index === 0 && (
+                  <a
+                    href="/docs/Environmental-Policy.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cr-link"
+                    aria-label={content.policy.ariaLabel}
+                  >
+                    {content.policy.label}
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

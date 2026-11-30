@@ -271,6 +271,11 @@
 
 /* Services Page Responsive */
 @media (max-width: 992px) {
+  .services-page {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
   .services-hero-container {
     flex-direction: column;
     align-items: flex-start;
@@ -307,7 +312,7 @@
   .expat-grid,
   .claims-containment-section .split-grid-2,
   .security-telemedicine-section .split-grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
@@ -363,6 +368,7 @@
   .services-page .transport-content,
   .services-page .vip-content,
   .services-page .expat-content {
+    min-width: 0;
     width: 100%;
     text-align: left;
   }

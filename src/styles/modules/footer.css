@@ -105,7 +105,8 @@
 }
 
 .footer-links a,
-.footer-links .cookie-settings-btn {
+.footer-links .cookie-settings-btn,
+.footer-links .language-switcher summary {
   color: #ffffff;
   font-weight: 700;
   font-size: 0.8rem;
@@ -125,8 +126,81 @@
 }
 
 .footer-links a:hover,
-.footer-links .cookie-settings-btn:hover {
+.footer-links .cookie-settings-btn:hover,
+.footer-links .language-switcher summary:hover {
   color: var(--accent-lime);
+}
+
+.language-switcher {
+  position: relative;
+  width: auto;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.language-switcher summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 4px;
+}
+
+.language-switcher summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-switcher summary svg {
+  flex-shrink: 0;
+}
+
+.language-switcher[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.language-switcher nav {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 10rem;
+  max-width: calc(100vw - 32px);
+  max-height: min(18rem, 60vh);
+  padding: 6px;
+  overflow-y: auto;
+  background: var(--primary-navy);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.language-switcher a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.language-switcher a:hover,
+.language-switcher a[aria-current="true"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent-lime);
+}
+
+.language-switcher summary:focus-visible,
+.language-switcher a:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 2px;
 }
 
 .linkedin-icon {
@@ -163,6 +237,29 @@
   opacity: 1;
 }
 
+/* Keep the logo anchored while the navigation wraps within its own column. */
+@media (min-width: 993px) {
+  .footer-container {
+    flex-wrap: nowrap;
+    gap: 32px;
+  }
+
+  .footer-left {
+    flex: 0 0 auto;
+  }
+
+  .footer-right {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .footer-links {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 16px 20px;
+  }
+}
+
 /* Footer Responsive Breakpoints */
 @media (max-width: 992px) {
   .footer-container {
@@ -177,5 +274,9 @@
 
   .footer-links {
     gap: 16px;
+  }
+
+  .language-switcher {
+    margin-left: auto;
   }
 }

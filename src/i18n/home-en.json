@@ -1,0 +1,154 @@
+{
+  "hero": {
+    "heading": "Euro-Center — Local Assistance Worldwide",
+    "galleryLabel": "Hero Feature Gallery",
+    "navigationLabel": "Hero Gallery Navigation",
+    "slideLabel": "Slide {number}",
+    "pause": "Pause slideshow",
+    "resume": "Resume slideshow",
+    "slides": [
+      {
+        "title": "We have built a network<br /> of 70,000 medical facilities.<br /><span class=\"text-blue\">Worldwide.</span>",
+        "subtitle": "We have built an unparalleled worldwide network for cashless assistance solutions.<br /><strong>Global. Extensive. Reliable. Connected.</strong>",
+        "btnText": "ABOUT US",
+        "imageAlt": "Proven Partners Worldwide"
+      },
+      {
+        "title": "We only work<br />with proven partners.<br /><span class=\"text-blue\">Worldwide.</span>",
+        "subtitle": "We have built an unparalleled worldwide network for cashless assistance solutions.<br /><strong>Global. Extensive. Reliable. Connected.</strong>",
+        "btnText": "ABOUT US",
+        "imageAlt": "Proven Partners Network"
+      },
+      {
+        "title": "Over 50 years,<br />we have reliably handled<br />thousands of cases.<br /><span class=\"text-blue\">Worldwide.</span>",
+        "subtitle": "We have built an unparalleled worldwide network for cashless assistance solutions.<br /><strong>Global. Extensive. Reliable. Connected.</strong>",
+        "btnText": "ABOUT US",
+        "imageAlt": "Over 50 years experience"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "target": 55,
+      "label": "years<br />of experience"
+    },
+    {
+      "target": 100,
+      "hasPlus": true,
+      "label": "fully satisfied<br />B2B customers"
+    },
+    {
+      "target": 12,
+      "label": "assistance centers<br />worldwide"
+    }
+  ],
+  "services": [
+    {
+      "title": "Travel and expatriate<br />insurance companies",
+      "description": "Euro-Center has serviced its expatriate and travel insurance shareholder companies since 1971. Many companies in the Munich Re group multiple third party insurance companies from all over the world, have since benefited from our services. Our insurance clients list global players, as well as smaller companies. Dependent on their specific requirements <strong>we provide emergency assistance via our 24/7 assistance hubs and chosen language platforms, travel assistance, claims handling, specialised expatriate services and associated services.</strong>",
+      "items": [
+        "Travel assistance and advice",
+        "Multiple language platforms",
+        "Claims handling and cost containment",
+        "Outsourcing solutions of customer service and claims handling",
+        "Country reports",
+        "Associated services: psychological support and security solutions"
+      ],
+      "imageAlt": "Travel and expatriate insurance solutions",
+      "btnText": "ALL OUR SERVICES"
+    },
+    {
+      "title": "Assistance companies",
+      "description": "Assistance companies with their own 24/7 call centers enjoy <strong>direct access to our 12 Euro-Centers covering all regions around the globe and provide specialised know-how and local knowledge.</strong> Instead of working with multiple TPAs around the globe, they benefit <strong>from one seamless solution covering assistance and network in all countries and territories.</strong> Our assistance clients include global top five companies, as well as smaller boutique operations.",
+      "items": [
+        "Local advice and know-how",
+        "Navigation to the best providers for quality and cost",
+        "Case management support",
+        "Local language skills",
+        "Air ambulance quotations",
+        "Real time access to an interface of Euro-Centers case handling system"
+      ],
+      "imageAlt": "Assistance companies networks",
+      "btnText": "ALL OUR SERVICES"
+    },
+    {
+      "title": "Corporate companies",
+      "description": "Companies who are self-insured or partly self-insured are provided <strong>full 24/7 medical assistance, local network access, cashless services, advice, and evacuation solutions. Various security services, remote onsite medical personnel solutions, and occupational health services may be chosen as add-ons.</strong>",
+      "items": [
+        "Emergency assistance solutions",
+        "Provider network app solution",
+        "Provision of medical emergency response plans (MERPs)",
+        "Associated services: topside support and security solutions",
+        "Expatriate & local employee support and advice",
+        "Occupational health services"
+      ],
+      "imageAlt": "Corporate assistance and support",
+      "btnText": "ALL OUR SERVICES"
+    }
+  ],
+  "cases": {
+    "heading": "Case studies",
+    "carouselLabel": "Case Studies Carousel",
+    "previous": "Previous Case Study Slide",
+    "next": "Next Case Study Slide",
+    "paginationLabel": "Case Studies Pagination",
+    "slideLabel": "Case study {number}",
+    "studies": [
+      {
+        "title": "Choosing the right provider in Singapore",
+        "col1": "An expatriate in Singapore with European expatriate insurance informed Euro-Center Bangkok that his doctor had recommended he undergo lumbar spine surgery, a very delicate procedure. The Bangkok assistance team recommended a second medical opinion due to the complexity of the surgery. It was advised that the cost could be extremely high in certain Singaporean medical centers, without necessarily receiving superior treatment.",
+        "col2": "The expatriate needed the surgery, and so, was admitted to a Euro-Center preferred medical provider. Asides from smooth case handling, this resulted in a medical cost savings of EUR 20,000 compared to the initial quote obtained by the expat from a provider outside of Euro-Center’s network."
+      },
+      {
+        "title": "Transportation of vaccine to Ethiopia",
+        "col1": "A particular vaccine, unavailable in Ethiopia, was urgently needed for an expatriate family. The family requested commercial flights to Kenya to obtain the vaccinations. Euro-Center Cape Town arranged for the vaccine to be imported to Ethiopia via one of its medical network providers in Addis Ababa.",
+        "col2": "The vaccine was legally registered and stored at one of Euro-Center’s preferred medical providers. Euro-Center Cape Town arranged for the vaccination of the family via a local registered nurse. The family avoided an inconvenient flight to Nairobi, and the insurance company saved EUR 5,200."
+      },
+      {
+        "title": "Second medical opinion for child on holiday in Turkey",
+        "col1": "A 9-year-old boy on holiday with his family in Turkey was admitted to a local hospital in Izmir with abdominal pain. The medical report obtained from Euro-Center Istanbul showed diagnosis as acute appendicitis. The Euro-Center medical team reviewed the report and found no evidence of this. Euro-Center Istanbul immediately transferred the child to another hospital in Izmir, one within Euro-Center’s network of providers.",
+        "col2": "This hospital diagnosed the boy with abdominal lymphangitis, which was successfully treated. The child was discharged the day after treatment. Total savings: EUR 10,000 and as important, a 9-year-old boy avoided unnecessary surgery."
+      },
+      {
+        "title": "Security support amidst earthquake in Indonesia",
+        "col1": "When a major earthquake hit the Indonesian island of Sulawesi in January 2021, local resources were overstretched and medical facilities in the vicinity overrun. A Czech tourist was injured during the earthquake. He contacted the Euro-Center emergency assistance team in Prague. The medical team assessed his injuries via video link, and confirmed he was well enough to be transported on a commercial flight. Extraction from the area was however a problem.",
+        "col2": "Euro-Center’s security partner was activated by the emergency team in Prague, though it was apparent local support was needed. As Asia falls under the responsibility of Euro-Center Bangkok, they organised a local security consultant with local language capabilities and contacts. The local security consultant secured air transportation to the city of Balikpapan, where the Czech tourist could receive treatment, before travelling home."
+      },
+      {
+        "title": "Luggage delays and flight cancellations in Europe",
+        "col1": "Due to the unexpected spike in travel following the Covid pandemic, there have been many flight delays and cancellations. This led to an unprecedented high number of assistance cases for emergency accommodation. Euro-Center Mallorca, Euro-Center Cyprus and Euro-Center Prague, are responsible for the high-volume touristic destinations in Europe.",
+        "col2": "Each office worked relentlessly to keep up with the calls for assistance following delayed or cancelled flights. By expanding the radius of the local hotel and guest house network, areas away from overbooked touristic areas, cities and airports were found to ensure accommodation for the many stranded tourists."
+      },
+      {
+        "title": "Medical specialist consultation via telemedicine for remote policyholder",
+        "col1": "A policyholder in Tonga suffered a laceration of the left wrist, due to a machete knife accident. The suspected diagnosis was a severed tendon. Due to a lack of specialist medical treatment in Tonga, Euro-Center Sydney arranged a telemedicine specialist consultation with an upper limb Specialist in Brisbane, Australia.",
+        "col2": "Euro-Center Sydney further supported the policyholder by obtaining a medical visa and navigation to Brisbane, as opposed to New Zealand, which was more convenient for the policyholder and saved the insurance EUR 3,900."
+      },
+      {
+        "title": "Medical evacuation from Mogadishu to Nairobi to Manila utilising three local Euro-Center offices",
+        "col1": "Euro-Center’s emergency team was contacted by a UAE corporate client after a 38-year-old Filipino consultant in Mogadishu, Somalia, became critically ill with COVID-19. Suffering from fever, headaches, nausea, and rapidly declining oxygen levels, he required urgent specialist care that was unavailable locally. Euro-Center Cape Town coordinated with the 24/7 medical team in Prague, which arranged an air ambulance evacuation to Nairobi, Kenya. Within 24 hours, the patient was transferred safely and admitted to an ICU at a private hospital.",
+        "col2": "After two months of treatment, he was discharged and remained in Nairobi for follow-up care, with accommodation and transport organized by Euro-Center. Once fit to travel, he flew to the Philippines, where Euro-Center Bangkok managed his quarantine, onward transportation, and rehabilitation, including physiotherapy and pulmonology appointments. Several months later, the consultant made a full recovery and returned to work in Somalia."
+      },
+      {
+        "title": "Boat evacuation from Greek island",
+        "col1": "A policyholder had a serious motorbike accident on a small Greek island, with just one limited public medical center. The policyholder needed to be transferred to the nearest medically sufficient island for an MRI scan and potential treatment. The island did not have a landing strip, so the policyholder could not be transported via air ambulance, the distance was too far for a helicopter transfer. The only official transportation off the island was by ferry. Unfortunately, it was not guaranteed that the policyholder could carry out this journey lying flat, this being medically essential.",
+        "col2": "Therefore, Euro-Center Cyprus hired a private speedboat which swiftly took the policyholder to the nearest suitable island. The trip was not particularly comfortable, but only took 30 minutes. A ground ambulance was arranged to collect the policyholder from the pier. He was then taken to a preferred medical center within Euro-Center’s network of providers. An MRI was carried out, the policyholder was admitted for treatment. Euro-Center Cyprus arranged a nearby hotel for his spouse. After a few days of treatment, the policyholder was transported to his home country via air ambulance."
+      },
+      {
+        "title": "Blacklisted medical providers",
+        "col1": "Euro-Center Sydney was requested to arrange cashless treatment for a policyholder with a doctor at an Adelaide medical centre. The policyholder had already arranged the appointment with the doctor. The provider was not one in the Euro-Center network. As the appointment was already secured, Euro-Center Sydney checked the provider’s credentials i.e. license, insurance and registration. The objective being that if the provider was of good quality, they could be contacted to become a member of the Euro-Center network and provide cashless services.",
+        "col2": "In the process of checking the provider’s registration, Euro-Center Sydney established that the particular doctor the policyholder was going to see, had nine different restrictions in practicing medicine; this is a red flag. The provider was consequently added to the network database as ‘Blacklisted’. When the policyholder was informed, he was thankful and agreed to move his appointment to another medical provider within Euro-Center Sydney’s preferred provider network in South Australia."
+      },
+      {
+        "title": "Outside EC network discounts",
+        "col1": "A policyholder hit her head on the sea floor as she fell off a boat in shallow waters off the coast of Cancún, Mexico. The insurance of the policyholder had just expired, but, the insurer agreed to cover the accident under an ex-gratia basis due to her critical condition. Before Euro-Center was contacted, the policyholder was taken to a tourist hospital in Cancún, well known for its excessively expensive medical bills. Euro-Center does not normally refer policyholders to this facility, there are other excellent quality, reasonably priced hospitals within the vicinity in the Euro-Center network.",
+        "col2": "The policyholder required highly complex surgery and post-operative care. The insurer asked Euro-Center São Paulo to carefully manage the case to minimize the total bill, given the lack of actual insurance. Euro-Center São Paulo and the Euro-Center global medical team kept in close contact with the policyholder, co-travelers and the treating doctors. Medical audits were undertaken throughout the case. The final invoice was almost USD 500,000, Euro-Center São Paulo negotiated an 18% discount. The hospital was outside Euro-Center’s network, however, Euro-Center’s local reputation and professionalism within the industry together with fast payment made this discount possible."
+      }
+    ]
+  },
+  "banner": {
+    "title": "Worldwide network for global assistance solutions",
+    "description": "Bringing people closer together. Worldwide. We make travel safer. That means more travelling, more personal meetings, more mutual understanding and at the end a better world.",
+    "imageAlt": "Euro-Center Rescue Worker"
+  }
+}

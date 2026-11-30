@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Euro-Center Standalone SVG Offices Map</title>
-    <meta name="description" content="Euro-Center global offices and assistance network interactive map." />
+    <meta
+      name="description"
+      content="Euro-Center global offices and assistance network interactive map."
+    />
     <meta name="robots" content="noindex, nofollow" />
 
     <!-- Custom CSS Stylesheet -->
@@ -16,7 +19,7 @@
       <section
         class="homepage-map"
         id="callUs"
-        data-map-base="."
+        data-map-base="/map"
         data-map-state="loading"
         aria-label="Euro-Center Global Offices Interactive Map"
       >
@@ -54,125 +57,129 @@
           </div>
         </div>
 
-      <!-- Main Map Container & Sidebar wrapper -->
-      <div class="interactive-map__layout">
-        <!-- Details Sidebar Panel -->
-        <div class="interactive-map__details" aria-live="polite">
-          <!-- Grouped Mode Info (Office branches) -->
-          <div
-            class="homepage-map__country-detail__inner homepage-map__country-detail__inner__grouped"
-          >
-            <!-- Selected Office address display -->
-            <div class="groupDetail is-hidden">
+        <!-- Main Map Container & Sidebar wrapper -->
+        <div class="interactive-map__layout">
+          <!-- Details Sidebar Panel -->
+          <div class="interactive-map__details" aria-live="polite">
+            <!-- Grouped Mode Info (Office branches) -->
+            <div
+              class="homepage-map__country-detail__inner homepage-map__country-detail__inner__grouped"
+            >
+              <!-- Selected Office address display -->
+              <div class="groupDetail is-hidden">
+                <strong
+                  class="homepage-map__country-detail__grouped__name homepage-map__country-detail__name"
+                  >EURO-CENTER</strong
+                >
+                <div
+                  class="row homepage-map__country-detail__grouped__address"
+                ></div>
+                <button
+                  type="button"
+                  class="btn-reset-selection is-hidden"
+                  id="btn-clear-selection"
+                  aria-label="Clear office selection"
+                >
+                  ✕ Clear Selection
+                </button>
+              </div>
+
+              <!-- Default State (Nothing selected yet) -->
+              <div class="groupDefault">
+                <p>
+                  Click on any office pin on the map to view detailed regional
+                  branch information.
+                </p>
+              </div>
+            </div>
+
+            <!-- Simple Mode Info (Country stats) -->
+            <div
+              class="homepage-map__country-detail__inner homepage-map__country-detail__inner__simple is-hidden"
+            >
               <strong
-                class="homepage-map__country-detail__grouped__name homepage-map__country-detail__name"
-                >EURO-CENTER</strong
+                class="homepage-map__country-detail__simple__name homepage-map__country-detail__name"
+                >&nbsp;</strong
               >
-              <div
-                class="row homepage-map__country-detail__grouped__address"
-              ></div>
+              <span class="homepage-map__country-detail__count">0</span>
+              <span class="homepage-map__country-detail__prov"
+                >Total provider partners</span
+              >
+              <div class="homepage-map__country-detail__explore">
+                Explore more<span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline SVG Map Container populated via JS -->
+          <div class="interactive-map__canvas">
+            <div
+              id="map-tooltip"
+              class="interactive-map__tooltip"
+              role="tooltip"
+              aria-hidden="true"
+            ></div>
+
+            <!-- SVG Zoom Controls -->
+            <div
+              class="interactive-map__zoom-controls"
+              role="group"
+              aria-label="Map Zoom Controls"
+            >
               <button
                 type="button"
-                class="btn-reset-selection is-hidden"
-                id="btn-clear-selection"
-                aria-label="Clear office selection"
+                class="interactive-map__zoom-btn"
+                id="btn-zoom-in"
+                aria-label="Zoom in"
+                title="Zoom in"
               >
-                ✕ Clear Selection
+                +
+              </button>
+              <button
+                type="button"
+                class="interactive-map__zoom-btn"
+                id="btn-zoom-out"
+                aria-label="Zoom out"
+                title="Zoom out"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                class="interactive-map__zoom-btn"
+                id="btn-zoom-reset"
+                aria-label="Reset zoom"
+                title="Reset zoom"
+              >
+                ⟲
               </button>
             </div>
 
-            <!-- Default State (Nothing selected yet) -->
-            <div class="groupDefault">
-              <p>
-                Click on any office pin on the map to view detailed regional
-                branch information.
-              </p>
-            </div>
-          </div>
-
-          <!-- Simple Mode Info (Country stats) -->
-          <div
-            class="homepage-map__country-detail__inner homepage-map__country-detail__inner__simple is-hidden"
-          >
-            <strong
-              class="homepage-map__country-detail__simple__name homepage-map__country-detail__name"
-              >&nbsp;</strong
+            <svg
+              id="worldMap"
+              aria-busy="true"
+              viewBox="0 0 1000 392"
+              width="100%"
+              height="auto"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="World Map showing Euro-Center office locations and coverage"
             >
-            <span class="homepage-map__country-detail__count">0</span>
-            <span class="homepage-map__country-detail__prov"
-              >Total provider partners</span
+              <!-- SVG country paths and office pins will be generated here -->
+            </svg>
+            <div
+              class="interactive-map__status"
+              role="status"
+              aria-atomic="true"
             >
-            <div class="homepage-map__country-detail__explore">
-              Explore more<span></span>
+              <p class="interactive-map__status-message">Loading map…</p>
+              <button type="button" class="interactive-map__retry" hidden>
+                Try again
+              </button>
             </div>
           </div>
         </div>
-
-        <!-- Inline SVG Map Container populated via JS -->
-        <div class="interactive-map__canvas">
-          <div
-            id="map-tooltip"
-            class="interactive-map__tooltip"
-            role="tooltip"
-            aria-hidden="true"
-          ></div>
-
-          <!-- SVG Zoom Controls -->
-          <div
-            class="interactive-map__zoom-controls"
-            role="group"
-            aria-label="Map Zoom Controls"
-          >
-            <button
-              type="button"
-              class="interactive-map__zoom-btn"
-              id="btn-zoom-in"
-              aria-label="Zoom in"
-              title="Zoom in"
-            >
-              +
-            </button>
-            <button
-              type="button"
-              class="interactive-map__zoom-btn"
-              id="btn-zoom-out"
-              aria-label="Zoom out"
-              title="Zoom out"
-            >
-              −
-            </button>
-            <button
-              type="button"
-              class="interactive-map__zoom-btn"
-              id="btn-zoom-reset"
-              aria-label="Reset zoom"
-              title="Reset zoom"
-            >
-              ⟲
-            </button>
-          </div>
-
-          <svg
-            id="worldMap"
-            aria-busy="true"
-            viewBox="0 0 1000 392"
-            width="100%"
-            height="auto"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-label="World Map showing Euro-Center office locations and coverage"
-          >
-            <!-- SVG country paths and office pins will be generated here -->
-          </svg>
-          <div class="interactive-map__status" role="status" aria-atomic="true">
-            <p class="interactive-map__status-message">Loading map…</p>
-            <button type="button" class="interactive-map__retry" hidden>
-              Try again
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
     <!-- Load the standalone map immediately, with a retry if the controller fails. -->
     <script>
@@ -193,7 +200,7 @@
           retry.hidden = true;
 
           var script = document.createElement("script");
-          script.src = "js/main.js?v=15";
+          script.src = "/map/js/main.js?v=16";
           script.onload = function () {
             requesting = false;
             controllerLoaded = true;

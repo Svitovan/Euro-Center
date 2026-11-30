@@ -1,12 +1,20 @@
 ---
-// src/components/CookieConsent.astro
+import { common } from "../i18n/common";
+import type { Locale } from "../i18n/routes";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const copy = common[locale].cookies;
 ---
 
 <aside
   id="cookie-consent-banner"
   class="cookie-banner"
   role="region"
-  aria-label="Cookie consent banner"
+  aria-label={copy.bannerLabel}
   aria-hidden="true"
 >
   <div class="cookie-banner__content">
@@ -30,15 +38,12 @@
         <path d="M11 17v.01"></path>
         <path d="M7 14v.01"></path>
       </svg>
-      <h2 class="cookie-banner__title">Cookie Preferences</h2>
+      <h2 class="cookie-banner__title">{copy.heading}</h2>
     </div>
     <p class="cookie-banner__text">
-      We use cookies to analyze website traffic and improve your browsing
-      experience. By clicking &ldquo;Accept All&rdquo;, you consent to our use
-      of Google Analytics cookies (retained up to 14 months; preferences stored
-      for 6 months). Read our <a href="/privacy/" class="cookie-banner__link"
-        >Privacy Policy</a
-      >.
+      {copy.description}{" "}<a href="/privacy/" class="cookie-banner__link"
+        >{copy.privacyLink}</a
+      >{copy.afterPrivacyLink}
     </p>
     <div class="cookie-banner__actions">
       <button
@@ -46,14 +51,14 @@
         id="cookie-accept-btn"
         class="cookie-banner__btn cookie-banner__btn--accept"
       >
-        Accept All
+        {copy.accept}
       </button>
       <button
         type="button"
         id="cookie-decline-btn"
         class="cookie-banner__btn cookie-banner__btn--decline"
       >
-        Decline
+        {copy.decline}
       </button>
     </div>
   </div>

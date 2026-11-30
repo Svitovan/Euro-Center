@@ -39,7 +39,7 @@ function element() {
   };
 }
 
-function setupController(fetch) {
+function setupController(fetch, labels = {}) {
   const map = element();
   const status = element();
   const message = element();
@@ -53,6 +53,7 @@ function setupController(fetch) {
   };
   const tabs = [{ disabled: true }, { disabled: true }];
   map.setAttribute("data-map-base", "/map");
+  map.setAttribute("data-map-i18n", JSON.stringify(labels));
   map.querySelector = (selector) =>
     selector === ".interactive-map__status" ? status : null;
   map.querySelectorAll = () => tabs;
@@ -155,8 +156,16 @@ test("rejects valid JSON with an unusable map structure", async () => {
   assert.match(ui.errors[0][1].message, /Invalid map data structure/);
 });
 
-function setupLoader(source, withObserver) {
+function setupLoader(
+  source,
+  withObserver,
+  labels = {
+    loading: "Loading map…",
+    error: "The map could not be loaded. Please try again.",
+  },
+) {
   const map = element();
+  map.dataset = { mapLoading: labels.loading, mapError: labels.error };
   const status = element();
   const message = element();
   const retry = element();
@@ -207,8 +216,13 @@ test("embedded controller waits for proximity and retries after script onerror",
   ui.observer.callback([{ isIntersecting: false }]);
   assert.equal(ui.section.scripts.length, 0);
   ui.observer.callback([{ isIntersecting: true }]);
-  assert.equal(ui.section.scripts[0].src, "/map/js/main.js?v=15");
+  assert.equal(ui.section.scripts[0].src, "/map/js/main.js?v=16");
+  assert.equal(ui.message.textContent, "Loading map…");
   ui.section.scripts[0].onerror();
+  assert.equal(
+    ui.message.textContent,
+    "The map could not be loaded. Please try again.",
+  );
   assert.equal(ui.map.attributes["data-map-state"], "error");
   assert.equal(ui.status.attributes.role, "alert");
   assert.equal(ui.retry.hidden, false);
@@ -222,10 +236,50 @@ test("embedded controller waits for proximity and retries after script onerror",
 test("embedded fallback and standalone request controller immediately", () => {
   const fallback = setupLoader(embedded, false);
   const standaloneUi = setupLoader(standalone, false);
-  assert.equal(fallback.section.scripts[0].src, "/map/js/main.js?v=15");
-  assert.equal(standaloneUi.section.scripts[0].src, "js/main.js?v=15");
+  assert.equal(fallback.section.scripts[0].src, "/map/js/main.js?v=16");
+  assert.equal(standaloneUi.section.scripts[0].src, "/map/js/main.js?v=16");
   standaloneUi.section.scripts[0].onerror();
   assert.equal(standaloneUi.retry.hidden, false);
   standaloneUi.retry.listeners.click();
   assert.equal(standaloneUi.section.scripts.length, 2);
 });
+
+for (const locale of ["de", "es", "fr"]) {
+  test(`${locale}: map loader and controller preserve translated status messages on retry`, async () => {
+    const html = readFileSync(
+      new URL(`../dist/${locale}/index.html`, import.meta.url),
+      "utf8",
+    );
+    const encoded = html.match(/data-map-i18n="([^"]*)"/)[1];
+    const labels = JSON.parse(
+      encoded
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&#x27;/g, "'")
+        .replace(/&amp;/g, "&"),
+    );
+    const loader = setupLoader(embedded, false, labels);
+    assert.equal(loader.message.textContent, labels.loading);
+    loader.section.scripts[0].onerror();
+    assert.equal(loader.message.textContent, labels.error);
+    loader.retry.listeners.click();
+    assert.equal(loader.message.textContent, labels.loading);
+
+    let failing = true;
+    let calls = 0;
+    const controllerUi = setupController(
+      () =>
+        Promise.resolve(
+          failing ? { ok: false, status: 503 } : success(payloads[calls++ % 3]),
+        ),
+      labels,
+    );
+    assert.equal(controllerUi.message.textContent, labels.loading);
+    await settle();
+    assert.equal(controllerUi.message.textContent, labels.error);
+    failing = false;
+    controllerUi.retry.listeners.click();
+    assert.equal(controllerUi.message.textContent, labels.loading);
+    await settle();
+    assert.equal(controllerUi.map.attributes["data-map-state"], "ready");
+  });
+}

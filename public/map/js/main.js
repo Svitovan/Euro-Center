@@ -13,14 +13,59 @@ function initInteractiveMap() {
   var retryButton =
     statusEl && statusEl.querySelector(".interactive-map__retry");
   var loading = false;
-  var mapBasePath = mapRoot
-    ? mapRoot.getAttribute("data-map-base") || "."
-    : ".";
+  var mapBasePath = "/map";
+  // The embedded map supplies only its active locale; standalone stays English.
+  var labels = {
+    headline: "Euro-Center network",
+    medicalTab: "Medical network",
+    loading: "Loading map…",
+    error: "The map could not be loaded. Please try again.",
+    totalProviders: "Total provider partners",
+    countryProviders: "Provider partners (per country)",
+    providerPartners: "provider partners",
+    partners: "partners",
+    office: "Office",
+    details: {},
+  };
+  if (mapRoot && mapRoot.getAttribute("data-map-i18n")) {
+    try {
+      Object.assign(labels, JSON.parse(mapRoot.getAttribute("data-map-i18n")));
+    } catch (error) {
+      console.warn(
+        "Euro-Center map: invalid UI translations; using English",
+        error,
+      );
+    }
+  }
+
+  function detailLabel(value) {
+    return labels.details[value.toLowerCase()] || value;
+  }
+
+  function officeHoursLabel(value) {
+    if (/^Outside office hours calls are answered/.test(value)) {
+      return labels.afterHours || value;
+    }
+    if (
+      /^Out of office emergency medical assistance calls are answered/.test(
+        value,
+      )
+    ) {
+      return labels.emergencyAfterHours || value;
+    }
+    return value;
+  }
+
+  function officeLabel(office) {
+    return (
+      office.name +
+      " — " +
+      (office.type ? detailLabel(office.type) : labels.office)
+    );
+  }
 
   function getMapUrl(path) {
-    return mapBasePath === "."
-      ? path
-      : mapBasePath.replace(/\/$/, "") + "/" + path;
+    return mapBasePath + "/" + path;
   }
 
   // SVG icon URLs
@@ -47,9 +92,9 @@ function initInteractiveMap() {
   var btnZoomOut = document.getElementById("btn-zoom-out");
   var btnZoomReset = document.getElementById("btn-zoom-reset");
 
-  // Helper: format numbers with comma separator (e.g. 70,000)
+  // Use the embedded locale, but keep the standalone map English.
   function formatNumber(num) {
-    return num ? num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "0";
+    return Number(num || 0).toLocaleString((mapRoot && mapRoot.lang) || "en");
   }
 
   // Helper: project GPS coordinates to standard world_countries SVG plane
@@ -95,7 +140,7 @@ function initInteractiveMap() {
     if (mapSvg) mapSvg.setAttribute("aria-busy", "true");
     if (statusEl) statusEl.removeAttribute("hidden");
     if (statusEl) statusEl.setAttribute("role", "status");
-    if (statusMessage) statusMessage.textContent = "Loading map…";
+    if (statusMessage) statusMessage.textContent = labels.loading;
     if (retryButton) retryButton.hidden = true;
 
     try {
@@ -143,9 +188,7 @@ function initInteractiveMap() {
       if (mapRoot) mapRoot.setAttribute("data-map-state", "error");
       if (mapSvg) mapSvg.setAttribute("aria-busy", "false");
       if (statusEl) statusEl.setAttribute("role", "alert");
-      if (statusMessage)
-        statusMessage.textContent =
-          "The map could not be loaded. Please try again.";
+      if (statusMessage) statusMessage.textContent = labels.error;
       if (retryButton) retryButton.hidden = false;
     } finally {
       loading = false;
@@ -173,7 +216,7 @@ function initInteractiveMap() {
       var total = country ? country.total : 0;
       path.setAttribute(
         "aria-label",
-        name + " (" + total + " provider partners)",
+        name + " (" + formatNumber(total) + " " + labels.providerPartners + ")",
       );
 
       mapSvg.appendChild(path);
@@ -201,7 +244,7 @@ function initInteractiveMap() {
       img.setAttribute("data-id", office.id);
       img.setAttribute("tabindex", "0");
       img.setAttribute("role", "button");
-      img.setAttribute("aria-label", office.name + " Office");
+      img.setAttribute("aria-label", officeLabel(office));
 
       pinsGroup.appendChild(img);
     });
@@ -246,7 +289,7 @@ function initInteractiveMap() {
           return o.id === officeId;
         });
         if (office) {
-          showTooltip(office.name, e);
+          showTooltip(officeLabel(office), e);
         }
         return;
       }
@@ -273,9 +316,12 @@ function initInteractiveMap() {
 
         if (nameEl) nameEl.innerHTML = name;
         if (countEl) countEl.innerHTML = formatNumber(total);
-        if (labelEl) labelEl.innerHTML = "Provider partners (per country)";
+        if (labelEl) labelEl.textContent = labels.countryProviders;
 
-        showTooltip(name + ": " + formatNumber(total) + " partners", e);
+        showTooltip(
+          name + ": " + formatNumber(total) + " " + labels.partners,
+          e,
+        );
       }
     });
 
@@ -384,7 +430,7 @@ function initInteractiveMap() {
     var labelEl = document.querySelector(".homepage-map__country-detail__prov");
     if (nameEl) nameEl.innerHTML = "&nbsp;";
     if (countEl) countEl.innerHTML = formatNumber(totalProvidersGlobal);
-    if (labelEl) labelEl.innerHTML = "Total provider partners";
+    if (labelEl) labelEl.textContent = labels.totalProviders;
   }
 
   // --- 3. Interactive SVG Map Zoom & Drag-to-Pan ---
@@ -505,7 +551,7 @@ function initInteractiveMap() {
       if (sectionEl) sectionEl.classList.remove("medical-network-active");
 
       var headline = document.getElementById("map-headline");
-      if (headline) headline.innerHTML = "Euro-Center network";
+      if (headline) headline.textContent = labels.headline;
 
       var groupedInner = document.querySelector(
         ".homepage-map__country-detail__inner__grouped",
@@ -542,7 +588,7 @@ function initInteractiveMap() {
       if (sectionEl) sectionEl.classList.add("medical-network-active");
 
       var headline = document.getElementById("map-headline");
-      if (headline) headline.innerHTML = "Medical network";
+      if (headline) headline.textContent = labels.medicalTab;
 
       var simpleInner = document.querySelector(
         ".homepage-map__country-detail__inner__simple",
@@ -608,21 +654,35 @@ function initInteractiveMap() {
 
     var col1 = "";
     if (office.id === "prague") {
-      col1 += "<strong>Medical assistance center</strong><br>";
+      col1 +=
+        "<strong>" + detailLabel("Medical assistance center") + "</strong><br>";
       if (
         office.contact.medical_phone &&
         office.contact.medical_phone !== "000"
       )
         col1 +=
-          "<strong>phone:</strong> " + office.contact.medical_phone + "<br>";
+          "<strong>" +
+          detailLabel("phone") +
+          ":</strong> " +
+          office.contact.medical_phone +
+          "<br>";
       if (
         office.contact.medical_email &&
         office.contact.medical_email !== "000"
       )
         col1 +=
-          "<strong>email:</strong> " + office.contact.medical_email + "<br>";
+          "<strong>" +
+          detailLabel("email") +
+          ":</strong> " +
+          office.contact.medical_email +
+          "<br>";
       if (office.contact.fax && office.contact.fax !== "000")
-        col1 += "<strong>fax:</strong> " + office.contact.fax + "<br>";
+        col1 +=
+          "<strong>" +
+          detailLabel("fax") +
+          ":</strong> " +
+          office.contact.fax +
+          "<br>";
       var generalManager =
         office.management &&
         office.management.find(function (manager) {
@@ -630,14 +690,31 @@ function initInteractiveMap() {
         });
       if (generalManager && generalManager.name) {
         col1 +=
-          "<strong>General manager:</strong> " + generalManager.name + "<br>";
+          "<strong>" +
+          detailLabel("General manager") +
+          ":</strong> " +
+          generalManager.name +
+          "<br>";
       }
 
-      col1 += "<br><strong>Network and claims department</strong><br>";
+      col1 +=
+        "<br><strong>" +
+        detailLabel("Network and claims department") +
+        "</strong><br>";
       if (office.contact.phone && office.contact.phone !== "000")
-        col1 += "<strong>phone:</strong> " + office.contact.phone + "<br>";
+        col1 +=
+          "<strong>" +
+          detailLabel("phone") +
+          ":</strong> " +
+          office.contact.phone +
+          "<br>";
       if (office.contact.email && office.contact.email !== "000")
-        col1 += "<strong>email:</strong> " + office.contact.email + "<br>";
+        col1 +=
+          "<strong>" +
+          detailLabel("email") +
+          ":</strong> " +
+          office.contact.email +
+          "<br>";
       var regionalManager =
         office.management &&
         office.management.find(function (manager) {
@@ -645,22 +722,32 @@ function initInteractiveMap() {
         });
       if (regionalManager && regionalManager.name) {
         col1 +=
-          "<strong>Regional General Manager:</strong> " +
+          "<strong>" +
+          detailLabel("Regional General Manager") +
+          ":</strong> " +
           regionalManager.name +
           "<br>";
       }
     } else {
       if (office.id === "bangkok") {
-        col1 += "<strong>24/7 Assistance</strong><br>";
+        col1 += "<strong>" + detailLabel("24/7 Assistance") + "</strong><br>";
       } else if (office.id === "c_town") {
-        col1 += "<strong>Medical assistance center</strong><br>";
+        col1 +=
+          "<strong>" +
+          detailLabel("Medical assistance center") +
+          "</strong><br>";
       }
       if (
         office.contact &&
         office.contact.phone &&
         office.contact.phone !== "000"
       ) {
-        col1 += "<strong>phone:</strong> " + office.contact.phone + "<br>";
+        col1 +=
+          "<strong>" +
+          detailLabel("phone") +
+          ":</strong> " +
+          office.contact.phone +
+          "<br>";
       }
       if (
         office.contact &&
@@ -668,26 +755,45 @@ function initInteractiveMap() {
         office.contact.tollfree !== "000"
       ) {
         col1 +=
-          "<strong>tollfree:</strong> " + office.contact.tollfree + "<br>";
+          "<strong>" +
+          detailLabel("tollfree") +
+          ":</strong> " +
+          office.contact.tollfree +
+          "<br>";
       }
       if (
         office.contact &&
         office.contact.email &&
         office.contact.email !== "000"
       ) {
-        col1 += "<strong>email:</strong> " + office.contact.email + "<br>";
+        col1 +=
+          "<strong>" +
+          detailLabel("email") +
+          ":</strong> " +
+          office.contact.email +
+          "<br>";
       }
       if (
         office.contact &&
         office.contact.fax &&
         office.contact.fax !== "000"
       ) {
-        col1 += "<strong>fax:</strong> " + office.contact.fax + "<br>";
+        col1 +=
+          "<strong>" +
+          detailLabel("fax") +
+          ":</strong> " +
+          office.contact.fax +
+          "<br>";
       }
       if (office.management && office.management.length > 0) {
         var mgr = office.management[0];
         if (mgr.name && mgr.name !== "000") {
-          col1 += "<strong>" + mgr.role + ":</strong><br>" + mgr.name + "<br>";
+          col1 +=
+            "<strong>" +
+            detailLabel(mgr.role) +
+            ":</strong><br>" +
+            mgr.name +
+            "<br>";
         }
       }
     }
@@ -795,13 +901,21 @@ function initInteractiveMap() {
         office.id === "bejing" ||
         office.id === "sydney"
       ) {
-        col2 += "<br>" + office.office_hours + "<br>";
+        col2 += "<br>" + officeHoursLabel(office.office_hours) + "<br>";
       } else if (office.id === "bangkok") {
         col2 +=
-          "<br><strong>Office hours</strong> " + office.office_hours + "<br>";
+          "<br><strong>" +
+          detailLabel("Office hours") +
+          "</strong> " +
+          officeHoursLabel(office.office_hours) +
+          "<br>";
       } else {
         col2 +=
-          "<br><strong>Office hours:</strong> " + office.office_hours + "<br>";
+          "<br><strong>" +
+          detailLabel("Office hours") +
+          ":</strong> " +
+          officeHoursLabel(office.office_hours) +
+          "<br>";
       }
     }
 
@@ -813,18 +927,28 @@ function initInteractiveMap() {
     ) {
       col3 += "<strong>Euro-Center Holding</strong><br>";
       col3 +=
-        "<strong>phone:</strong> " + office.contact.holding_phone + "<br>";
+        "<strong>" +
+        detailLabel("phone") +
+        ":</strong> " +
+        office.contact.holding_phone +
+        "<br>";
       if (office.contact.holding_emails) {
         col3 +=
-          "<strong>Commercial:</strong> " +
+          "<strong>" +
+          detailLabel("Commercial") +
+          ":</strong> " +
           office.contact.holding_emails[0] +
           "<br>";
         col3 +=
-          "<strong>Operations:</strong> " +
+          "<strong>" +
+          detailLabel("Operations") +
+          ":</strong> " +
           office.contact.holding_emails[1] +
           "<br>";
         col3 +=
-          "<strong>Finance:</strong> " +
+          "<strong>" +
+          detailLabel("Finance") +
+          ":</strong> " +
           office.contact.holding_emails[2] +
           "<br>";
       }

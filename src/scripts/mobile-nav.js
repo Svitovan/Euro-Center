@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (hamburger && mobileNav) {
     const mobileCloseBtn = document.getElementById("mobile-nav-close-btn");
-    const mobileLinks = mobileNav.querySelectorAll(".mobile-nav-link");
+    const mobileLinks = mobileNav.querySelectorAll("a[href]");
     const focusableSelector =
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 992 && mobileNav.classList.contains("active"))
+      if (window.innerWidth > 1200 && mobileNav.classList.contains("active"))
         closeMobileNav(false);
     });
   }
