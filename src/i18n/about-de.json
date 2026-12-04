@@ -87,14 +87,6 @@
     "alt": "Euro-Center-Mitarbeiter im Büro",
     "items": [
       {
-        "title": "Umwelt und Nachhaltigkeit",
-        "paragraphs": [
-          "Euro-Center wird zumindest die gesetzlichen Vorgaben erfüllen und hat sich verpflichtet, darüber hinausgehende freiwillige Standards einzuhalten. Dazu gehören die Grundsätze des Global Compact der Vereinten Nationen und die Prinzipien für verantwortungsbewusstes Investment (PRI).",
-          "Als umweltbewusstes Unternehmen unterstützt Euro-Center auch das Pariser Klimaabkommen uneingeschränkt. Euro-Center richtet seine Geschäftstätigkeit an den ambitionierten Klimaschutzzielen seiner Anteilseigner aus. Dies umfasst die Ermöglichung von Lösungen zur Minderung und Anpassung an den Klimawandel sowie die Umsetzung eines proaktiven Umweltmanagements zur Reduzierung unseres CO2-Fußabdrucks.",
-          "Euro-Center respektiert darüber hinaus die systematische Berücksichtigung der Umwelt-, Sozial- und Governance-Aspekte (ESG) entlang der gesamten Wertschöpfungskette. Wir nehmen die möglichen Risiken und Chancen, die unsere Geschäftstätigkeit für die Gesellschaft, die Umwelt und unseren Ruf mit sich bringen kann, sehr ernst."
-        ]
-      },
-      {
         "title": "Corporate Governance",
         "paragraphs": [
           "Um das Vertrauen unserer Kunden, Mitarbeiter, Geschäftspartner und anderer Interessengruppen zu erhalten, **verpflichten wir uns zur Einhaltung der für unser Geschäft geltenden Gesetze und Vorschriften.**",
@@ -135,10 +127,7 @@
       }
     ]
   },
-  "policy": {
-    "label": "Umwelt- und Nachhaltigkeitspolitik von Euro-Center",
-    "ariaLabel": "Umwelt- und Nachhaltigkeitspolitik von Euro-Center (PDF, wird in einem neuen Tab geöffnet)"
-  },
+
   "whistleblower": {
     "label": "Hinweisgeber-Tool",
     "ariaLabel": "Hinweisgeber-Tool von Euro-Center (wird in einem neuen Tab geöffnet)"

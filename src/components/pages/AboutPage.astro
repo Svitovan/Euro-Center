@@ -147,23 +147,12 @@ const servicesHref = localePath(locale, "services");
         </div>
         <div class="cr-grid">
           {
-            content.responsibility.items.map((item, index) => (
+            content.responsibility.items.map((item) => (
               <div class="cr-item">
                 <h3>{item.title}</h3>
                 {item.paragraphs.map((paragraph) => (
                   <p set:html={richText(paragraph)} />
                 ))}
-                {index === 0 && (
-                  <a
-                    href="/docs/Environmental-Policy.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="cr-link"
-                    aria-label={content.policy.ariaLabel}
-                  >
-                    {content.policy.label}
-                  </a>
-                )}
               </div>
             ))
           }

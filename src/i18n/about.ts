@@ -41,7 +41,6 @@ export interface AboutContent {
   };
   solution: { title: string; content: string; button: string };
   responsibility: { title: string; alt: string; items: AboutSection[] };
-  policy: AboutLink;
   whistleblower: AboutLink;
 }
 

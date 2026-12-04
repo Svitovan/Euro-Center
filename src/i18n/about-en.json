@@ -87,14 +87,6 @@
     "alt": "Euro-Center Professional in Office",
     "items": [
       {
-        "title": "Environment & Sustainability",
-        "paragraphs": [
-          "Euro-Center will as a minimum follow what is required by law and have committed itself to meeting more far-reaching voluntary standards. These include the United Nations Global Compact and the Principles for Responsible Investment (PRI).",
-          "As an environmentally conscientious business, Euro-Center also fully supports the Paris Climate Agreement. Euro-Center aligns its operation with its Shareholders ambitious climate protection targets. This includes to enable solutions for climate mitigation and adaptation and practice proactive environmental management to reduce our CO2 footprint.",
-          "Euro-Center further respects systematic consideration of the environmental, social and governance (ESG) aspects across the whole value chain. It takes seriously possible risks and opportunities our operations may have for society, the environment, and our reputation."
-        ]
-      },
-      {
         "title": "Corporate governance",
         "paragraphs": [
           "In order to maintain the trust of our customers, staff, business partners and other stakeholders, **we are committed to complying with the laws and regulations affecting our business.**",
@@ -135,10 +127,7 @@
       }
     ]
   },
-  "policy": {
-    "label": "Euro-Center's Environment & Sustainability Policy",
-    "ariaLabel": "Euro-Center's Environment & Sustainability Policy (PDF, opens in a new tab)"
-  },
+
   "whistleblower": {
     "label": "whistleblower tool",
     "ariaLabel": "Euro-Center whistleblower tool (opens in a new tab)"

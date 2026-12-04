@@ -87,14 +87,6 @@
     "alt": "Profesional de Euro-Center en una oficina",
     "items": [
       {
-        "title": "Medio ambiente y Sostenibilidad",
-        "paragraphs": [
-          "Euro-Center cumplirá, como mínimo, con lo exigido por la ley y se ha comprometido a cumplir con estándares voluntarios de mayor alcance. Entre ellos se incluyen el Pacto Mundial de las Naciones Unidas y los Principios para la Inversión Responsable (PRI).",
-          "Como empresa comprometida con el medio ambiente, Euro-Center también apoya plenamente el Acuerdo de París sobre el Clima. Euro-Center alinea su funcionamiento con los ambiciosos objetivos de protección climática de sus accionistas. Esto incluye facilitar soluciones para la mitigación y adaptación al cambio climático, así como practicar una gestión ambiental proactiva para reducir nuestra huella de CO2.",
-          "Euro-Center respeta además la consideración sistemática de los aspectos ambientales, sociales y de gobernanza (ASG) a lo largo de toda la cadena de valor. Nos tomamos muy en serio los posibles riesgos y oportunidades que nuestras operaciones puedan tener para la sociedad, el medio ambiente y nuestra reputación."
-        ]
-      },
-      {
         "title": "gobierno corporativo",
         "paragraphs": [
           "Para mantener la confianza de nuestros clientes, empleados, socios comerciales y demás partes interesadas, **nos comprometemos a cumplir con las leyes y regulaciones que afectan a nuestro negocio.**",
@@ -135,10 +127,7 @@
       }
     ]
   },
-  "policy": {
-    "label": "Política de Medio Ambiente y Sostenibilidad del Euro-Center",
-    "ariaLabel": "Política de Medio Ambiente y Sostenibilidad del Euro-Center (PDF, se abre en una pestaña nueva)"
-  },
+
   "whistleblower": {
     "label": "herramienta para denunciantes",
     "ariaLabel": "Herramienta de denuncia de irregularidades del Euro-Center (se abre en una nueva pestaña)"
