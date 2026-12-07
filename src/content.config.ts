@@ -32,6 +32,7 @@ const vacancies = defineCollection({
     shifts: z.string(),
     startDate: z.string(),
     email: z.string(),
+    applicationSubject: z.string().optional(),
     statusBadge: z.string().optional(),
     order: z.number().optional(),
     datePosted: z.coerce.date().default(() => new Date()),

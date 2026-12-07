@@ -131,7 +131,7 @@ const jobSchema = {
               <span class="job-meta-item__value">{vacancy.data.languages}</span>
             </div>
             <div class="job-meta-item">
-              <span class="job-meta-item__label">Shifts</span>
+              <span class="job-meta-item__label">Working Pattern</span>
               <span class="job-meta-item__value">{vacancy.data.shifts}</span>
             </div>
             <div class="job-meta-item">
@@ -170,13 +170,12 @@ const jobSchema = {
             <div class="job-apply-box__content">
               <h2 class="job-apply-box__title">Ready to Apply?</h2>
               <p class="job-apply-box__desc">
-                If you’re ready to turn your language skills into an
-                international career with purpose, send your updated CV directly
+                If you’re ready to join our team, send your updated CV directly
                 to our HR team.
               </p>
               <div class="job-apply-box__actions">
                 <a
-                  href={`mailto:${vacancy.data.email}?subject=Application%20-%20${encodeURIComponent(vacancy.data.title)}`}
+                  href={`mailto:${vacancy.data.email}?subject=${encodeURIComponent(vacancy.data.applicationSubject || `Application - ${vacancy.data.title}`)}`}
                   class="btn--apply"
                 >
                   Apply via Email
