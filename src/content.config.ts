@@ -12,8 +12,8 @@ const news = defineCollection({
       title: z.string(),
       pubDate: z.coerce.date(),
       description: z.string(),
-      image: image(),
-      imageAlt: z.string(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
     }),
 });
 

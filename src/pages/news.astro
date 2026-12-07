@@ -11,7 +11,9 @@ const news = await Promise.all(
   entries.map(async (entry) => ({
     ...entry,
     Content: (await render(entry)).Content,
-    image: await getImage({ src: entry.data.image }),
+    image: entry.data.image
+      ? await getImage({ src: entry.data.image })
+      : undefined,
   })),
 );
 
@@ -26,10 +28,12 @@ const newsSchema = {
       description: item.data.description || item.data.title,
       datePublished: item.data.pubDate.toISOString(),
       mainEntityOfPage: `https://www.euro-center.com/news/#${item.id}`,
-      image: new URL(
-        item.image.src,
-        Astro.site || "https://www.euro-center.com",
-      ).href,
+      ...(item.image && {
+        image: new URL(
+          item.image.src,
+          Astro.site || "https://www.euro-center.com",
+        ).href,
+      }),
       publisher: {
         "@type": "Organization",
         name: "Euro-Center",
@@ -68,13 +72,15 @@ const newsSchema = {
                   </time>
                 </div>
                 <div class="news-card__content">
-                  <Image
-                    src={item.data.image}
-                    alt={item.data.imageAlt}
-                    class="news-card__image"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  {item.data.image && (
+                    <Image
+                      src={item.data.image}
+                      alt={item.data.imageAlt ?? ""}
+                      class="news-card__image"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                   <div class="news-card__text">
                     {item.data.description && <p>{item.data.description}</p>}
                     <div class="news-card__markdown">
